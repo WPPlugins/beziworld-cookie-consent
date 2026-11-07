@@ -51,7 +51,7 @@ class Blocks {
 			BWCC_VERSION,
 			true
 		);
-		wp_set_script_translations( 'bwcc-blocks-editor', 'beziworld-cookie-consent' );
+		wp_set_script_translations( 'bwcc-blocks-editor', 'beziworld-cookie-consent', BWCC_DIR . 'languages' );
 		$labels = array();
 		foreach ( $this->plugin->get( 'categories' )->optional() as $id ) {
 			$labels[] = array(

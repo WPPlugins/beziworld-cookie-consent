@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Beziworld - Cookie Consent 1.0.3\n"
+"Project-Id-Version: Beziworld - Cookie Consent 1.0.5\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/beziworld-cookie-consent\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-21T19:40:27+02:00\n"
+"POT-Creation-Date: 2026-11-07T12:57:53+01:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: beziworld-cookie-consent\n"
@@ -39,774 +39,798 @@ msgstr ""
 msgid "https://beziworld.eu/"
 msgstr ""
 
-#: data/services.php:48
-#: data/services.php:60
-#: data/services.php:76
-#: data/services.php:87
-#: data/services.php:103
-#: data/services.php:936
-#: data/services.php:947
-#: data/services.php:959
+#: data/presets.php:121
+msgid "US states with privacy laws"
+msgstr ""
+
+#: data/presets.php:139
+msgid "Other US states"
+msgstr ""
+
+#: data/presets.php:149
+msgid "No comprehensive state privacy law; sector laws (for example COPPA, Washington My Health My Data Act) still apply"
+msgstr ""
+
+#: data/presets.php:333
+msgid "Notice only"
+msgstr ""
+
+#: data/presets.php:347
+msgid "Unknown region (strictest)"
+msgstr ""
+
+#: data/presets.php:357
+msgid "Applied when the region cannot be detected, and to countries with consent-based laws (Saudi PDPL, UAE PDPL, Thailand PDPA, Vietnam PDP Law 2025)"
+msgstr ""
+
+#: data/services.php:49
+#: data/services.php:61
+#: data/services.php:77
+#: data/services.php:88
+#: data/services.php:104
+#: data/services.php:937
+#: data/services.php:948
+#: data/services.php:960
 msgid "This website"
 msgstr ""
 
-#: data/services.php:52
+#: data/services.php:53
 msgid "Stores your cookie choices and the detected region, so the banner is not shown on every page."
 msgstr ""
 
-#: data/services.php:54
+#: data/services.php:55
 msgid "6 to 12 months"
 msgstr ""
 
-#: data/services.php:54
+#: data/services.php:55
 msgid "Your consent choices and consent ID."
 msgstr ""
 
-#: data/services.php:55
-#: data/services.php:68
-#: data/services.php:71
-#: data/services.php:93
+#: data/services.php:56
+#: data/services.php:69
+#: data/services.php:72
 #: data/services.php:94
-#: data/services.php:96
+#: data/services.php:95
 #: data/services.php:97
-#: data/services.php:111
-#: data/services.php:212
+#: data/services.php:98
+#: data/services.php:112
 #: data/services.php:213
-#: data/services.php:500
-#: data/services.php:633
-#: data/services.php:715
-#: data/services.php:869
-#: data/services.php:954
+#: data/services.php:214
+#: data/services.php:501
+#: data/services.php:634
+#: data/services.php:716
+#: data/services.php:870
+#: data/services.php:955
 msgid "session"
 msgstr ""
 
-#: data/services.php:55
+#: data/services.php:56
 msgid "Region used to apply the right privacy rules."
 msgstr ""
 
-#: data/services.php:64
+#: data/services.php:65
 msgid "Log-in sessions, security and comment form features of WordPress."
 msgstr ""
 
-#: data/services.php:66
 #: data/services.php:67
+#: data/services.php:68
 msgid "session or 14 days"
 msgstr ""
 
-#: data/services.php:66
+#: data/services.php:67
 msgid "Keeps logged-in users signed in."
 msgstr ""
 
-#: data/services.php:67
+#: data/services.php:68
 msgid "Secure log-in session."
 msgstr ""
 
-#: data/services.php:68
+#: data/services.php:69
 msgid "Checks that the browser accepts cookies."
 msgstr ""
 
-#: data/services.php:69
-#: data/services.php:82
-#: data/services.php:123
-#: data/services.php:211
-#: data/services.php:401
-#: data/services.php:419
+#: data/services.php:70
+#: data/services.php:83
+#: data/services.php:124
+#: data/services.php:212
+#: data/services.php:402
 #: data/services.php:420
 #: data/services.php:421
-#: data/services.php:451
-#: data/services.php:453
-#: data/services.php:467
-#: data/services.php:535
+#: data/services.php:422
+#: data/services.php:452
+#: data/services.php:454
+#: data/services.php:468
 #: data/services.php:536
-#: data/services.php:942
-#: data/services.php:966
+#: data/services.php:537
+#: data/services.php:943
+#: data/services.php:967
 msgid "1 year"
 msgstr ""
 
-#: data/services.php:69
+#: data/services.php:70
 msgid "Interface settings of logged-in users."
 msgstr ""
 
-#: data/services.php:70
+#: data/services.php:71
 msgid "10 days"
 msgstr ""
 
-#: data/services.php:70
+#: data/services.php:71
 msgid "Access to password protected posts."
 msgstr ""
 
-#: data/services.php:71
+#: data/services.php:72
 msgid "Language of the log-in screen."
 msgstr ""
 
-#: data/services.php:75
+#: data/services.php:76
 msgid "WordPress comments"
 msgstr ""
 
-#: data/services.php:80
+#: data/services.php:81
 msgid "Remembers the name and e-mail address entered in the comment form when the visitor asks for it."
 msgstr ""
 
-#: data/services.php:82
+#: data/services.php:83
 msgid "Name, e-mail and website of a commenter."
 msgstr ""
 
-#: data/services.php:91
+#: data/services.php:92
 msgid "Shopping cart, checkout and customer session of the store."
 msgstr ""
 
-#: data/services.php:93
+#: data/services.php:94
 msgid "Detects changes of the cart contents."
 msgstr ""
 
-#: data/services.php:94
+#: data/services.php:95
 msgid "Whether the cart has items."
 msgstr ""
 
-#: data/services.php:95
+#: data/services.php:96
 msgid "2 days"
 msgstr ""
 
-#: data/services.php:95
+#: data/services.php:96
 msgid "Customer session with the cart."
 msgstr ""
 
-#: data/services.php:96
+#: data/services.php:97
 msgid "Recently viewed products widget."
 msgstr ""
 
-#: data/services.php:97
+#: data/services.php:98
 msgid "Whether the store notice was dismissed."
 msgstr ""
 
-#: data/services.php:102
+#: data/services.php:103
 #: src/Settings/Schema.php:465
 msgid "WooCommerce order attribution"
 msgstr ""
 
-#: data/services.php:107
+#: data/services.php:108
 msgid "Records the source of a visit (campaign, referrer) and saves it with the order, to measure which channels bring sales."
 msgstr ""
 
-#: data/services.php:111
+#: data/services.php:112
 msgid "Source, campaign and session of the visit."
 msgstr ""
 
-#: data/services.php:120
+#: data/services.php:121
 msgid "Card payments and fraud prevention at the checkout."
 msgstr ""
 
-#: data/services.php:123
 #: data/services.php:124
+#: data/services.php:125
 msgid "Fraud prevention."
 msgstr ""
 
-#: data/services.php:124
-#: data/services.php:210
-#: data/services.php:468
-#: data/services.php:484
-#: data/services.php:501
-#: data/services.php:632
+#: data/services.php:125
+#: data/services.php:211
+#: data/services.php:469
+#: data/services.php:485
+#: data/services.php:502
+#: data/services.php:633
 msgid "30 minutes"
 msgstr ""
 
-#: data/services.php:134
+#: data/services.php:135
 msgid "PayPal payment buttons and checkout."
 msgstr ""
 
-#: data/services.php:144
-#: data/services.php:154
-#: data/services.php:164
+#: data/services.php:145
+#: data/services.php:155
+#: data/services.php:165
 msgid "Online payments at the checkout."
 msgstr ""
 
-#: data/services.php:174
+#: data/services.php:175
 msgid "Protects forms against spam and abuse. Necessary for submitting the protected forms."
 msgstr ""
 
-#: data/services.php:177
-#: data/services.php:352
-#: data/services.php:485
-#: data/services.php:630
+#: data/services.php:178
+#: data/services.php:353
+#: data/services.php:486
 #: data/services.php:631
-#: data/services.php:716
+#: data/services.php:632
 #: data/services.php:717
-#: data/services.php:747
-#: data/services.php:870
-#: data/services.php:884
-#: data/services.php:910
+#: data/services.php:718
+#: data/services.php:748
+#: data/services.php:871
+#: data/services.php:885
+#: data/services.php:911
 msgid "6 months"
 msgstr ""
 
-#: data/services.php:177
+#: data/services.php:178
 msgid "Risk analysis for spam protection."
 msgstr ""
 
-#: data/services.php:188
+#: data/services.php:189
 msgid "Protects forms against bots without tracking. Necessary for submitting the protected forms."
 msgstr ""
 
-#: data/services.php:198
+#: data/services.php:199
 msgid "Protects forms against spam. Necessary for submitting the protected forms."
 msgstr ""
 
-#: data/services.php:208
+#: data/services.php:209
 msgid "Security and bot protection of the website network."
 msgstr ""
 
-#: data/services.php:210
+#: data/services.php:211
 msgid "Distinguishes humans from bots."
 msgstr ""
 
-#: data/services.php:211
+#: data/services.php:212
 msgid "Passed security challenge."
 msgstr ""
 
-#: data/services.php:212
+#: data/services.php:213
 msgid "Load balancing."
 msgstr ""
 
-#: data/services.php:213
+#: data/services.php:214
 msgid "Rate limiting."
 msgstr ""
 
-#: data/services.php:217
+#: data/services.php:218
 msgid "Public library CDN"
 msgstr ""
 
-#: data/services.php:222
+#: data/services.php:223
 msgid "Delivers JavaScript libraries the site needs to work. The provider receives the visitor IP address; hosting the files locally avoids it."
 msgstr ""
 
-#: data/services.php:232
+#: data/services.php:233
 msgid "Web fonts loaded from Google servers. Google receives the visitor IP address (LG München I, 3 O 17493/20). Host the fonts locally to avoid it."
 msgstr ""
 
-#: data/services.php:238
+#: data/services.php:239
 msgid "WordPress emoji (s.w.org)"
 msgstr ""
 
-#: data/services.php:243
+#: data/services.php:244
 msgid "Emoji images loaded from WordPress.org servers in browsers without emoji support. The server receives the visitor IP address."
 msgstr ""
 
-#: data/services.php:255
+#: data/services.php:256
 msgid "Profile pictures of commenters and authors. The provider receives the visitor IP address and a hash of the e-mail address."
 msgstr ""
 
-#: data/services.php:266
+#: data/services.php:267
 msgid "Web fonts from Adobe servers. The provider receives the visitor IP address."
 msgstr ""
 
-#: data/services.php:276
+#: data/services.php:277
 msgid "Icon font loaded from the Font Awesome CDN. The provider receives the visitor IP address."
 msgstr ""
 
-#: data/services.php:286
+#: data/services.php:287
 msgid "Web fonts from an EU CDN without logging. The provider receives the visitor IP address."
 msgstr ""
 
-#: data/services.php:297
+#: data/services.php:298
 msgid "Loads the marketing and statistics tags configured in Tag Manager. With Consent Mode the tags follow your choices."
 msgstr ""
 
-#: data/services.php:309
+#: data/services.php:310
 msgid "Measures visits, page views and how the site is used."
 msgstr ""
 
-#: data/services.php:314
 #: data/services.php:315
-#: data/services.php:657
-#: data/services.php:733
+#: data/services.php:316
+#: data/services.php:658
+#: data/services.php:734
 msgid "2 years"
 msgstr ""
 
-#: data/services.php:314
-#: data/services.php:316
+#: data/services.php:315
+#: data/services.php:317
 msgid "Distinguishes visitors."
 msgstr ""
 
-#: data/services.php:315
+#: data/services.php:316
 msgid "Keeps the session state."
 msgstr ""
 
-#: data/services.php:316
-#: data/services.php:402
-#: data/services.php:435
-#: data/services.php:452
-#: data/services.php:953
+#: data/services.php:317
+#: data/services.php:403
+#: data/services.php:436
+#: data/services.php:453
+#: data/services.php:954
 msgid "1 day"
 msgstr ""
 
-#: data/services.php:317
+#: data/services.php:318
 msgid "1 minute"
 msgstr ""
 
-#: data/services.php:317
+#: data/services.php:318
 msgid "Limits the request rate."
 msgstr ""
 
-#: data/services.php:328
+#: data/services.php:329
 msgid "Measures conversions from Google ads and builds remarketing audiences."
 msgstr ""
 
-#: data/services.php:332
 #: data/services.php:333
-#: data/services.php:368
+#: data/services.php:334
 #: data/services.php:369
 #: data/services.php:370
-#: data/services.php:400
-#: data/services.php:561
-#: data/services.php:604
+#: data/services.php:371
+#: data/services.php:401
+#: data/services.php:562
+#: data/services.php:605
 msgid "3 months"
 msgstr ""
 
-#: data/services.php:332
+#: data/services.php:333
 msgid "Conversion measurement."
 msgstr ""
 
-#: data/services.php:333
-#: data/services.php:421
+#: data/services.php:334
+#: data/services.php:422
 msgid "Ad click information."
 msgstr ""
 
-#: data/services.php:334
-#: data/services.php:350
+#: data/services.php:335
 #: data/services.php:351
-#: data/services.php:384
+#: data/services.php:352
 #: data/services.php:385
 #: data/services.php:386
-#: data/services.php:436
+#: data/services.php:387
 #: data/services.php:437
-#: data/services.php:483
-#: data/services.php:575
+#: data/services.php:438
+#: data/services.php:484
 #: data/services.php:576
-#: data/services.php:590
-#: data/services.php:617
+#: data/services.php:577
+#: data/services.php:591
+#: data/services.php:618
 msgid "13 months"
 msgstr ""
 
-#: data/services.php:334
+#: data/services.php:335
 msgid "Ad targeting (doubleclick.net)."
 msgstr ""
 
-#: data/services.php:335
+#: data/services.php:336
 msgid "15 minutes"
 msgstr ""
 
-#: data/services.php:335
+#: data/services.php:336
 msgid "Checks cookie support (doubleclick.net)."
 msgstr ""
 
-#: data/services.php:346
+#: data/services.php:347
 msgid "Shows advertising on this site. In the EEA, the UK and Switzerland Google requires a certified IAB TCF consent platform."
 msgstr ""
 
-#: data/services.php:350
 #: data/services.php:351
+#: data/services.php:352
 msgid "Ad delivery and measurement."
 msgstr ""
 
-#: data/services.php:352
+#: data/services.php:353
 msgid "Ad delivery."
 msgstr ""
 
-#: data/services.php:364
+#: data/services.php:365
 msgid "Measures ad conversions and builds audiences for Facebook and Instagram ads."
 msgstr ""
 
-#: data/services.php:368
+#: data/services.php:369
 msgid "Identifies browsers for ad delivery."
 msgstr ""
 
-#: data/services.php:369
+#: data/services.php:370
 msgid "Stores the last ad click."
 msgstr ""
 
-#: data/services.php:370
+#: data/services.php:371
 msgid "Ad delivery (facebook.com)."
 msgstr ""
 
-#: data/services.php:380
+#: data/services.php:381
 msgid "Measures ad conversions and builds audiences for TikTok ads."
 msgstr ""
 
-#: data/services.php:384
-#: data/services.php:575
+#: data/services.php:385
+#: data/services.php:576
 msgid "Ad measurement."
 msgstr ""
 
-#: data/services.php:385
+#: data/services.php:386
 msgid "Checks cookie support."
 msgstr ""
 
-#: data/services.php:386
-#: data/services.php:435
+#: data/services.php:387
+#: data/services.php:436
 msgid "Session for ad measurement."
 msgstr ""
 
-#: data/services.php:396
+#: data/services.php:397
 msgid "Measures conversions and builds audiences for LinkedIn ads."
 msgstr ""
 
-#: data/services.php:400
 #: data/services.php:401
-#: data/services.php:590
-#: data/services.php:604
+#: data/services.php:402
+#: data/services.php:591
+#: data/services.php:605
 msgid "Browser identifier."
 msgstr ""
 
-#: data/services.php:402
+#: data/services.php:403
 msgid "Routing."
 msgstr ""
 
-#: data/services.php:403
 #: data/services.php:404
 #: data/services.php:405
+#: data/services.php:406
 msgid "1 month"
 msgstr ""
 
-#: data/services.php:403
+#: data/services.php:404
 msgid "Member conversion tracking."
 msgstr ""
 
-#: data/services.php:404
 #: data/services.php:405
+#: data/services.php:406
 msgid "Ad audience sync."
 msgstr ""
 
-#: data/services.php:415
+#: data/services.php:416
 msgid "Measures conversions and builds audiences for Pinterest ads."
 msgstr ""
 
-#: data/services.php:419
+#: data/services.php:420
 msgid "Conversion tracking."
 msgstr ""
 
-#: data/services.php:420
+#: data/services.php:421
 msgid "Groups actions of a browser."
 msgstr ""
 
-#: data/services.php:431
+#: data/services.php:432
 msgid "Measures conversions and builds audiences for Microsoft (Bing) ads."
 msgstr ""
 
-#: data/services.php:436
-#: data/services.php:451
-#: data/services.php:467
-#: data/services.php:483
-#: data/services.php:535
-#: data/services.php:631
-#: data/services.php:657
-#: data/services.php:681
+#: data/services.php:437
+#: data/services.php:452
+#: data/services.php:468
+#: data/services.php:484
+#: data/services.php:536
+#: data/services.php:632
+#: data/services.php:658
+#: data/services.php:682
 msgid "Visitor identifier."
 msgstr ""
 
-#: data/services.php:437
+#: data/services.php:438
 msgid "Microsoft user identifier."
 msgstr ""
 
-#: data/services.php:447
+#: data/services.php:448
 msgid "Heatmaps and session recordings to understand how visitors use the site."
 msgstr ""
 
-#: data/services.php:452
+#: data/services.php:453
 msgid "Connects page views of a session."
 msgstr ""
 
-#: data/services.php:453
+#: data/services.php:454
 msgid "First visit identifier."
 msgstr ""
 
-#: data/services.php:463
+#: data/services.php:464
 msgid "Heatmaps, recordings and surveys."
 msgstr ""
 
-#: data/services.php:468
-#: data/services.php:484
-#: data/services.php:632
+#: data/services.php:469
+#: data/services.php:485
+#: data/services.php:633
 msgid "Current session."
 msgstr ""
 
-#: data/services.php:469
-#: data/services.php:537
+#: data/services.php:470
+#: data/services.php:538
 msgid "up to 1 year"
 msgstr ""
 
-#: data/services.php:469
+#: data/services.php:470
 msgid "Hotjar features."
 msgstr ""
 
-#: data/services.php:475
+#: data/services.php:476
 msgid "This website or InnoCraft Ltd. (Matomo Cloud)"
 msgstr ""
 
-#: data/services.php:479
+#: data/services.php:480
 msgid "Measures visits and page views."
 msgstr ""
 
-#: data/services.php:485
+#: data/services.php:486
 msgid "Referrer of the visit."
 msgstr ""
 
-#: data/services.php:486
+#: data/services.php:487
 msgid "30 years"
 msgstr ""
 
-#: data/services.php:486
+#: data/services.php:487
 msgid "Matomo consent state."
 msgstr ""
 
-#: data/services.php:495
+#: data/services.php:496
 msgid "Visit statistics of Jetpack."
 msgstr ""
 
-#: data/services.php:500
+#: data/services.php:501
 msgid "Anonymous visitor identifier."
 msgstr ""
 
-#: data/services.php:501
+#: data/services.php:502
 msgid "Queued statistics events."
 msgstr ""
 
-#: data/services.php:511
+#: data/services.php:512
 msgid "Cookieless visit statistics."
 msgstr ""
 
-#: data/services.php:521
+#: data/services.php:522
 msgid "Cookieless performance and visit statistics."
 msgstr ""
 
-#: data/services.php:531
+#: data/services.php:532
 msgid "Visit statistics and session recordings."
 msgstr ""
 
-#: data/services.php:536
+#: data/services.php:537
 msgid "Date of the first visit."
 msgstr ""
 
-#: data/services.php:537
+#: data/services.php:538
 msgid "Yandex Metrica features."
 msgstr ""
 
-#: data/services.php:547
-#: data/services.php:558
+#: data/services.php:548
+#: data/services.php:559
 msgid "Session recordings and heatmaps."
 msgstr ""
 
-#: data/services.php:561
+#: data/services.php:562
 msgid "Session recording."
 msgstr ""
 
-#: data/services.php:571
+#: data/services.php:572
 msgid "Measures conversions of X ads."
 msgstr ""
 
-#: data/services.php:576
+#: data/services.php:577
 msgid "Ad personalisation."
 msgstr ""
 
-#: data/services.php:586
+#: data/services.php:587
 msgid "Measures conversions of Snapchat ads."
 msgstr ""
 
-#: data/services.php:600
+#: data/services.php:601
 msgid "Measures conversions of Reddit ads."
 msgstr ""
 
-#: data/services.php:614
+#: data/services.php:615
 msgid "Retargeting advertising."
 msgstr ""
 
-#: data/services.php:617
+#: data/services.php:618
 msgid "Ad targeting."
 msgstr ""
 
-#: data/services.php:627
+#: data/services.php:628
 msgid "Marketing automation, visitor tracking and forms."
 msgstr ""
 
-#: data/services.php:630
+#: data/services.php:631
 msgid "Visitor tracking."
 msgstr ""
 
-#: data/services.php:633
+#: data/services.php:634
 msgid "Detects a new session."
 msgstr ""
 
-#: data/services.php:643
+#: data/services.php:644
 msgid "E-mail marketing: site tracking and pop-up forms."
 msgstr ""
 
-#: data/services.php:654
+#: data/services.php:655
 msgid "E-mail and SMS marketing with on-site tracking."
 msgstr ""
 
-#: data/services.php:667
+#: data/services.php:668
 msgid "E-mail marketing and web event tracking."
 msgstr ""
 
-#: data/services.php:677
+#: data/services.php:678
 msgid "Marketing automation and visitor tracking."
 msgstr ""
 
-#: data/services.php:680
 #: data/services.php:681
+#: data/services.php:682
 msgid "10 years"
 msgstr ""
 
-#: data/services.php:680
+#: data/services.php:681
 msgid "Contact identifier."
 msgstr ""
 
-#: data/services.php:691
+#: data/services.php:692
 msgid "Marketing automation for online stores."
 msgstr ""
 
-#: data/services.php:701
+#: data/services.php:702
 msgid "Trusted reviews and conversion measurement of the price comparison site."
 msgstr ""
 
-#: data/services.php:712
+#: data/services.php:713
 msgid "Embedded videos. YouTube sets cookies and can track viewers for advertising."
 msgstr ""
 
-#: data/services.php:715
+#: data/services.php:716
 msgid "Counts video views."
 msgstr ""
 
-#: data/services.php:716
+#: data/services.php:717
 msgid "Estimates bandwidth and tracks viewers."
 msgstr ""
 
-#: data/services.php:717
+#: data/services.php:718
 msgid "Consent state of the viewer."
 msgstr ""
 
-#: data/services.php:718
+#: data/services.php:719
 msgid "8 months"
 msgstr ""
 
-#: data/services.php:718
+#: data/services.php:719
 msgid "Player preferences."
 msgstr ""
 
-#: data/services.php:730
+#: data/services.php:731
 msgid "Embedded videos. Vimeo sets an analytics cookie in the player."
 msgstr ""
 
-#: data/services.php:733
+#: data/services.php:734
 msgid "Player analytics."
 msgstr ""
 
-#: data/services.php:744
+#: data/services.php:745
 msgid "Embedded maps. Google receives the visitor IP address and may set cookies."
 msgstr ""
 
-#: data/services.php:747
+#: data/services.php:748
 msgid "Google preferences and ad personalisation."
 msgstr ""
 
-#: data/services.php:758
+#: data/services.php:759
 msgid "Embedded maps. The map server receives the visitor IP address."
 msgstr ""
 
-#: data/services.php:769
+#: data/services.php:770
 msgid "Embedded music player."
 msgstr ""
 
-#: data/services.php:780
+#: data/services.php:781
 msgid "Embedded audio player."
 msgstr ""
 
-#: data/services.php:791
+#: data/services.php:792
 msgid "Embedded Instagram posts."
 msgstr ""
 
-#: data/services.php:802
+#: data/services.php:803
 msgid "Embedded posts and timelines."
 msgstr ""
 
-#: data/services.php:813
+#: data/services.php:814
 msgid "Embedded TikTok videos."
 msgstr ""
 
-#: data/services.php:824
+#: data/services.php:825
 msgid "Comment system that tracks readers for advertising."
 msgstr ""
 
-#: data/services.php:834
+#: data/services.php:835
 msgid "Share buttons that track readers for advertising."
 msgstr ""
 
-#: data/services.php:844
+#: data/services.php:845
 msgid "Review widgets."
 msgstr ""
 
-#: data/services.php:854
+#: data/services.php:855
 msgid "Embedded booking calendar."
 msgstr ""
 
-#: data/services.php:865
-#: data/services.php:880
-#: data/services.php:907
-#: data/services.php:930
+#: data/services.php:866
+#: data/services.php:881
+#: data/services.php:908
+#: data/services.php:931
 msgid "Live chat widget."
 msgstr ""
 
-#: data/services.php:869
-#: data/services.php:910
+#: data/services.php:870
+#: data/services.php:911
 msgid "Chat session."
 msgstr ""
 
-#: data/services.php:870
-#: data/services.php:884
+#: data/services.php:871
+#: data/services.php:885
 msgid "Chat visitor identifier."
 msgstr ""
 
-#: data/services.php:894
+#: data/services.php:895
 msgid "Live chat and help desk widget."
 msgstr ""
 
-#: data/services.php:897
+#: data/services.php:898
 msgid "9 months"
 msgstr ""
 
-#: data/services.php:897
+#: data/services.php:898
 msgid "Chat session and visitor identifier."
 msgstr ""
 
-#: data/services.php:920
+#: data/services.php:921
 msgid "Help desk and chat widget."
 msgstr ""
 
-#: data/services.php:940
-#: data/services.php:951
+#: data/services.php:941
+#: data/services.php:952
 msgid "Remembers the language of the site."
 msgstr ""
 
-#: data/services.php:942
-#: data/services.php:953
+#: data/services.php:943
+#: data/services.php:954
 msgid "Selected language."
 msgstr ""
 
-#: data/services.php:954
+#: data/services.php:955
 msgid "Browser language redirect check."
 msgstr ""
 
-#: data/services.php:963
+#: data/services.php:964
 msgid "Firewall and log-in security."
 msgstr ""
 
-#: data/services.php:965
+#: data/services.php:966
 msgid "12 hours"
 msgstr ""
 
-#: data/services.php:965
+#: data/services.php:966
 msgid "Firewall check of logged-in users."
 msgstr ""
 
-#: data/services.php:966
+#: data/services.php:967
 msgid "Log-in alerts."
 msgstr ""
 
@@ -898,19 +922,19 @@ msgid "Dashboard"
 msgstr ""
 
 #: src/Admin/AdminPage.php:119
-#: src/Admin/Tabs/DashboardTab.php:100
+#: src/Admin/Tabs/DashboardTab.php:101
 #: src/Admin/Tabs/ScannerTab.php:29
 msgid "Scanner"
 msgstr ""
 
 #: src/Admin/AdminPage.php:123
-#: src/Admin/Tabs/DashboardTab.php:86
+#: src/Admin/Tabs/DashboardTab.php:87
 msgid "Services and cookies"
 msgstr ""
 
 #: src/Admin/AdminPage.php:127
 #: src/Admin/Tabs/BannerTab.php:44
-#: src/Admin/Tabs/DashboardTab.php:52
+#: src/Admin/Tabs/DashboardTab.php:53
 msgid "Banner"
 msgstr ""
 
@@ -925,7 +949,7 @@ msgstr ""
 
 #: src/Admin/AdminPage.php:139
 #: src/Admin/Tabs/ConsentsTab.php:54
-#: src/Admin/Tabs/DashboardTab.php:120
+#: src/Admin/Tabs/DashboardTab.php:124
 #: src/Settings/Schema.php:554
 msgid "Consent log"
 msgstr ""
@@ -979,9 +1003,9 @@ msgstr ""
 #: src/Admin/AdminPage.php:233
 #: src/Admin/Fields.php:113
 #: src/Admin/Fields.php:114
-#: src/Admin/Tabs/DashboardTab.php:56
-#: src/Admin/Tabs/DashboardTab.php:62
-#: src/Admin/Tabs/DashboardTab.php:68
+#: src/Admin/Tabs/DashboardTab.php:57
+#: src/Admin/Tabs/DashboardTab.php:63
+#: src/Admin/Tabs/DashboardTab.php:69
 #: src/Admin/Tabs/IntegrationsTab.php:69
 #: src/Settings/Schema.php:521
 msgid "Off"
@@ -1178,7 +1202,7 @@ msgid "Saved texts are shown in the language of your profile; visitors see their
 msgstr ""
 
 #: src/Admin/Tabs/BannerTab.php:63
-#: src/Admin/Tabs/DashboardTab.php:54
+#: src/Admin/Tabs/DashboardTab.php:55
 msgid "Live"
 msgstr ""
 
@@ -1197,7 +1221,7 @@ msgid "Reject all"
 msgstr ""
 
 #: src/Admin/Tabs/ConsentsTab.php:46
-#: src/Admin/Tabs/DashboardTab.php:125
+#: src/Admin/Tabs/DashboardTab.php:129
 msgid "Custom choice"
 msgstr ""
 
@@ -1243,7 +1267,7 @@ msgstr ""
 #: src/Admin/Tabs/ConsentsTab.php:58
 #: src/Admin/Tabs/ConsentsTab.php:68
 #: src/Admin/Tabs/ConsentsTab.php:119
-#: src/Admin/Tabs/DashboardTab.php:187
+#: src/Admin/Tabs/DashboardTab.php:191
 #: src/Privacy/PersonalData.php:110
 msgid "Region"
 msgstr ""
@@ -1323,7 +1347,7 @@ msgid "No decisions yet."
 msgstr ""
 
 #: src/Admin/Tabs/ConsentsTab.php:124
-#: src/Admin/Tabs/DashboardTab.php:150
+#: src/Admin/Tabs/DashboardTab.php:154
 msgid "unknown"
 msgstr ""
 
@@ -1339,285 +1363,285 @@ msgstr ""
 msgid "Delete records older than the retention period now"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:50
+#: src/Admin/Tabs/DashboardTab.php:51
 #: src/Admin/Tabs/IntegrationsTab.php:54
 #: src/Admin/Tabs/IntegrationsTab.php:56
 msgid "Status"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:50
+#: src/Admin/Tabs/DashboardTab.php:51
 #: assets/js/blocks-editor.js:97
 msgid "Consent"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:58
+#: src/Admin/Tabs/DashboardTab.php:59
 msgid "Blocking before consent"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:60
+#: src/Admin/Tabs/DashboardTab.php:61
 msgid "On, strict"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:60
+#: src/Admin/Tabs/DashboardTab.php:61
 msgid "On, safe"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:64
+#: src/Admin/Tabs/DashboardTab.php:65
 #: src/Settings/Schema.php:383
 msgid "Google Consent Mode v2"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:66
+#: src/Admin/Tabs/DashboardTab.php:67
 msgid "Advanced"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:66
+#: src/Admin/Tabs/DashboardTab.php:67
 msgid "Basic"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:72
+#: src/Admin/Tabs/DashboardTab.php:73
 msgid "In the browser"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:73
+#: src/Admin/Tabs/DashboardTab.php:74
 msgid "In the HTML"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:74
+#: src/Admin/Tabs/DashboardTab.php:75
 msgid "One preset everywhere"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:76
+#: src/Admin/Tabs/DashboardTab.php:77
 #: src/Admin/Tabs/RegionsTab.php:41
 #: src/Settings/Schema.php:334
 msgid "Region detection"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:77
+#: src/Admin/Tabs/DashboardTab.php:78
 #: src/Privacy/PersonalData.php:114
 msgid "Policy version"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:79
+#: src/Admin/Tabs/DashboardTab.php:80
 msgid "Banner settings"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:79
+#: src/Admin/Tabs/DashboardTab.php:80
 msgid "View the site"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:86
+#: src/Admin/Tabs/DashboardTab.php:87
 #: src/Admin/Tabs/ServicesTab.php:112
 msgid "Inventory"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:95
+#: src/Admin/Tabs/DashboardTab.php:96
 msgid "To review"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:97
+#: src/Admin/Tabs/DashboardTab.php:98
 msgid "Review services"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:100
+#: src/Admin/Tabs/DashboardTab.php:101
 #: src/Admin/Tabs/ScannerTab.php:35
 msgid "Last scan"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:102
+#: src/Admin/Tabs/DashboardTab.php:103
 msgid "Finished"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:103
+#: src/Admin/Tabs/DashboardTab.php:104
 msgid "Pages"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:105
+#: src/Admin/Tabs/DashboardTab.php:109
 #: src/Admin/Tabs/ScannerTab.php:80
 msgid "Before-consent check"
 msgstr ""
 
 #. translators: %d: count.
-#: src/Admin/Tabs/DashboardTab.php:106
+#: src/Admin/Tabs/DashboardTab.php:110
 #, php-format
 msgid "%d OK"
 msgstr ""
 
 #. translators: %d: count.
-#: src/Admin/Tabs/DashboardTab.php:108
+#: src/Admin/Tabs/DashboardTab.php:112
 #, php-format
 msgid "%d to fix"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:112
+#: src/Admin/Tabs/DashboardTab.php:116
 msgid "Open the scanner"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:120
+#: src/Admin/Tabs/DashboardTab.php:124
 msgid "Decisions in the last 30 days"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:120
+#: src/Admin/Tabs/DashboardTab.php:124
 msgid "Counted from the consent log, without tracking anyone."
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:123
+#: src/Admin/Tabs/DashboardTab.php:127
 msgid "Accepted all"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:124
+#: src/Admin/Tabs/DashboardTab.php:128
 msgid "Rejected all"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:126
+#: src/Admin/Tabs/DashboardTab.php:130
 msgid "Accepted from a placeholder"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:127
+#: src/Admin/Tabs/DashboardTab.php:131
 msgid "Notice acknowledged"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:128
+#: src/Admin/Tabs/DashboardTab.php:132
 msgid "Closed (rejected)"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:143
+#: src/Admin/Tabs/DashboardTab.php:147
 msgid "Requests that send the visitor IP address to third parties"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:143
+#: src/Admin/Tabs/DashboardTab.php:147
 msgid "These resources load without cookies but still transfer the IP address (LG München I, 3 O 17493/20 on Google Fonts). Host fonts locally, switch off the emoji CDN and hold back Gravatar."
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:143
+#: src/Admin/Tabs/DashboardTab.php:147
 msgid "Beyond cookies"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:155
+#: src/Admin/Tabs/DashboardTab.php:159
 #: src/Admin/Tabs/ToolsTab.php:64
 msgid "Host Google Fonts locally"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:155
+#: src/Admin/Tabs/DashboardTab.php:159
 msgid "Emoji and Gravatar"
 msgstr ""
 
 #. translators: %s: plugin names.
-#: src/Admin/Tabs/DashboardTab.php:169
+#: src/Admin/Tabs/DashboardTab.php:173
 #, php-format
 msgid "Another consent plugin is active: %s. Deactivate it to avoid two banners."
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:176
+#: src/Admin/Tabs/DashboardTab.php:180
 msgid "Google AdSense detected."
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:176
+#: src/Admin/Tabs/DashboardTab.php:180
 msgid "Google requires publishers that show ads in the EEA, the UK and Switzerland to use a Google-certified CMP registered with IAB Europe (TCF v2.2). This plugin is not certified, so ads wait for marketing consent and Google may serve limited ads there. Google Ads and GA4 only need Consent Mode v2, which is included."
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:188
+#: src/Admin/Tabs/DashboardTab.php:192
 msgid "Scan"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:189
+#: src/Admin/Tabs/DashboardTab.php:193
 #: src/Admin/Tabs/Tab.php:122
 msgid "Review"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:190
-#: src/Admin/Tabs/DashboardTab.php:230
+#: src/Admin/Tabs/DashboardTab.php:194
+#: src/Admin/Tabs/DashboardTab.php:234
 msgid "Appearance"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:191
-#: src/Admin/Tabs/DashboardTab.php:238
+#: src/Admin/Tabs/DashboardTab.php:195
+#: src/Admin/Tabs/DashboardTab.php:242
 msgid "Publish"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:206
+#: src/Admin/Tabs/DashboardTab.php:210
 msgid "Where are your visitors?"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:206
+#: src/Admin/Tabs/DashboardTab.php:210
 msgid "Choose whether the rules follow the visitor region (GDPR in Europe, CCPA in California and so on) or one preset applies everywhere. Without a CDN header or a local database every visitor gets the strictest opt-in rules, which is always lawful."
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:206
+#: src/Admin/Tabs/DashboardTab.php:210
 msgid "Step 1 of 5"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:210
-#: src/Admin/Tabs/DashboardTab.php:226
-#: src/Admin/Tabs/DashboardTab.php:234
+#: src/Admin/Tabs/DashboardTab.php:214
+#: src/Admin/Tabs/DashboardTab.php:230
+#: src/Admin/Tabs/DashboardTab.php:238
 msgid "Continue"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:214
+#: src/Admin/Tabs/DashboardTab.php:218
 msgid "Scan the site"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:214
+#: src/Admin/Tabs/DashboardTab.php:218
 msgid "The scanner loads pages of your site on this server and recognises services and cookies with the built-in database. Nothing is sent to external services."
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:214
+#: src/Admin/Tabs/DashboardTab.php:218
 msgid "Step 2 of 5"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:216
+#: src/Admin/Tabs/DashboardTab.php:220
 msgid "Start the scan"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:216
+#: src/Admin/Tabs/DashboardTab.php:220
 msgid "Skip"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:222
+#: src/Admin/Tabs/DashboardTab.php:226
 msgid "Review what was found"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:222
+#: src/Admin/Tabs/DashboardTab.php:226
 msgid "Known services are already in their categories. Items without a category are listed in Services and cookies; you can assign them now or later."
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:222
+#: src/Admin/Tabs/DashboardTab.php:226
 msgid "Step 3 of 5"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:226
+#: src/Admin/Tabs/DashboardTab.php:230
 msgid "Edit services"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:230
+#: src/Admin/Tabs/DashboardTab.php:234
 msgid "\"Accept all\" and \"Reject all\" always have the same visual weight. Colours follow the theme unless you pick your own."
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:230
+#: src/Admin/Tabs/DashboardTab.php:234
 msgid "Step 4 of 5"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:238
+#: src/Admin/Tabs/DashboardTab.php:242
 msgid "From now on visitors see the banner and nothing optional loads before their consent. Clear the page cache after publishing."
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:238
+#: src/Admin/Tabs/DashboardTab.php:242
 msgid "Step 5 of 5"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:239
+#: src/Admin/Tabs/DashboardTab.php:243
 msgid "Add the Cookie declaration block or the [bwcc_cookie_declaration] shortcode to your cookie or privacy policy page."
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:239
+#: src/Admin/Tabs/DashboardTab.php:243
 msgid "Add a \"Cookie settings\" link to the footer menu: a custom link with the URL #bwcc-settings."
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:242
+#: src/Admin/Tabs/DashboardTab.php:246
 msgid "Publish the banner"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:246
+#: src/Admin/Tabs/DashboardTab.php:250
 msgid "Skip the wizard"
 msgstr ""
 
@@ -2391,167 +2415,167 @@ msgstr ""
 msgid "Used by advertising partners to show relevant ads and measure campaigns, also on other sites. Includes embedded videos and maps that track viewers."
 msgstr ""
 
-#: src/Diagnostics/Diagnostics.php:170
+#: src/Diagnostics/Diagnostics.php:179
 msgid "The site could not load its own page (loopback request)."
 msgstr ""
 
-#: src/Diagnostics/Diagnostics.php:222
+#: src/Diagnostics/Diagnostics.php:231
 msgid "The consent script is missing from the head."
 msgstr ""
 
-#: src/Diagnostics/Diagnostics.php:223
+#: src/Diagnostics/Diagnostics.php:232
 msgid "The banner is switched off, the theme does not call wp_head(), or a cache serves an old page. Clear the page cache."
 msgstr ""
 
-#: src/Diagnostics/Diagnostics.php:232
+#: src/Diagnostics/Diagnostics.php:241
 msgid "Consent Mode default is the first script in the head."
 msgstr ""
 
-#: src/Diagnostics/Diagnostics.php:232
+#: src/Diagnostics/Diagnostics.php:241
 msgid "Another script runs before the consent script in the head."
 msgstr ""
 
-#: src/Diagnostics/Diagnostics.php:233
+#: src/Diagnostics/Diagnostics.php:242
 msgid "Switch on \"Block before consent\" so the consent script is inserted right after <head>, or exclude the plugin scripts from optimisation plugins."
 msgstr ""
 
-#: src/Diagnostics/Diagnostics.php:240
+#: src/Diagnostics/Diagnostics.php:249
 msgid "Google tags load after the Consent Mode default."
 msgstr ""
 
-#: src/Diagnostics/Diagnostics.php:240
+#: src/Diagnostics/Diagnostics.php:249
 msgid "A Google tag loads before the Consent Mode default."
 msgstr ""
 
 #. translators: %s: script URL.
-#: src/Diagnostics/Diagnostics.php:292
+#: src/Diagnostics/Diagnostics.php:301
 #, php-format
 msgid "A tracking script runs before consent: %s"
 msgstr ""
 
 #. translators: %s: script URL.
-#: src/Diagnostics/Diagnostics.php:292
+#: src/Diagnostics/Diagnostics.php:301
 #, php-format
 msgid "An unknown external script runs before consent: %s"
 msgstr ""
 
-#: src/Diagnostics/Diagnostics.php:293
+#: src/Diagnostics/Diagnostics.php:302
 msgid "The service is known but its script was not held back. Check that \"Block before consent\" is on and clear the page cache."
 msgstr ""
 
-#: src/Diagnostics/Diagnostics.php:293
+#: src/Diagnostics/Diagnostics.php:302
 msgid "Classify the host in Services and cookies, add it to \"Never block\" if it is necessary, or switch to the strict mode."
 msgstr ""
 
 #. translators: %s: service name.
-#: src/Diagnostics/Diagnostics.php:305
+#: src/Diagnostics/Diagnostics.php:314
 #, php-format
 msgid "An inline %s snippet runs before consent."
 msgstr ""
 
 #. translators: %s: iframe URL.
-#: src/Diagnostics/Diagnostics.php:331
+#: src/Diagnostics/Diagnostics.php:340
 #, php-format
 msgid "An embedded frame loads before consent: %s"
 msgstr ""
 
 #. translators: %s: host name.
-#: src/Diagnostics/Diagnostics.php:378
+#: src/Diagnostics/Diagnostics.php:387
 #, php-format
 msgid "The browser contacts %s before consent and sends the visitor IP address."
 msgstr ""
 
-#: src/Diagnostics/Diagnostics.php:379
+#: src/Diagnostics/Diagnostics.php:388
 msgid "Unknown third-party resource."
 msgstr ""
 
 #. translators: %s: cookie name.
-#: src/Diagnostics/Diagnostics.php:392
+#: src/Diagnostics/Diagnostics.php:401
 #, php-format
 msgid "Necessary cookie set before consent: %s"
 msgstr ""
 
 #. translators: %s: cookie name.
-#: src/Diagnostics/Diagnostics.php:392
+#: src/Diagnostics/Diagnostics.php:401
 #, php-format
 msgid "Cookie set before consent: %s"
 msgstr ""
 
-#: src/Diagnostics/Diagnostics.php:393
+#: src/Diagnostics/Diagnostics.php:402
 msgid "Unknown cookie. Find the plugin that sets it or classify it."
 msgstr ""
 
-#: src/Diagnostics/Diagnostics.php:401
+#: src/Diagnostics/Diagnostics.php:410
 msgid "No cookies are set before consent."
 msgstr ""
 
-#: src/Diagnostics/Diagnostics.php:415
+#: src/Diagnostics/Diagnostics.php:424
 msgid "No tracking script, inline snippet or embed runs before consent."
 msgstr ""
 
-#: src/Diagnostics/Diagnostics.php:445
+#: src/Diagnostics/Diagnostics.php:454
 msgid "Banner and blocking before consent are on."
 msgstr ""
 
-#: src/Diagnostics/Diagnostics.php:445
+#: src/Diagnostics/Diagnostics.php:454
 msgid "The banner or the blocking before consent is off."
 msgstr ""
 
-#: src/Diagnostics/Diagnostics.php:454
+#: src/Diagnostics/Diagnostics.php:463
 msgid "No other cookie consent plugin is active."
 msgstr ""
 
 #. translators: %s: plugin names.
-#: src/Diagnostics/Diagnostics.php:456
+#: src/Diagnostics/Diagnostics.php:465
 #, php-format
 msgid "Another consent plugin is active: %s. Deactivate it to avoid two banners and blocking conflicts."
 msgstr ""
 
-#: src/Diagnostics/Diagnostics.php:468
+#: src/Diagnostics/Diagnostics.php:477
 msgid "Google AdSense found: Google requires a certified IAB TCF v2.2 CMP in the EEA, the UK and Switzerland."
 msgstr ""
 
-#: src/Diagnostics/Diagnostics.php:469
+#: src/Diagnostics/Diagnostics.php:478
 msgid "This plugin is not a Google-certified CMP and has no IAB CMP ID. Ads are blocked until marketing consent, but Google may serve limited or no ads to visitors from these regions. Use a certified CMP for AdSense, Ad Manager or AdMob there. Google Ads and GA4 as an advertiser only need Consent Mode v2, which this plugin provides."
 msgstr ""
 
-#: src/Diagnostics/Diagnostics.php:477
+#: src/Diagnostics/Diagnostics.php:486
 msgid "WP Consent API is active and receives the decisions."
 msgstr ""
 
-#: src/Diagnostics/Diagnostics.php:477
+#: src/Diagnostics/Diagnostics.php:486
 msgid "WP Consent API is not installed. Install it if WooCommerce, Site Kit or other plugins should follow the decisions on their own."
 msgstr ""
 
 #. translators: 1: region code, 2: source.
-#: src/Diagnostics/Diagnostics.php:489
+#: src/Diagnostics/Diagnostics.php:498
 #, php-format
 msgid "Region of this request: %1$s (from %2$s)."
 msgstr ""
 
-#: src/Diagnostics/Diagnostics.php:492
+#: src/Diagnostics/Diagnostics.php:501
 msgid "No CDN country header and no local database: every visitor gets the strictest preset (opt-in). This is safe; add a header or an MMDB file for regional rules."
 msgstr ""
 
-#: src/Diagnostics/Diagnostics.php:493
+#: src/Diagnostics/Diagnostics.php:502
 msgid "A local MMDB database is configured."
 msgstr ""
 
 #. translators: %s: plugin names.
-#: src/Diagnostics/Diagnostics.php:503
+#: src/Diagnostics/Diagnostics.php:512
 #, php-format
 msgid "Page cache detected: %s. The banner works with cached pages; exclude the plugin scripts from delay and combine options."
 msgstr ""
 
-#: src/Diagnostics/Diagnostics.php:504
+#: src/Diagnostics/Diagnostics.php:513
 msgid "Exclude \"bwcc-head\", \"bwccConfig\", \"beziworld-cookie-consent/assets/js/\" and scripts with type=\"text/plain\" from JavaScript delay, defer and combine settings. Clear the page cache after changing the banner or the services."
 msgstr ""
 
-#: src/Diagnostics/Diagnostics.php:512
+#: src/Diagnostics/Diagnostics.php:521
 msgid "The consent cookie is sent only over HTTPS (Secure)."
 msgstr ""
 
-#: src/Diagnostics/Diagnostics.php:512
+#: src/Diagnostics/Diagnostics.php:521
 msgid "The site does not use HTTPS, so the consent cookie cannot be marked Secure."
 msgstr ""
 

@@ -120,11 +120,20 @@ class Diagnostics {
 	 * @return array{ok: int, fix: int}
 	 */
 	public function pre_consent_summary(): array {
-		$result = $this->run_pre_consent();
-		$fix    = 0;
-		$ok     = 0;
-		foreach ( $result['checks'] as $check ) {
-			if ( 'fix' === $check['status'] ) {
+		return self::count_checks( (array) $this->run_pre_consent()['checks'] );
+	}
+
+	/**
+	 * Counts passed checks and checks that need a fix.
+	 *
+	 * @param array<int, array<string, mixed>> $checks Stored checks.
+	 * @return array{ok: int, fix: int}
+	 */
+	public static function count_checks( array $checks ): array {
+		$fix = 0;
+		$ok  = 0;
+		foreach ( $checks as $check ) {
+			if ( 'fix' === ( $check['status'] ?? '' ) ) {
 				++$fix;
 			} else {
 				++$ok;

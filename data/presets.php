@@ -118,7 +118,7 @@ return array(
 		),
 	),
 	'us_states'      => array(
-		'label'         => 'US states with privacy laws',
+		'label'         => __( 'US states with privacy laws', 'beziworld-cookie-consent' ),
 		'model'         => 'opt-out',
 		'regions'       => array( 'US-CO', 'US-CT', 'US-TX', 'US-OR', 'US-MT', 'US-DE', 'US-NH', 'US-NE', 'US-NJ', 'US-MN', 'US-MD', 'US-VA', 'US-UT', 'US-IA', 'US-TN', 'US-IN', 'US-KY', 'US-RI' ),
 		'optout_cats'   => $bwcc_optional,
@@ -136,7 +136,7 @@ return array(
 		),
 	),
 	'us_other'       => array(
-		'label'         => 'Other US states',
+		'label'         => __( 'Other US states', 'beziworld-cookie-consent' ),
 		'model'         => 'notice',
 		'regions'       => array( 'US-AL', 'US-AK', 'US-AZ', 'US-AR', 'US-FL', 'US-GA', 'US-HI', 'US-ID', 'US-IL', 'US-KS', 'US-LA', 'US-ME', 'US-MA', 'US-MI', 'US-MS', 'US-MO', 'US-NV', 'US-NM', 'US-NY', 'US-NC', 'US-ND', 'US-OH', 'US-OK', 'US-PA', 'US-SC', 'US-SD', 'US-VT', 'US-WA', 'US-WV', 'US-WI', 'US-WY', 'US-DC', 'PR', 'GU', 'VI', 'AS', 'MP' ),
 		'optout_cats'   => $bwcc_optional,
@@ -146,7 +146,7 @@ return array(
 		'choices_link'  => true,
 		'close_rejects' => false,
 		'strictness'    => 0,
-		'laws'          => 'No comprehensive state privacy law; sector laws (for example COPPA, Washington My Health My Data Act) still apply',
+		'laws'          => __( 'No comprehensive state privacy law; sector laws (for example COPPA, Washington My Health My Data Act) still apply', 'beziworld-cookie-consent' ),
 		'sources'       => array( 'https://iapp.org/resources/article/us-state-privacy-legislation-tracker/' ),
 	),
 	'ca_quebec'      => array(
@@ -330,7 +330,7 @@ return array(
 		'sources'       => array( 'https://www.gov.il/en/departments/the_privacy_protection_authority' ),
 	),
 	'notice_only'    => array(
-		'label'         => 'Notice only',
+		'label'         => __( 'Notice only', 'beziworld-cookie-consent' ),
 		'model'         => 'notice',
 		'regions'       => array( 'SG', 'AR', 'MX', 'CL', 'CO', 'PE', 'MY', 'PH', 'ID', 'HK', 'TW' ),
 		'optout_cats'   => $bwcc_optional,
@@ -344,7 +344,7 @@ return array(
 		'sources'       => array( 'https://www.pdpc.gov.sg/guidelines-and-consultation' ),
 	),
 	'strict_default' => array(
-		'label'         => 'Unknown region (strictest)',
+		'label'         => __( 'Unknown region (strictest)', 'beziworld-cookie-consent' ),
 		'model'         => 'opt-in',
 		'regions'       => array( 'SA', 'AE', 'TH', 'VN', 'QA', 'BH', 'KW', 'OM', 'EG', 'NG', 'KE' ),
 		'optout_cats'   => array(),
@@ -354,7 +354,7 @@ return array(
 		'choices_link'  => false,
 		'close_rejects' => true,
 		'strictness'    => 5,
-		'laws'          => 'Applied when the region cannot be detected, and to countries with consent-based laws (Saudi PDPL, UAE PDPL, Thailand PDPA, Vietnam PDP Law 2025)',
+		'laws'          => __( 'Applied when the region cannot be detected, and to countries with consent-based laws (Saudi PDPL, UAE PDPL, Thailand PDPA, Vietnam PDP Law 2025)', 'beziworld-cookie-consent' ),
 		'sources'       => array(),
 	),
 );

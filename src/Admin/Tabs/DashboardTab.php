@@ -10,6 +10,7 @@ namespace Beziworld\CookieConsent\Admin\Tabs;
 use Beziworld\CookieConsent\Admin\Actions;
 use Beziworld\CookieConsent\Admin\AdminPage;
 use Beziworld\CookieConsent\Admin\Fields;
+use Beziworld\CookieConsent\Diagnostics\Diagnostics;
 use Beziworld\CookieConsent\Integrations\Conflicts;
 
 defined( 'ABSPATH' ) || exit;
@@ -101,11 +102,14 @@ class DashboardTab extends Tab {
 		echo '<dl class="bwcc-dl">';
 		echo '<dt>' . esc_html__( 'Finished', 'beziworld-cookie-consent' ) . '</dt><dd>' . esc_html( $this->date( (int) ( $state['finished'] ?? 0 ) ) ) . '</dd>';
 		echo '<dt>' . esc_html__( 'Pages', 'beziworld-cookie-consent' ) . '</dt><dd>' . esc_html( (string) ( $summary['pages'] ?? 0 ) ) . '</dd>';
-		if ( isset( $summary['diagnostics'] ) ) {
+		// The check can run on its own after a scan, so the stored result is the current one.
+		$last_check = $this->plugin->get( 'diagnostics' )->last();
+		if ( ! empty( $last_check['checks'] ) ) {
+			$check_counts = Diagnostics::count_checks( (array) $last_check['checks'] );
 			echo '<dt>' . esc_html__( 'Before-consent check', 'beziworld-cookie-consent' ) . '</dt><dd>';
-			$this->render_badge( sprintf( /* translators: %d: count. */ __( '%d OK', 'beziworld-cookie-consent' ), (int) $summary['diagnostics']['ok'] ), 'ok' );
+			$this->render_badge( sprintf( /* translators: %d: count. */ __( '%d OK', 'beziworld-cookie-consent' ), $check_counts['ok'] ), 'ok' );
 			echo ' ';
-			$this->render_badge( sprintf( /* translators: %d: count. */ __( '%d to fix', 'beziworld-cookie-consent' ), (int) $summary['diagnostics']['fix'] ), (int) $summary['diagnostics']['fix'] > 0 ? 'danger' : 'ok' );
+			$this->render_badge( sprintf( /* translators: %d: count. */ __( '%d to fix', 'beziworld-cookie-consent' ), $check_counts['fix'] ), $check_counts['fix'] > 0 ? 'danger' : 'ok' );
 			echo '</dd>';
 		}
 		echo '</dl>';

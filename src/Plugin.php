@@ -99,6 +99,8 @@ class Plugin {
 	 */
 	public static function boot(): void {
 
+		add_filter( 'lang_dir_for_domain', array( self::class, 'bundled_languages' ), 10, 3 );
+
 		$plugin = self::instance();
 
 		/**
@@ -120,6 +122,26 @@ class Plugin {
 		 * @param Plugin $plugin Plugin.
 		 */
 		do_action( 'bwcc/loaded', $plugin );
+	}
+
+	/**
+	 * Uses the translations shipped in languages/ when WordPress has none for
+	 * the locale in wp-content/languages/plugins/.
+	 *
+	 * Language packs from translate.wordpress.org therefore always take
+	 * precedence over the bundled catalogue.
+	 *
+	 * @param mixed  $path   Directory WordPress found, or false.
+	 * @param string $domain Text domain.
+	 * @param string $locale Locale.
+	 * @return mixed
+	 */
+	public static function bundled_languages( $path, $domain, $locale ) {
+		if ( 'beziworld-cookie-consent' !== $domain || ( is_string( $path ) && '' !== $path ) ) {
+			return $path;
+		}
+		$dir = BWCC_DIR . 'languages/';
+		return is_readable( $dir . 'beziworld-cookie-consent-' . $locale . '.mo' ) ? $dir : $path;
 	}
 
 	/**
