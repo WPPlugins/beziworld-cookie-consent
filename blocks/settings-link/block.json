@@ -1,0 +1,16 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "beziworld-cookie-consent/settings-link",
+	"title": "Cookie settings link",
+	"category": "widgets",
+	"icon": "admin-generic",
+	"description": "A link that reopens the cookie settings, so visitors can change or withdraw consent.",
+	"keywords": [ "cookie", "consent", "privacy" ],
+	"textdomain": "beziworld-cookie-consent",
+	"attributes": {
+		"text": { "type": "string", "default": "" }
+	},
+	"supports": { "html": false },
+	"editorScript": "bwcc-blocks-editor"
+}

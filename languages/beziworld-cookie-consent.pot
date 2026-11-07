@@ -1,0 +1,3416 @@
+# Copyright (C) 2026 Beziworld
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Beziworld - Cookie Consent 1.0.3\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/beziworld-cookie-consent\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-10-21T19:40:27+02:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: beziworld-cookie-consent\n"
+
+#. Plugin Name of the plugin
+#: beziworld-cookie-consent.php
+msgid "Beziworld - Cookie Consent"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: beziworld-cookie-consent.php
+msgid "https://beziworld.eu/projekty/cookie-consent"
+msgstr ""
+
+#. Description of the plugin
+#: beziworld-cookie-consent.php
+msgid "Fully local cookie consent: built-in scanner, script blocking before consent, Google Consent Mode v2, GTM, WP Consent API, regional legal presets (GDPR, UK, CCPA and more), GPC and a consent log. No external services."
+msgstr ""
+
+#. Author of the plugin
+#: beziworld-cookie-consent.php
+msgid "Beziworld"
+msgstr ""
+
+#. Author URI of the plugin
+#: beziworld-cookie-consent.php
+msgid "https://beziworld.eu/"
+msgstr ""
+
+#: data/services.php:48
+#: data/services.php:60
+#: data/services.php:76
+#: data/services.php:87
+#: data/services.php:103
+#: data/services.php:936
+#: data/services.php:947
+#: data/services.php:959
+msgid "This website"
+msgstr ""
+
+#: data/services.php:52
+msgid "Stores your cookie choices and the detected region, so the banner is not shown on every page."
+msgstr ""
+
+#: data/services.php:54
+msgid "6 to 12 months"
+msgstr ""
+
+#: data/services.php:54
+msgid "Your consent choices and consent ID."
+msgstr ""
+
+#: data/services.php:55
+#: data/services.php:68
+#: data/services.php:71
+#: data/services.php:93
+#: data/services.php:94
+#: data/services.php:96
+#: data/services.php:97
+#: data/services.php:111
+#: data/services.php:212
+#: data/services.php:213
+#: data/services.php:500
+#: data/services.php:633
+#: data/services.php:715
+#: data/services.php:869
+#: data/services.php:954
+msgid "session"
+msgstr ""
+
+#: data/services.php:55
+msgid "Region used to apply the right privacy rules."
+msgstr ""
+
+#: data/services.php:64
+msgid "Log-in sessions, security and comment form features of WordPress."
+msgstr ""
+
+#: data/services.php:66
+#: data/services.php:67
+msgid "session or 14 days"
+msgstr ""
+
+#: data/services.php:66
+msgid "Keeps logged-in users signed in."
+msgstr ""
+
+#: data/services.php:67
+msgid "Secure log-in session."
+msgstr ""
+
+#: data/services.php:68
+msgid "Checks that the browser accepts cookies."
+msgstr ""
+
+#: data/services.php:69
+#: data/services.php:82
+#: data/services.php:123
+#: data/services.php:211
+#: data/services.php:401
+#: data/services.php:419
+#: data/services.php:420
+#: data/services.php:421
+#: data/services.php:451
+#: data/services.php:453
+#: data/services.php:467
+#: data/services.php:535
+#: data/services.php:536
+#: data/services.php:942
+#: data/services.php:966
+msgid "1 year"
+msgstr ""
+
+#: data/services.php:69
+msgid "Interface settings of logged-in users."
+msgstr ""
+
+#: data/services.php:70
+msgid "10 days"
+msgstr ""
+
+#: data/services.php:70
+msgid "Access to password protected posts."
+msgstr ""
+
+#: data/services.php:71
+msgid "Language of the log-in screen."
+msgstr ""
+
+#: data/services.php:75
+msgid "WordPress comments"
+msgstr ""
+
+#: data/services.php:80
+msgid "Remembers the name and e-mail address entered in the comment form when the visitor asks for it."
+msgstr ""
+
+#: data/services.php:82
+msgid "Name, e-mail and website of a commenter."
+msgstr ""
+
+#: data/services.php:91
+msgid "Shopping cart, checkout and customer session of the store."
+msgstr ""
+
+#: data/services.php:93
+msgid "Detects changes of the cart contents."
+msgstr ""
+
+#: data/services.php:94
+msgid "Whether the cart has items."
+msgstr ""
+
+#: data/services.php:95
+msgid "2 days"
+msgstr ""
+
+#: data/services.php:95
+msgid "Customer session with the cart."
+msgstr ""
+
+#: data/services.php:96
+msgid "Recently viewed products widget."
+msgstr ""
+
+#: data/services.php:97
+msgid "Whether the store notice was dismissed."
+msgstr ""
+
+#: data/services.php:102
+#: src/Settings/Schema.php:465
+msgid "WooCommerce order attribution"
+msgstr ""
+
+#: data/services.php:107
+msgid "Records the source of a visit (campaign, referrer) and saves it with the order, to measure which channels bring sales."
+msgstr ""
+
+#: data/services.php:111
+msgid "Source, campaign and session of the visit."
+msgstr ""
+
+#: data/services.php:120
+msgid "Card payments and fraud prevention at the checkout."
+msgstr ""
+
+#: data/services.php:123
+#: data/services.php:124
+msgid "Fraud prevention."
+msgstr ""
+
+#: data/services.php:124
+#: data/services.php:210
+#: data/services.php:468
+#: data/services.php:484
+#: data/services.php:501
+#: data/services.php:632
+msgid "30 minutes"
+msgstr ""
+
+#: data/services.php:134
+msgid "PayPal payment buttons and checkout."
+msgstr ""
+
+#: data/services.php:144
+#: data/services.php:154
+#: data/services.php:164
+msgid "Online payments at the checkout."
+msgstr ""
+
+#: data/services.php:174
+msgid "Protects forms against spam and abuse. Necessary for submitting the protected forms."
+msgstr ""
+
+#: data/services.php:177
+#: data/services.php:352
+#: data/services.php:485
+#: data/services.php:630
+#: data/services.php:631
+#: data/services.php:716
+#: data/services.php:717
+#: data/services.php:747
+#: data/services.php:870
+#: data/services.php:884
+#: data/services.php:910
+msgid "6 months"
+msgstr ""
+
+#: data/services.php:177
+msgid "Risk analysis for spam protection."
+msgstr ""
+
+#: data/services.php:188
+msgid "Protects forms against bots without tracking. Necessary for submitting the protected forms."
+msgstr ""
+
+#: data/services.php:198
+msgid "Protects forms against spam. Necessary for submitting the protected forms."
+msgstr ""
+
+#: data/services.php:208
+msgid "Security and bot protection of the website network."
+msgstr ""
+
+#: data/services.php:210
+msgid "Distinguishes humans from bots."
+msgstr ""
+
+#: data/services.php:211
+msgid "Passed security challenge."
+msgstr ""
+
+#: data/services.php:212
+msgid "Load balancing."
+msgstr ""
+
+#: data/services.php:213
+msgid "Rate limiting."
+msgstr ""
+
+#: data/services.php:217
+msgid "Public library CDN"
+msgstr ""
+
+#: data/services.php:222
+msgid "Delivers JavaScript libraries the site needs to work. The provider receives the visitor IP address; hosting the files locally avoids it."
+msgstr ""
+
+#: data/services.php:232
+msgid "Web fonts loaded from Google servers. Google receives the visitor IP address (LG München I, 3 O 17493/20). Host the fonts locally to avoid it."
+msgstr ""
+
+#: data/services.php:238
+msgid "WordPress emoji (s.w.org)"
+msgstr ""
+
+#: data/services.php:243
+msgid "Emoji images loaded from WordPress.org servers in browsers without emoji support. The server receives the visitor IP address."
+msgstr ""
+
+#: data/services.php:255
+msgid "Profile pictures of commenters and authors. The provider receives the visitor IP address and a hash of the e-mail address."
+msgstr ""
+
+#: data/services.php:266
+msgid "Web fonts from Adobe servers. The provider receives the visitor IP address."
+msgstr ""
+
+#: data/services.php:276
+msgid "Icon font loaded from the Font Awesome CDN. The provider receives the visitor IP address."
+msgstr ""
+
+#: data/services.php:286
+msgid "Web fonts from an EU CDN without logging. The provider receives the visitor IP address."
+msgstr ""
+
+#: data/services.php:297
+msgid "Loads the marketing and statistics tags configured in Tag Manager. With Consent Mode the tags follow your choices."
+msgstr ""
+
+#: data/services.php:309
+msgid "Measures visits, page views and how the site is used."
+msgstr ""
+
+#: data/services.php:314
+#: data/services.php:315
+#: data/services.php:657
+#: data/services.php:733
+msgid "2 years"
+msgstr ""
+
+#: data/services.php:314
+#: data/services.php:316
+msgid "Distinguishes visitors."
+msgstr ""
+
+#: data/services.php:315
+msgid "Keeps the session state."
+msgstr ""
+
+#: data/services.php:316
+#: data/services.php:402
+#: data/services.php:435
+#: data/services.php:452
+#: data/services.php:953
+msgid "1 day"
+msgstr ""
+
+#: data/services.php:317
+msgid "1 minute"
+msgstr ""
+
+#: data/services.php:317
+msgid "Limits the request rate."
+msgstr ""
+
+#: data/services.php:328
+msgid "Measures conversions from Google ads and builds remarketing audiences."
+msgstr ""
+
+#: data/services.php:332
+#: data/services.php:333
+#: data/services.php:368
+#: data/services.php:369
+#: data/services.php:370
+#: data/services.php:400
+#: data/services.php:561
+#: data/services.php:604
+msgid "3 months"
+msgstr ""
+
+#: data/services.php:332
+msgid "Conversion measurement."
+msgstr ""
+
+#: data/services.php:333
+#: data/services.php:421
+msgid "Ad click information."
+msgstr ""
+
+#: data/services.php:334
+#: data/services.php:350
+#: data/services.php:351
+#: data/services.php:384
+#: data/services.php:385
+#: data/services.php:386
+#: data/services.php:436
+#: data/services.php:437
+#: data/services.php:483
+#: data/services.php:575
+#: data/services.php:576
+#: data/services.php:590
+#: data/services.php:617
+msgid "13 months"
+msgstr ""
+
+#: data/services.php:334
+msgid "Ad targeting (doubleclick.net)."
+msgstr ""
+
+#: data/services.php:335
+msgid "15 minutes"
+msgstr ""
+
+#: data/services.php:335
+msgid "Checks cookie support (doubleclick.net)."
+msgstr ""
+
+#: data/services.php:346
+msgid "Shows advertising on this site. In the EEA, the UK and Switzerland Google requires a certified IAB TCF consent platform."
+msgstr ""
+
+#: data/services.php:350
+#: data/services.php:351
+msgid "Ad delivery and measurement."
+msgstr ""
+
+#: data/services.php:352
+msgid "Ad delivery."
+msgstr ""
+
+#: data/services.php:364
+msgid "Measures ad conversions and builds audiences for Facebook and Instagram ads."
+msgstr ""
+
+#: data/services.php:368
+msgid "Identifies browsers for ad delivery."
+msgstr ""
+
+#: data/services.php:369
+msgid "Stores the last ad click."
+msgstr ""
+
+#: data/services.php:370
+msgid "Ad delivery (facebook.com)."
+msgstr ""
+
+#: data/services.php:380
+msgid "Measures ad conversions and builds audiences for TikTok ads."
+msgstr ""
+
+#: data/services.php:384
+#: data/services.php:575
+msgid "Ad measurement."
+msgstr ""
+
+#: data/services.php:385
+msgid "Checks cookie support."
+msgstr ""
+
+#: data/services.php:386
+#: data/services.php:435
+msgid "Session for ad measurement."
+msgstr ""
+
+#: data/services.php:396
+msgid "Measures conversions and builds audiences for LinkedIn ads."
+msgstr ""
+
+#: data/services.php:400
+#: data/services.php:401
+#: data/services.php:590
+#: data/services.php:604
+msgid "Browser identifier."
+msgstr ""
+
+#: data/services.php:402
+msgid "Routing."
+msgstr ""
+
+#: data/services.php:403
+#: data/services.php:404
+#: data/services.php:405
+msgid "1 month"
+msgstr ""
+
+#: data/services.php:403
+msgid "Member conversion tracking."
+msgstr ""
+
+#: data/services.php:404
+#: data/services.php:405
+msgid "Ad audience sync."
+msgstr ""
+
+#: data/services.php:415
+msgid "Measures conversions and builds audiences for Pinterest ads."
+msgstr ""
+
+#: data/services.php:419
+msgid "Conversion tracking."
+msgstr ""
+
+#: data/services.php:420
+msgid "Groups actions of a browser."
+msgstr ""
+
+#: data/services.php:431
+msgid "Measures conversions and builds audiences for Microsoft (Bing) ads."
+msgstr ""
+
+#: data/services.php:436
+#: data/services.php:451
+#: data/services.php:467
+#: data/services.php:483
+#: data/services.php:535
+#: data/services.php:631
+#: data/services.php:657
+#: data/services.php:681
+msgid "Visitor identifier."
+msgstr ""
+
+#: data/services.php:437
+msgid "Microsoft user identifier."
+msgstr ""
+
+#: data/services.php:447
+msgid "Heatmaps and session recordings to understand how visitors use the site."
+msgstr ""
+
+#: data/services.php:452
+msgid "Connects page views of a session."
+msgstr ""
+
+#: data/services.php:453
+msgid "First visit identifier."
+msgstr ""
+
+#: data/services.php:463
+msgid "Heatmaps, recordings and surveys."
+msgstr ""
+
+#: data/services.php:468
+#: data/services.php:484
+#: data/services.php:632
+msgid "Current session."
+msgstr ""
+
+#: data/services.php:469
+#: data/services.php:537
+msgid "up to 1 year"
+msgstr ""
+
+#: data/services.php:469
+msgid "Hotjar features."
+msgstr ""
+
+#: data/services.php:475
+msgid "This website or InnoCraft Ltd. (Matomo Cloud)"
+msgstr ""
+
+#: data/services.php:479
+msgid "Measures visits and page views."
+msgstr ""
+
+#: data/services.php:485
+msgid "Referrer of the visit."
+msgstr ""
+
+#: data/services.php:486
+msgid "30 years"
+msgstr ""
+
+#: data/services.php:486
+msgid "Matomo consent state."
+msgstr ""
+
+#: data/services.php:495
+msgid "Visit statistics of Jetpack."
+msgstr ""
+
+#: data/services.php:500
+msgid "Anonymous visitor identifier."
+msgstr ""
+
+#: data/services.php:501
+msgid "Queued statistics events."
+msgstr ""
+
+#: data/services.php:511
+msgid "Cookieless visit statistics."
+msgstr ""
+
+#: data/services.php:521
+msgid "Cookieless performance and visit statistics."
+msgstr ""
+
+#: data/services.php:531
+msgid "Visit statistics and session recordings."
+msgstr ""
+
+#: data/services.php:536
+msgid "Date of the first visit."
+msgstr ""
+
+#: data/services.php:537
+msgid "Yandex Metrica features."
+msgstr ""
+
+#: data/services.php:547
+#: data/services.php:558
+msgid "Session recordings and heatmaps."
+msgstr ""
+
+#: data/services.php:561
+msgid "Session recording."
+msgstr ""
+
+#: data/services.php:571
+msgid "Measures conversions of X ads."
+msgstr ""
+
+#: data/services.php:576
+msgid "Ad personalisation."
+msgstr ""
+
+#: data/services.php:586
+msgid "Measures conversions of Snapchat ads."
+msgstr ""
+
+#: data/services.php:600
+msgid "Measures conversions of Reddit ads."
+msgstr ""
+
+#: data/services.php:614
+msgid "Retargeting advertising."
+msgstr ""
+
+#: data/services.php:617
+msgid "Ad targeting."
+msgstr ""
+
+#: data/services.php:627
+msgid "Marketing automation, visitor tracking and forms."
+msgstr ""
+
+#: data/services.php:630
+msgid "Visitor tracking."
+msgstr ""
+
+#: data/services.php:633
+msgid "Detects a new session."
+msgstr ""
+
+#: data/services.php:643
+msgid "E-mail marketing: site tracking and pop-up forms."
+msgstr ""
+
+#: data/services.php:654
+msgid "E-mail and SMS marketing with on-site tracking."
+msgstr ""
+
+#: data/services.php:667
+msgid "E-mail marketing and web event tracking."
+msgstr ""
+
+#: data/services.php:677
+msgid "Marketing automation and visitor tracking."
+msgstr ""
+
+#: data/services.php:680
+#: data/services.php:681
+msgid "10 years"
+msgstr ""
+
+#: data/services.php:680
+msgid "Contact identifier."
+msgstr ""
+
+#: data/services.php:691
+msgid "Marketing automation for online stores."
+msgstr ""
+
+#: data/services.php:701
+msgid "Trusted reviews and conversion measurement of the price comparison site."
+msgstr ""
+
+#: data/services.php:712
+msgid "Embedded videos. YouTube sets cookies and can track viewers for advertising."
+msgstr ""
+
+#: data/services.php:715
+msgid "Counts video views."
+msgstr ""
+
+#: data/services.php:716
+msgid "Estimates bandwidth and tracks viewers."
+msgstr ""
+
+#: data/services.php:717
+msgid "Consent state of the viewer."
+msgstr ""
+
+#: data/services.php:718
+msgid "8 months"
+msgstr ""
+
+#: data/services.php:718
+msgid "Player preferences."
+msgstr ""
+
+#: data/services.php:730
+msgid "Embedded videos. Vimeo sets an analytics cookie in the player."
+msgstr ""
+
+#: data/services.php:733
+msgid "Player analytics."
+msgstr ""
+
+#: data/services.php:744
+msgid "Embedded maps. Google receives the visitor IP address and may set cookies."
+msgstr ""
+
+#: data/services.php:747
+msgid "Google preferences and ad personalisation."
+msgstr ""
+
+#: data/services.php:758
+msgid "Embedded maps. The map server receives the visitor IP address."
+msgstr ""
+
+#: data/services.php:769
+msgid "Embedded music player."
+msgstr ""
+
+#: data/services.php:780
+msgid "Embedded audio player."
+msgstr ""
+
+#: data/services.php:791
+msgid "Embedded Instagram posts."
+msgstr ""
+
+#: data/services.php:802
+msgid "Embedded posts and timelines."
+msgstr ""
+
+#: data/services.php:813
+msgid "Embedded TikTok videos."
+msgstr ""
+
+#: data/services.php:824
+msgid "Comment system that tracks readers for advertising."
+msgstr ""
+
+#: data/services.php:834
+msgid "Share buttons that track readers for advertising."
+msgstr ""
+
+#: data/services.php:844
+msgid "Review widgets."
+msgstr ""
+
+#: data/services.php:854
+msgid "Embedded booking calendar."
+msgstr ""
+
+#: data/services.php:865
+#: data/services.php:880
+#: data/services.php:907
+#: data/services.php:930
+msgid "Live chat widget."
+msgstr ""
+
+#: data/services.php:869
+#: data/services.php:910
+msgid "Chat session."
+msgstr ""
+
+#: data/services.php:870
+#: data/services.php:884
+msgid "Chat visitor identifier."
+msgstr ""
+
+#: data/services.php:894
+msgid "Live chat and help desk widget."
+msgstr ""
+
+#: data/services.php:897
+msgid "9 months"
+msgstr ""
+
+#: data/services.php:897
+msgid "Chat session and visitor identifier."
+msgstr ""
+
+#: data/services.php:920
+msgid "Help desk and chat widget."
+msgstr ""
+
+#: data/services.php:940
+#: data/services.php:951
+msgid "Remembers the language of the site."
+msgstr ""
+
+#: data/services.php:942
+#: data/services.php:953
+msgid "Selected language."
+msgstr ""
+
+#: data/services.php:954
+msgid "Browser language redirect check."
+msgstr ""
+
+#: data/services.php:963
+msgid "Firewall and log-in security."
+msgstr ""
+
+#: data/services.php:965
+msgid "12 hours"
+msgstr ""
+
+#: data/services.php:965
+msgid "Firewall check of logged-in users."
+msgstr ""
+
+#: data/services.php:966
+msgid "Log-in alerts."
+msgstr ""
+
+#. translators: %s: plugin name.
+#: src/Admin/AboutTab.php:30
+#, php-format
+msgid "Support for %s"
+msgstr ""
+
+#. translators: %s: plugin name.
+#: src/Admin/AboutTab.php:35
+#, php-format
+msgid "%s is designed, built and maintained by Beziworld, a software studio from Poland."
+msgstr ""
+
+#: src/Admin/AboutTab.php:43
+msgid "Author"
+msgstr ""
+
+#: src/Admin/AboutTab.php:51
+msgid "Visit beziworld.eu"
+msgstr ""
+
+#: src/Admin/AboutTab.php:52
+msgid "Plugin page"
+msgstr ""
+
+#: src/Admin/AboutTab.php:57
+msgid "Support the development"
+msgstr ""
+
+#: src/Admin/AboutTab.php:58
+msgid "The plugin is free and stays free. If it saves you time, you can support its further development with a voluntary bank transfer. It is entirely optional and does not unlock any features."
+msgstr ""
+
+#: src/Admin/AboutTab.php:60
+msgid "Recipient"
+msgstr ""
+
+#: src/Admin/AboutTab.php:61
+msgid "Account number"
+msgstr ""
+
+#: src/Admin/AboutTab.php:63
+#: src/Admin/AdminPage.php:231
+msgid "Copied"
+msgstr ""
+
+#: src/Admin/AboutTab.php:63
+msgid "Copy"
+msgstr ""
+
+#: src/Admin/AboutTab.php:64
+msgid "IBAN / SWIFT (transfers from abroad)"
+msgstr ""
+
+#: src/Admin/AboutTab.php:65
+msgid "Transfer title"
+msgstr ""
+
+#: src/Admin/AboutTab.php:67
+msgid "Thank you. Every contribution goes into maintenance, compatibility updates and new features."
+msgstr ""
+
+#: src/Admin/Actions.php:67
+#: src/Admin/Actions.php:434
+#: src/Admin/AdminPage.php:182
+#: src/Admin/Fields.php:190
+msgid "You do not have permission to access this page."
+msgstr ""
+
+#: src/Admin/Actions.php:73
+#: src/Admin/Fields.php:193
+msgid "These settings are shared from the main site and can only be changed by a network administrator."
+msgstr ""
+
+#: src/Admin/Actions.php:77
+msgid "Unknown action."
+msgstr ""
+
+#: src/Admin/AdminPage.php:93
+#: src/Admin/AdminPage.php:98
+#: src/Admin/AdminShell.php:64
+msgid "Cookie Consent"
+msgstr ""
+
+#: src/Admin/AdminPage.php:115
+msgid "Dashboard"
+msgstr ""
+
+#: src/Admin/AdminPage.php:119
+#: src/Admin/Tabs/DashboardTab.php:100
+#: src/Admin/Tabs/ScannerTab.php:29
+msgid "Scanner"
+msgstr ""
+
+#: src/Admin/AdminPage.php:123
+#: src/Admin/Tabs/DashboardTab.php:86
+msgid "Services and cookies"
+msgstr ""
+
+#: src/Admin/AdminPage.php:127
+#: src/Admin/Tabs/BannerTab.php:44
+#: src/Admin/Tabs/DashboardTab.php:52
+msgid "Banner"
+msgstr ""
+
+#: src/Admin/AdminPage.php:131
+#: src/Admin/Tabs/RegionsTab.php:75
+msgid "Regions"
+msgstr ""
+
+#: src/Admin/AdminPage.php:135
+msgid "Integrations"
+msgstr ""
+
+#: src/Admin/AdminPage.php:139
+#: src/Admin/Tabs/ConsentsTab.php:54
+#: src/Admin/Tabs/DashboardTab.php:120
+#: src/Settings/Schema.php:554
+msgid "Consent log"
+msgstr ""
+
+#: src/Admin/AdminPage.php:143
+msgid "Tools"
+msgstr ""
+
+#: src/Admin/AdminPage.php:147
+#: src/Admin/AdminPage.php:341
+msgid "About the author"
+msgstr ""
+
+#: src/Admin/AdminPage.php:198
+msgid "This site uses the Cookie Consent settings of the main network site."
+msgstr ""
+
+#: src/Admin/AdminPage.php:200
+msgid "Open the main site settings"
+msgstr ""
+
+#. translators: 1: pages done, 2: pages in total.
+#: src/Admin/AdminPage.php:226
+#, php-format
+msgid "Scanning: %1$d of %2$d pages"
+msgstr ""
+
+#: src/Admin/AdminPage.php:227
+msgid "Scan complete. Reloading the results..."
+msgstr ""
+
+#: src/Admin/AdminPage.php:228
+msgid "The request failed. Check the connection and try again."
+msgstr ""
+
+#: src/Admin/AdminPage.php:229
+msgid "Saved"
+msgstr ""
+
+#: src/Admin/AdminPage.php:230
+msgid "Running the check..."
+msgstr ""
+
+#: src/Admin/AdminPage.php:232
+#: src/Admin/Fields.php:112
+#: src/Admin/Fields.php:114
+#: src/Admin/Tabs/IntegrationsTab.php:67
+msgid "On"
+msgstr ""
+
+#: src/Admin/AdminPage.php:233
+#: src/Admin/Fields.php:113
+#: src/Admin/Fields.php:114
+#: src/Admin/Tabs/DashboardTab.php:56
+#: src/Admin/Tabs/DashboardTab.php:62
+#: src/Admin/Tabs/DashboardTab.php:68
+#: src/Admin/Tabs/IntegrationsTab.php:69
+#: src/Settings/Schema.php:521
+msgid "Off"
+msgstr ""
+
+#. translators: %s: contrast ratio, for example 4.52.
+#: src/Admin/AdminPage.php:235
+#, php-format
+msgid "Contrast of the button text: %s:1"
+msgstr ""
+
+#: src/Admin/AdminPage.php:236
+msgid "Too low for WCAG AA (4.5:1). Pick a darker or lighter colour."
+msgstr ""
+
+#: src/Admin/AdminPage.php:251
+msgid "Settings saved. Clear the page cache if the site uses one."
+msgstr ""
+
+#: src/Admin/AdminPage.php:252
+msgid "The settings could not be saved. Please try again or check the database connection."
+msgstr ""
+
+#: src/Admin/AdminPage.php:253
+#: src/Admin/Transfer.php:79
+msgid "The configuration was imported."
+msgstr ""
+
+#: src/Admin/AdminPage.php:254
+msgid "The file is not a valid configuration."
+msgstr ""
+
+#: src/Admin/AdminPage.php:255
+msgid "The policy version was raised. Every visitor will be asked for consent again."
+msgstr ""
+
+#: src/Admin/AdminPage.php:256
+msgid "The geolocation database was uploaded and works."
+msgstr ""
+
+#: src/Admin/AdminPage.php:257
+msgid "The file is not a valid MaxMind DB (MMDB) database."
+msgstr ""
+
+#: src/Admin/AdminPage.php:258
+msgid "The geolocation database was removed."
+msgstr ""
+
+#: src/Admin/AdminPage.php:259
+msgid "The service was saved."
+msgstr ""
+
+#: src/Admin/AdminPage.php:260
+msgid "The service was removed."
+msgstr ""
+
+#: src/Admin/AdminPage.php:261
+msgid "All services are marked as reviewed."
+msgstr ""
+
+#: src/Admin/AdminPage.php:262
+msgid "Local font copies were removed."
+msgstr ""
+
+#: src/Admin/AdminPage.php:263
+msgid "The banner is live. Visitors now see it and nothing optional loads before consent."
+msgstr ""
+
+#: src/Admin/AdminPage.php:264
+msgid "Records older than the retention period were deleted."
+msgstr ""
+
+#: src/Admin/AdminPage.php:265
+msgid "The network setting was saved."
+msgstr ""
+
+#: src/Admin/AdminPage.php:291
+#: src/Admin/AdminPage.php:305
+msgid "Cookie Consent:"
+msgstr ""
+
+#. translators: %s: plugin names.
+#: src/Admin/AdminPage.php:295
+#, php-format
+msgid "Another cookie consent plugin is active (%s). Two banners confuse visitors and the plugins can block each other. Deactivate one of them."
+msgstr ""
+
+#. translators: %d: number of items.
+#: src/Admin/AdminPage.php:309
+#, php-format
+msgid "The scan found %d new service or cookie to review."
+msgid_plural "The scan found %d new services or cookies to review."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin/AdminPage.php:314
+msgid "Review now"
+msgstr ""
+
+#: src/Admin/AdminPage.php:327
+#: src/Admin/Tabs/ScannerTab.php:46
+#: src/Front/Texts.php:35
+#: assets/js/blocks-editor.js:24
+msgid "Settings"
+msgstr ""
+
+#: src/Admin/AdminShell.php:73
+msgid "Cookie Consent sections"
+msgstr ""
+
+#: src/Admin/AdminShell.php:96
+msgid "Documentation"
+msgstr ""
+
+#: src/Admin/AdminShell.php:97
+msgid "Support"
+msgstr ""
+
+#. translators: %s: theme name (Dark, Light or Auto).
+#: src/Admin/AdminShell.php:110
+#: src/Admin/AdminShell.php:115
+#, php-format
+msgid "Theme: %s"
+msgstr ""
+
+#. translators: %s: theme name (Dark, Light or Auto).
+#: src/Admin/AdminShell.php:111
+#: src/Admin/AdminShell.php:115
+#: src/Settings/Schema.php:217
+msgid "Dark"
+msgstr ""
+
+#: src/Admin/AdminShell.php:112
+#: src/Settings/Schema.php:216
+msgid "Light"
+msgstr ""
+
+#: src/Admin/AdminShell.php:113
+msgid "Auto"
+msgstr ""
+
+#: src/Admin/Fields.php:43
+msgid "Save changes"
+msgstr ""
+
+#: src/Admin/Fields.php:133
+msgid "Not set"
+msgstr ""
+
+#. translators: %s: colour field label.
+#: src/Admin/Fields.php:157
+#, php-format
+msgid "Open colour picker for %s"
+msgstr ""
+
+#: src/Admin/Tabs/BannerTab.php:28
+msgid "Behaviour"
+msgstr ""
+
+#: src/Admin/Tabs/BannerTab.php:29
+msgid "Layout and colours"
+msgstr ""
+
+#: src/Admin/Tabs/BannerTab.php:30
+msgid "Texts and links"
+msgstr ""
+
+#: src/Admin/Tabs/BannerTab.php:31
+msgid "Fonts, emoji, avatars"
+msgstr ""
+
+#: src/Admin/Tabs/BannerTab.php:35
+msgid "Blocking keeps scripts, frames and pixels of known services waiting until consent. The page HTML is the same for every visitor, so caches keep working."
+msgstr ""
+
+#: src/Admin/Tabs/BannerTab.php:36
+msgid "\"Accept all\" and \"Reject all\" always have the same size and colour. The preview updates while you change the options."
+msgstr ""
+
+#: src/Admin/Tabs/BannerTab.php:37
+msgid "Leave a field empty to use the translated default text written for the legal model of the visitor region. Custom texts can be translated in WPML or Polylang."
+msgstr ""
+
+#: src/Admin/Tabs/BannerTab.php:38
+msgid "Some resources send the visitor IP address to third parties without any cookie. These options remove or hold back the most common ones."
+msgstr ""
+
+#: src/Admin/Tabs/BannerTab.php:63
+msgid "Preview"
+msgstr ""
+
+#: src/Admin/Tabs/BannerTab.php:63
+msgid "Saved texts are shown in the language of your profile; visitors see their language."
+msgstr ""
+
+#: src/Admin/Tabs/BannerTab.php:63
+#: src/Admin/Tabs/DashboardTab.php:54
+msgid "Live"
+msgstr ""
+
+#: src/Admin/Tabs/ConsentsTab.php:43
+msgid "All methods"
+msgstr ""
+
+#: src/Admin/Tabs/ConsentsTab.php:44
+#: src/Front/Texts.php:33
+msgid "Accept all"
+msgstr ""
+
+#: src/Admin/Tabs/ConsentsTab.php:45
+#: src/Front/Texts.php:34
+msgid "Reject all"
+msgstr ""
+
+#: src/Admin/Tabs/ConsentsTab.php:46
+#: src/Admin/Tabs/DashboardTab.php:125
+msgid "Custom choice"
+msgstr ""
+
+#: src/Admin/Tabs/ConsentsTab.php:47
+msgid "Placeholder"
+msgstr ""
+
+#: src/Admin/Tabs/ConsentsTab.php:48
+#: src/Admin/Tabs/RegionsTab.php:32
+msgid "Notice"
+msgstr ""
+
+#: src/Admin/Tabs/ConsentsTab.php:49
+msgid "Closed"
+msgstr ""
+
+#: src/Admin/Tabs/ConsentsTab.php:50
+msgid "GPC signal"
+msgstr ""
+
+#: src/Admin/Tabs/ConsentsTab.php:51
+msgid "API"
+msgstr ""
+
+#: src/Admin/Tabs/ConsentsTab.php:54
+msgid "Proof of every decision. Visitors see their consent ID in the cookie settings; search for it here. No IP address is stored, only keyed hashes."
+msgstr ""
+
+#: src/Admin/Tabs/ConsentsTab.php:54
+msgid "Proof"
+msgstr ""
+
+#: src/Admin/Tabs/ConsentsTab.php:57
+#: src/Admin/Tabs/ConsentsTab.php:68
+#: src/Privacy/PersonalData.php:94
+msgid "Consent ID"
+msgstr ""
+
+#: src/Admin/Tabs/ConsentsTab.php:57
+msgid "Consent ID or its beginning"
+msgstr ""
+
+#: src/Admin/Tabs/ConsentsTab.php:58
+#: src/Admin/Tabs/ConsentsTab.php:68
+#: src/Admin/Tabs/ConsentsTab.php:119
+#: src/Admin/Tabs/DashboardTab.php:187
+#: src/Privacy/PersonalData.php:110
+msgid "Region"
+msgstr ""
+
+#: src/Admin/Tabs/ConsentsTab.php:58
+msgid "Region, e.g. PL"
+msgstr ""
+
+#: src/Admin/Tabs/ConsentsTab.php:59
+#: src/Admin/Tabs/ConsentsTab.php:68
+#: src/Admin/Tabs/ConsentsTab.php:119
+#: src/Privacy/PersonalData.php:106
+msgid "Method"
+msgstr ""
+
+#: src/Admin/Tabs/ConsentsTab.php:63
+msgid "Search"
+msgstr ""
+
+#. translators: %d: number of records.
+#: src/Admin/Tabs/ConsentsTab.php:66
+#, php-format
+msgid "%d record"
+msgid_plural "%d records"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin/Tabs/ConsentsTab.php:68
+msgid "Time (UTC)"
+msgstr ""
+
+#: src/Admin/Tabs/ConsentsTab.php:68
+#: src/Privacy/PersonalData.php:102
+msgid "Categories"
+msgstr ""
+
+#: src/Admin/Tabs/ConsentsTab.php:68
+#: src/Admin/Tabs/ToolsTab.php:115
+msgid "Versions"
+msgstr ""
+
+#: src/Admin/Tabs/ConsentsTab.php:68
+#: src/Admin/Tabs/ScannerTab.php:56
+msgid "Page"
+msgstr ""
+
+#: src/Admin/Tabs/ConsentsTab.php:73
+msgid "No records."
+msgstr ""
+
+#. translators: 1: policy version, 2: banner version.
+#: src/Admin/Tabs/ConsentsTab.php:89
+#, php-format
+msgid "policy %1$s · banner %2$s"
+msgstr ""
+
+#: src/Admin/Tabs/ConsentsTab.php:113
+msgid "Export CSV"
+msgstr ""
+
+#: src/Admin/Tabs/ConsentsTab.php:117
+msgid "Decisions by region (90 days)"
+msgstr ""
+
+#: src/Admin/Tabs/ConsentsTab.php:117
+#: src/Consent/Categories.php:83
+#: src/Settings/Schema.php:467
+msgid "Statistics"
+msgstr ""
+
+#: src/Admin/Tabs/ConsentsTab.php:119
+msgid "Decisions"
+msgstr ""
+
+#: src/Admin/Tabs/ConsentsTab.php:121
+msgid "No decisions yet."
+msgstr ""
+
+#: src/Admin/Tabs/ConsentsTab.php:124
+#: src/Admin/Tabs/DashboardTab.php:150
+msgid "unknown"
+msgstr ""
+
+#: src/Admin/Tabs/ConsentsTab.php:129
+msgid "Log settings"
+msgstr ""
+
+#: src/Admin/Tabs/ConsentsTab.php:129
+msgid "Retention"
+msgstr ""
+
+#: src/Admin/Tabs/ConsentsTab.php:135
+msgid "Delete records older than the retention period now"
+msgstr ""
+
+#: src/Admin/Tabs/DashboardTab.php:50
+#: src/Admin/Tabs/IntegrationsTab.php:54
+#: src/Admin/Tabs/IntegrationsTab.php:56
+msgid "Status"
+msgstr ""
+
+#: src/Admin/Tabs/DashboardTab.php:50
+#: assets/js/blocks-editor.js:97
+msgid "Consent"
+msgstr ""
+
+#: src/Admin/Tabs/DashboardTab.php:58
+msgid "Blocking before consent"
+msgstr ""
+
+#: src/Admin/Tabs/DashboardTab.php:60
+msgid "On, strict"
+msgstr ""
+
+#: src/Admin/Tabs/DashboardTab.php:60
+msgid "On, safe"
+msgstr ""
+
+#: src/Admin/Tabs/DashboardTab.php:64
+#: src/Settings/Schema.php:383
+msgid "Google Consent Mode v2"
+msgstr ""
+
+#: src/Admin/Tabs/DashboardTab.php:66
+msgid "Advanced"
+msgstr ""
+
+#: src/Admin/Tabs/DashboardTab.php:66
+msgid "Basic"
+msgstr ""
+
+#: src/Admin/Tabs/DashboardTab.php:72
+msgid "In the browser"
+msgstr ""
+
+#: src/Admin/Tabs/DashboardTab.php:73
+msgid "In the HTML"
+msgstr ""
+
+#: src/Admin/Tabs/DashboardTab.php:74
+msgid "One preset everywhere"
+msgstr ""
+
+#: src/Admin/Tabs/DashboardTab.php:76
+#: src/Admin/Tabs/RegionsTab.php:41
+#: src/Settings/Schema.php:334
+msgid "Region detection"
+msgstr ""
+
+#: src/Admin/Tabs/DashboardTab.php:77
+#: src/Privacy/PersonalData.php:114
+msgid "Policy version"
+msgstr ""
+
+#: src/Admin/Tabs/DashboardTab.php:79
+msgid "Banner settings"
+msgstr ""
+
+#: src/Admin/Tabs/DashboardTab.php:79
+msgid "View the site"
+msgstr ""
+
+#: src/Admin/Tabs/DashboardTab.php:86
+#: src/Admin/Tabs/ServicesTab.php:112
+msgid "Inventory"
+msgstr ""
+
+#: src/Admin/Tabs/DashboardTab.php:95
+msgid "To review"
+msgstr ""
+
+#: src/Admin/Tabs/DashboardTab.php:97
+msgid "Review services"
+msgstr ""
+
+#: src/Admin/Tabs/DashboardTab.php:100
+#: src/Admin/Tabs/ScannerTab.php:35
+msgid "Last scan"
+msgstr ""
+
+#: src/Admin/Tabs/DashboardTab.php:102
+msgid "Finished"
+msgstr ""
+
+#: src/Admin/Tabs/DashboardTab.php:103
+msgid "Pages"
+msgstr ""
+
+#: src/Admin/Tabs/DashboardTab.php:105
+#: src/Admin/Tabs/ScannerTab.php:80
+msgid "Before-consent check"
+msgstr ""
+
+#. translators: %d: count.
+#: src/Admin/Tabs/DashboardTab.php:106
+#, php-format
+msgid "%d OK"
+msgstr ""
+
+#. translators: %d: count.
+#: src/Admin/Tabs/DashboardTab.php:108
+#, php-format
+msgid "%d to fix"
+msgstr ""
+
+#: src/Admin/Tabs/DashboardTab.php:112
+msgid "Open the scanner"
+msgstr ""
+
+#: src/Admin/Tabs/DashboardTab.php:120
+msgid "Decisions in the last 30 days"
+msgstr ""
+
+#: src/Admin/Tabs/DashboardTab.php:120
+msgid "Counted from the consent log, without tracking anyone."
+msgstr ""
+
+#: src/Admin/Tabs/DashboardTab.php:123
+msgid "Accepted all"
+msgstr ""
+
+#: src/Admin/Tabs/DashboardTab.php:124
+msgid "Rejected all"
+msgstr ""
+
+#: src/Admin/Tabs/DashboardTab.php:126
+msgid "Accepted from a placeholder"
+msgstr ""
+
+#: src/Admin/Tabs/DashboardTab.php:127
+msgid "Notice acknowledged"
+msgstr ""
+
+#: src/Admin/Tabs/DashboardTab.php:128
+msgid "Closed (rejected)"
+msgstr ""
+
+#: src/Admin/Tabs/DashboardTab.php:143
+msgid "Requests that send the visitor IP address to third parties"
+msgstr ""
+
+#: src/Admin/Tabs/DashboardTab.php:143
+msgid "These resources load without cookies but still transfer the IP address (LG München I, 3 O 17493/20 on Google Fonts). Host fonts locally, switch off the emoji CDN and hold back Gravatar."
+msgstr ""
+
+#: src/Admin/Tabs/DashboardTab.php:143
+msgid "Beyond cookies"
+msgstr ""
+
+#: src/Admin/Tabs/DashboardTab.php:155
+#: src/Admin/Tabs/ToolsTab.php:64
+msgid "Host Google Fonts locally"
+msgstr ""
+
+#: src/Admin/Tabs/DashboardTab.php:155
+msgid "Emoji and Gravatar"
+msgstr ""
+
+#. translators: %s: plugin names.
+#: src/Admin/Tabs/DashboardTab.php:169
+#, php-format
+msgid "Another consent plugin is active: %s. Deactivate it to avoid two banners."
+msgstr ""
+
+#: src/Admin/Tabs/DashboardTab.php:176
+msgid "Google AdSense detected."
+msgstr ""
+
+#: src/Admin/Tabs/DashboardTab.php:176
+msgid "Google requires publishers that show ads in the EEA, the UK and Switzerland to use a Google-certified CMP registered with IAB Europe (TCF v2.2). This plugin is not certified, so ads wait for marketing consent and Google may serve limited ads there. Google Ads and GA4 only need Consent Mode v2, which is included."
+msgstr ""
+
+#: src/Admin/Tabs/DashboardTab.php:188
+msgid "Scan"
+msgstr ""
+
+#: src/Admin/Tabs/DashboardTab.php:189
+#: src/Admin/Tabs/Tab.php:122
+msgid "Review"
+msgstr ""
+
+#: src/Admin/Tabs/DashboardTab.php:190
+#: src/Admin/Tabs/DashboardTab.php:230
+msgid "Appearance"
+msgstr ""
+
+#: src/Admin/Tabs/DashboardTab.php:191
+#: src/Admin/Tabs/DashboardTab.php:238
+msgid "Publish"
+msgstr ""
+
+#: src/Admin/Tabs/DashboardTab.php:206
+msgid "Where are your visitors?"
+msgstr ""
+
+#: src/Admin/Tabs/DashboardTab.php:206
+msgid "Choose whether the rules follow the visitor region (GDPR in Europe, CCPA in California and so on) or one preset applies everywhere. Without a CDN header or a local database every visitor gets the strictest opt-in rules, which is always lawful."
+msgstr ""
+
+#: src/Admin/Tabs/DashboardTab.php:206
+msgid "Step 1 of 5"
+msgstr ""
+
+#: src/Admin/Tabs/DashboardTab.php:210
+#: src/Admin/Tabs/DashboardTab.php:226
+#: src/Admin/Tabs/DashboardTab.php:234
+msgid "Continue"
+msgstr ""
+
+#: src/Admin/Tabs/DashboardTab.php:214
+msgid "Scan the site"
+msgstr ""
+
+#: src/Admin/Tabs/DashboardTab.php:214
+msgid "The scanner loads pages of your site on this server and recognises services and cookies with the built-in database. Nothing is sent to external services."
+msgstr ""
+
+#: src/Admin/Tabs/DashboardTab.php:214
+msgid "Step 2 of 5"
+msgstr ""
+
+#: src/Admin/Tabs/DashboardTab.php:216
+msgid "Start the scan"
+msgstr ""
+
+#: src/Admin/Tabs/DashboardTab.php:216
+msgid "Skip"
+msgstr ""
+
+#: src/Admin/Tabs/DashboardTab.php:222
+msgid "Review what was found"
+msgstr ""
+
+#: src/Admin/Tabs/DashboardTab.php:222
+msgid "Known services are already in their categories. Items without a category are listed in Services and cookies; you can assign them now or later."
+msgstr ""
+
+#: src/Admin/Tabs/DashboardTab.php:222
+msgid "Step 3 of 5"
+msgstr ""
+
+#: src/Admin/Tabs/DashboardTab.php:226
+msgid "Edit services"
+msgstr ""
+
+#: src/Admin/Tabs/DashboardTab.php:230
+msgid "\"Accept all\" and \"Reject all\" always have the same visual weight. Colours follow the theme unless you pick your own."
+msgstr ""
+
+#: src/Admin/Tabs/DashboardTab.php:230
+msgid "Step 4 of 5"
+msgstr ""
+
+#: src/Admin/Tabs/DashboardTab.php:238
+msgid "From now on visitors see the banner and nothing optional loads before their consent. Clear the page cache after publishing."
+msgstr ""
+
+#: src/Admin/Tabs/DashboardTab.php:238
+msgid "Step 5 of 5"
+msgstr ""
+
+#: src/Admin/Tabs/DashboardTab.php:239
+msgid "Add the Cookie declaration block or the [bwcc_cookie_declaration] shortcode to your cookie or privacy policy page."
+msgstr ""
+
+#: src/Admin/Tabs/DashboardTab.php:239
+msgid "Add a \"Cookie settings\" link to the footer menu: a custom link with the URL #bwcc-settings."
+msgstr ""
+
+#: src/Admin/Tabs/DashboardTab.php:242
+msgid "Publish the banner"
+msgstr ""
+
+#: src/Admin/Tabs/DashboardTab.php:246
+msgid "Skip the wizard"
+msgstr ""
+
+#: src/Admin/Tabs/IntegrationsTab.php:26
+msgid "Google Consent Mode and GTM"
+msgstr ""
+
+#: src/Admin/Tabs/IntegrationsTab.php:27
+msgid "Other platforms"
+msgstr ""
+
+#: src/Admin/Tabs/IntegrationsTab.php:35
+msgid "The consent default is the first script of the head, before GTM and gtag, with the stored choice of returning visitors, so nothing is lost and nothing flickers. In the basic mode Google tags wait for consent; in the advanced mode they load with consent denied and send cookieless pings."
+msgstr ""
+
+#: src/Admin/Tabs/IntegrationsTab.php:35
+msgid "Google"
+msgstr ""
+
+#: src/Admin/Tabs/IntegrationsTab.php:37
+msgid "Adapters pass every decision to the platform API. The scripts of these platforms are blocked until consent anyway; the adapters handle withdrawal and platforms loaded in other ways."
+msgstr ""
+
+#: src/Admin/Tabs/IntegrationsTab.php:37
+msgid "Adapters"
+msgstr ""
+
+#: src/Admin/Tabs/IntegrationsTab.php:46
+msgid "Tag Manager setup"
+msgstr ""
+
+#: src/Admin/Tabs/IntegrationsTab.php:46
+msgid "Use these dataLayer events as triggers. Google tags read the consent state themselves; for other tags add a consent check or a trigger on bwcc_consent_update."
+msgstr ""
+
+#: src/Admin/Tabs/IntegrationsTab.php:46
+msgid "GTM"
+msgstr ""
+
+#: src/Admin/Tabs/IntegrationsTab.php:48
+msgid "pushed before GTM loads, with bwcc_categories, bwcc_region, bwcc_preset and bwcc_decided. Fires together with the Consent Initialization trigger."
+msgstr ""
+
+#: src/Admin/Tabs/IntegrationsTab.php:49
+msgid "pushed after every decision, with bwcc_categories and bwcc_method."
+msgstr ""
+
+#: src/Admin/Tabs/IntegrationsTab.php:54
+msgid "Detected"
+msgstr ""
+
+#: src/Admin/Tabs/IntegrationsTab.php:56
+msgid "Integration"
+msgstr ""
+
+#: src/Admin/Tabs/IntegrationsTab.php:56
+msgid "What it does"
+msgstr ""
+
+#: src/Admin/Tabs/IntegrationsTab.php:56
+msgid "On this site"
+msgstr ""
+
+#: src/Admin/Tabs/IntegrationsTab.php:61
+msgid "Found"
+msgstr ""
+
+#: src/Admin/Tabs/IntegrationsTab.php:74
+msgid "The WP Consent API plugin is active."
+msgstr ""
+
+#: src/Admin/Tabs/IntegrationsTab.php:74
+msgid "The WP Consent API plugin is not installed; the integration starts as soon as it is."
+msgstr ""
+
+#: src/Admin/Tabs/IntegrationsTab.php:77
+msgid "IAB TCF v2.2 and Google-certified CMP"
+msgstr ""
+
+#: src/Admin/Tabs/IntegrationsTab.php:77
+msgid "Limitation"
+msgstr ""
+
+#: src/Admin/Tabs/IntegrationsTab.php:78
+msgid "Publishers that show Google ads (AdSense, Ad Manager, AdMob) to visitors in the EEA, the UK and Switzerland must use a consent platform certified by Google that implements IAB TCF v2.2 and is registered with IAB Europe under its own CMP ID. This free, local plugin does not hold such a registration, so it does not provide TCF and is not on the Google list. Ads stay blocked until marketing consent. Advertisers using Google Ads conversion tracking and GA4 only need Consent Mode v2, which is fully supported."
+msgstr ""
+
+#: src/Admin/Tabs/IntegrationsTab.php:79
+msgid "The plugin is prepared for a TCF add-on: it exposes a consent framework interface and hooks for the __tcfapi stub and the TC string."
+msgstr ""
+
+#: src/Admin/Tabs/RegionsTab.php:30
+msgid "Opt-in"
+msgstr ""
+
+#: src/Admin/Tabs/RegionsTab.php:31
+msgid "Opt-out"
+msgstr ""
+
+#: src/Admin/Tabs/RegionsTab.php:35
+msgid "Opt-out of sale, sharing, targeted ads"
+msgstr ""
+
+#: src/Admin/Tabs/RegionsTab.php:36
+msgid "Marketing off by default"
+msgstr ""
+
+#: src/Admin/Tabs/RegionsTab.php:37
+msgid "Not applied"
+msgstr ""
+
+#: src/Admin/Tabs/RegionsTab.php:41
+msgid "The page HTML is the same for everyone. The browser asks a small, never-cached endpoint for the region (CDN headers or the local database) and stores it in a session cookie. Until the answer arrives, and whenever the region is unknown, the strictest preset applies. The device time zone can only make the rules stricter."
+msgstr ""
+
+#: src/Admin/Tabs/RegionsTab.php:41
+msgid "Geolocation"
+msgstr ""
+
+#: src/Admin/Tabs/RegionsTab.php:50
+msgid "Local geolocation database"
+msgstr ""
+
+#: src/Admin/Tabs/RegionsTab.php:50
+msgid "Optional. Upload a GeoLite2 Country or City, GeoIP2 or IP2Location file in MMDB format; it is read by the plugin itself, no extension or service is needed. A City database also gives US states and Canadian provinces."
+msgstr ""
+
+#: src/Admin/Tabs/RegionsTab.php:50
+msgid "MMDB"
+msgstr ""
+
+#: src/Admin/Tabs/RegionsTab.php:55
+msgid "Loaded"
+msgstr ""
+
+#: src/Admin/Tabs/RegionsTab.php:58
+msgid "Remove the database"
+msgstr ""
+
+#: src/Admin/Tabs/RegionsTab.php:61
+msgid "MMDB file"
+msgstr ""
+
+#: src/Admin/Tabs/RegionsTab.php:61
+msgid "Choose an MMDB file"
+msgstr ""
+
+#: src/Admin/Tabs/RegionsTab.php:62
+msgid "Upload"
+msgstr ""
+
+#. translators: 1: region code, 2: source.
+#: src/Admin/Tabs/RegionsTab.php:67
+#, php-format
+msgid "Your current request: %1$s (from %2$s)."
+msgstr ""
+
+#: src/Admin/Tabs/RegionsTab.php:68
+msgid "Your current request: region unknown, the strictest preset applies."
+msgstr ""
+
+#: src/Admin/Tabs/RegionsTab.php:73
+msgid "Legal presets"
+msgstr ""
+
+#: src/Admin/Tabs/RegionsTab.php:73
+msgid "Each region gets the rules of its law. Opt-in: nothing optional before consent, \"Reject all\" on the first layer. Opt-out: optional cookies run until the visitor objects, with \"Do Not Sell or Share\" and Global Privacy Control honoured. Notice: information only. You can shorten or lengthen the time after which visitors are asked again. This is not legal advice."
+msgstr ""
+
+#: src/Admin/Tabs/RegionsTab.php:73
+msgid "Law"
+msgstr ""
+
+#: src/Admin/Tabs/RegionsTab.php:75
+msgid "Preset"
+msgstr ""
+
+#: src/Admin/Tabs/RegionsTab.php:75
+msgid "Model"
+msgstr ""
+
+#: src/Admin/Tabs/RegionsTab.php:75
+msgid "Ask again after"
+msgstr ""
+
+#: src/Admin/Tabs/RegionsTab.php:75
+msgid "Global Privacy Control"
+msgstr ""
+
+#: src/Admin/Tabs/RegionsTab.php:75
+msgid "Law and sources"
+msgstr ""
+
+#. translators: %s: categories.
+#: src/Admin/Tabs/RegionsTab.php:85
+#, php-format
+msgid "Objection-based: %s"
+msgstr ""
+
+#: src/Admin/Tabs/RegionsTab.php:88
+msgid "\"Your Privacy Choices\" link"
+msgstr ""
+
+#: src/Admin/Tabs/RegionsTab.php:92
+msgid "Unknown region"
+msgstr ""
+
+#. translators: %s: preset name.
+#: src/Admin/Tabs/RegionsTab.php:94
+#, php-format
+msgid "Months until %s visitors are asked again"
+msgstr ""
+
+#. translators: %s: preset name.
+#: src/Admin/Tabs/RegionsTab.php:94
+#: src/Settings/Schema.php:563
+msgid "months"
+msgstr ""
+
+#: src/Admin/Tabs/ScannerTab.php:29
+msgid "Local scanner"
+msgstr ""
+
+#: src/Admin/Tabs/ScannerTab.php:29
+msgid "Loads pages of the site through this server as a first-time visitor (home, posts, pages, shop, cart, checkout, archives, pages with forms, search) and recognises scripts, embeds, pixels, stylesheets and cookies with the built-in database. Scripts that set cookies in the browser are found by the browser scanner while you browse the site as an administrator."
+msgstr ""
+
+#: src/Admin/Tabs/ScannerTab.php:31
+msgid "Scan now"
+msgstr ""
+
+#: src/Admin/Tabs/ScannerTab.php:36
+msgid "Pages loaded"
+msgstr ""
+
+#: src/Admin/Tabs/ScannerTab.php:37
+msgid "Services found"
+msgstr ""
+
+#: src/Admin/Tabs/ScannerTab.php:38
+#: src/Admin/Tabs/ServicesTab.php:146
+msgid "New"
+msgstr ""
+
+#: src/Admin/Tabs/ScannerTab.php:39
+#: src/Admin/Tabs/ServicesTab.php:81
+msgid "To classify"
+msgstr ""
+
+#: src/Admin/Tabs/ScannerTab.php:42
+msgid "Google AdSense was found. Google requires a certified IAB TCF v2.2 CMP for ads in the EEA, the UK and Switzerland; this plugin is not certified. See Tools > Diagnostics."
+msgstr ""
+
+#: src/Admin/Tabs/ScannerTab.php:46
+msgid "Schedule and browser scanner"
+msgstr ""
+
+#: src/Admin/Tabs/ScannerTab.php:55
+msgid "Scanned pages"
+msgstr ""
+
+#: src/Admin/Tabs/ScannerTab.php:56
+msgid "HTTP status"
+msgstr ""
+
+#: src/Admin/Tabs/ScannerTab.php:60
+msgid "error"
+msgstr ""
+
+#: src/Admin/Tabs/ScannerTab.php:81
+msgid "Loads pages as a first-time visitor from the EU, without any cookie, and lists every cookie set, every external script, frame and inline tracker that is not held back, and every request that sends the IP address to a third party. It also runs after every scan."
+msgstr ""
+
+#: src/Admin/Tabs/ScannerTab.php:82
+msgid "Compliance"
+msgstr ""
+
+#: src/Admin/Tabs/ScannerTab.php:85
+msgid "Run the check now"
+msgstr ""
+
+#. translators: %s: date.
+#: src/Admin/Tabs/ScannerTab.php:88
+#, php-format
+msgid "Last run: %s"
+msgstr ""
+
+#: src/Admin/Tabs/ScannerTab.php:94
+msgid "No results yet."
+msgstr ""
+
+#. translators: %d: number of items.
+#: src/Admin/Tabs/ServicesTab.php:38
+#: src/Consent/Categories.php:162
+msgid "Unclassified"
+msgstr ""
+
+#. translators: %d: number of items.
+#: src/Admin/Tabs/ServicesTab.php:38
+#, php-format
+msgid "%d item"
+msgid_plural "%d items"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin/Tabs/ServicesTab.php:57
+msgid "Choose a category"
+msgstr ""
+
+#: src/Admin/Tabs/ServicesTab.php:63
+msgid "Ignore (not a tracker)"
+msgstr ""
+
+#: src/Admin/Tabs/ServicesTab.php:82
+msgid "Hosts, cookies and storage keys the database does not know. In the safe mode unknown external scripts are not blocked, so assign a category to everything that tracks visitors."
+msgstr ""
+
+#: src/Admin/Tabs/ServicesTab.php:83
+msgid "Attention"
+msgstr ""
+
+#: src/Admin/Tabs/ServicesTab.php:86
+msgid "Item"
+msgstr ""
+
+#: src/Admin/Tabs/ServicesTab.php:86
+msgid "Type"
+msgstr ""
+
+#: src/Admin/Tabs/ServicesTab.php:86
+msgid "Seen on"
+msgstr ""
+
+#: src/Admin/Tabs/ServicesTab.php:86
+#: src/Admin/Tabs/ServicesTab.php:102
+#: src/Admin/Tabs/ServicesTab.php:119
+#: src/Admin/Tabs/ServicesTab.php:165
+#: src/Admin/Tabs/ServicesTab.php:208
+msgid "Category"
+msgstr ""
+
+#: src/Admin/Tabs/ServicesTab.php:88
+msgid "External host"
+msgstr ""
+
+#: src/Admin/Tabs/ServicesTab.php:89
+#: templates/banner.php:107
+msgid "Cookie"
+msgstr ""
+
+#: src/Admin/Tabs/ServicesTab.php:90
+msgid "Browser storage"
+msgstr ""
+
+#: src/Admin/Tabs/ServicesTab.php:112
+msgid "Services on this site"
+msgstr ""
+
+#: src/Admin/Tabs/ServicesTab.php:112
+msgid "Found by the scanner, recognised from the built-in database and the Open Cookie Database, or added by hand. A changed category applies at once to blocking, the banner and the cookie declaration."
+msgstr ""
+
+#: src/Admin/Tabs/ServicesTab.php:114
+msgid "All"
+msgstr ""
+
+#: src/Admin/Tabs/ServicesTab.php:119
+msgid "Service"
+msgstr ""
+
+#: src/Admin/Tabs/ServicesTab.php:119
+msgid "Cookies and storage"
+msgstr ""
+
+#: src/Admin/Tabs/ServicesTab.php:119
+msgid "Found on"
+msgstr ""
+
+#: src/Admin/Tabs/ServicesTab.php:119
+msgid "In the banner"
+msgstr ""
+
+#: src/Admin/Tabs/ServicesTab.php:119
+msgid "Actions"
+msgstr ""
+
+#: src/Admin/Tabs/ServicesTab.php:134
+msgid "scan"
+msgstr ""
+
+#: src/Admin/Tabs/ServicesTab.php:135
+msgid "built in"
+msgstr ""
+
+#: src/Admin/Tabs/ServicesTab.php:136
+msgid "Open Cookie Database"
+msgstr ""
+
+#: src/Admin/Tabs/ServicesTab.php:137
+msgid "added by hand"
+msgstr ""
+
+#: src/Admin/Tabs/ServicesTab.php:150
+msgid "Needs a certified TCF CMP"
+msgstr ""
+
+#: src/Admin/Tabs/ServicesTab.php:154
+msgid "Sends the IP address"
+msgstr ""
+
+#: src/Admin/Tabs/ServicesTab.php:185
+msgid "storage"
+msgstr ""
+
+#: src/Admin/Tabs/ServicesTab.php:190
+msgid "Show in the banner and the declaration"
+msgstr ""
+
+#. translators: %s: service name.
+#: src/Admin/Tabs/ServicesTab.php:194
+#, php-format
+msgid "Remove %s"
+msgstr ""
+
+#. translators: %s: service name.
+#: src/Admin/Tabs/ServicesTab.php:194
+msgid "Remove"
+msgstr ""
+
+#: src/Admin/Tabs/ServicesTab.php:200
+msgid "Mark everything as reviewed"
+msgstr ""
+
+#: src/Admin/Tabs/ServicesTab.php:203
+msgid "Add a service"
+msgstr ""
+
+#: src/Admin/Tabs/ServicesTab.php:203
+msgid "For services the scanner cannot see, for example scripts added only after a login or in a checkout step. URL patterns are blocked until consent to the chosen category."
+msgstr ""
+
+#: src/Admin/Tabs/ServicesTab.php:203
+msgid "Manual"
+msgstr ""
+
+#: src/Admin/Tabs/ServicesTab.php:206
+#: templates/declaration.php:35
+msgid "Name"
+msgstr ""
+
+#: src/Admin/Tabs/ServicesTab.php:207
+#: templates/declaration.php:36
+msgid "Provider"
+msgstr ""
+
+#: src/Admin/Tabs/ServicesTab.php:217
+msgid "Countries of processing"
+msgstr ""
+
+#: src/Admin/Tabs/ServicesTab.php:218
+msgid "Privacy policy URL of the provider"
+msgstr ""
+
+#: src/Admin/Tabs/ServicesTab.php:219
+#: templates/banner.php:107
+#: templates/declaration.php:37
+msgid "Purpose"
+msgstr ""
+
+#: src/Admin/Tabs/ServicesTab.php:220
+msgid "URL patterns to block, one per line"
+msgstr ""
+
+#: src/Admin/Tabs/ServicesTab.php:221
+msgid "Cookies, one per line: name | lifetime | purpose"
+msgstr ""
+
+#: src/Admin/Tabs/ServicesTab.php:223
+msgid "Add the service"
+msgstr ""
+
+#: src/Admin/Tabs/Tab.php:83
+msgid "No file chosen"
+msgstr ""
+
+#: src/Admin/Tabs/Tab.php:120
+#: src/Front/Texts.php:38
+msgid "OK"
+msgstr ""
+
+#: src/Admin/Tabs/Tab.php:121
+msgid "To fix"
+msgstr ""
+
+#: src/Admin/Tabs/Tab.php:123
+msgid "Info"
+msgstr ""
+
+#: src/Admin/Tabs/Tab.php:158
+msgid "Fix"
+msgstr ""
+
+#: src/Admin/Tabs/Tab.php:184
+msgid "Sections"
+msgstr ""
+
+#: src/Admin/Tabs/ToolsTab.php:28
+#: src/Admin/Tabs/ToolsTab.php:51
+msgid "Diagnostics"
+msgstr ""
+
+#: src/Admin/Tabs/ToolsTab.php:29
+msgid "Local Google Fonts"
+msgstr ""
+
+#: src/Admin/Tabs/ToolsTab.php:30
+msgid "Ask again for consent"
+msgstr ""
+
+#: src/Admin/Tabs/ToolsTab.php:31
+msgid "Export and import"
+msgstr ""
+
+#: src/Admin/Tabs/ToolsTab.php:32
+msgid "Caching and optimisation"
+msgstr ""
+
+#: src/Admin/Tabs/ToolsTab.php:33
+msgid "Shortcodes and blocks"
+msgstr ""
+
+#: src/Admin/Tabs/ToolsTab.php:36
+#: src/Admin/Tabs/ToolsTab.php:181
+msgid "Multisite"
+msgstr ""
+
+#: src/Admin/Tabs/ToolsTab.php:51
+msgid "Environment"
+msgstr ""
+
+#: src/Admin/Tabs/ToolsTab.php:51
+msgid "Checks that need no network request."
+msgstr ""
+
+#: src/Admin/Tabs/ToolsTab.php:64
+msgid "Loading fonts from fonts.googleapis.com sends every visitor IP address to Google; a German court found this unlawful without consent (LG München I, 3 O 17493/20). The tool downloads the stylesheet and the WOFF2 files to this site once; links to Google are then replaced automatically."
+msgstr ""
+
+#: src/Admin/Tabs/ToolsTab.php:64
+msgid "Privacy"
+msgstr ""
+
+#: src/Admin/Tabs/ToolsTab.php:70
+msgid "Local"
+msgstr ""
+
+#. translators: %d: number of files.
+#: src/Admin/Tabs/ToolsTab.php:71
+#, php-format
+msgid "%d file"
+msgid_plural "%d files"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin/Tabs/ToolsTab.php:87
+msgid "Found on the site:"
+msgstr ""
+
+#: src/Admin/Tabs/ToolsTab.php:91
+msgid "Downloading in the background"
+msgstr ""
+
+#: src/Admin/Tabs/ToolsTab.php:94
+msgid "Download failed"
+msgstr ""
+
+#: src/Admin/Tabs/ToolsTab.php:97
+#: src/Admin/Tabs/ToolsTab.php:101
+msgid "Host locally"
+msgstr ""
+
+#: src/Admin/Tabs/ToolsTab.php:101
+msgid "Stylesheet URL"
+msgstr ""
+
+#: src/Admin/Tabs/ToolsTab.php:105
+msgid "Remove local copies"
+msgstr ""
+
+#: src/Admin/Tabs/ToolsTab.php:115
+msgid "Ask every visitor again"
+msgstr ""
+
+#: src/Admin/Tabs/ToolsTab.php:115
+msgid "Raise the policy version after a material change of your privacy or cookie policy. Every stored consent becomes outdated and visitors see the banner again. Consents also expire after the period of their legal preset and when a new service joins a category the visitor accepted."
+msgstr ""
+
+#. translators: %d: version number.
+#: src/Admin/Tabs/ToolsTab.php:117
+#, php-format
+msgid "Current policy version: %d"
+msgstr ""
+
+#: src/Admin/Tabs/ToolsTab.php:119
+msgid "Raise the version and ask again"
+msgstr ""
+
+#: src/Admin/Tabs/ToolsTab.php:127
+msgid "Export the configuration"
+msgstr ""
+
+#: src/Admin/Tabs/ToolsTab.php:127
+msgid "Settings and services as a JSON file, for a backup or another site. The consent log and the site secret are not included."
+msgstr ""
+
+#: src/Admin/Tabs/ToolsTab.php:127
+#: src/Admin/Tabs/ToolsTab.php:131
+msgid "Transfer"
+msgstr ""
+
+#: src/Admin/Tabs/ToolsTab.php:129
+msgid "Download JSON"
+msgstr ""
+
+#: src/Admin/Tabs/ToolsTab.php:131
+msgid "Import a configuration"
+msgstr ""
+
+#: src/Admin/Tabs/ToolsTab.php:131
+msgid "Replaces the settings and the services of this site."
+msgstr ""
+
+#: src/Admin/Tabs/ToolsTab.php:133
+msgid "JSON file"
+msgstr ""
+
+#: src/Admin/Tabs/ToolsTab.php:133
+msgid "Choose a JSON file"
+msgstr ""
+
+#: src/Admin/Tabs/ToolsTab.php:134
+msgid "Import"
+msgstr ""
+
+#: src/Admin/Tabs/ToolsTab.php:135
+msgid "WP-CLI: wp bwcc export --file=config.json and wp bwcc import config.json"
+msgstr ""
+
+#: src/Admin/Tabs/ToolsTab.php:143
+msgid "Caching and optimisation plugins"
+msgstr ""
+
+#: src/Admin/Tabs/ToolsTab.php:143
+msgid "Pages contain the same HTML for every visitor, so full page caching (WP Rocket, LiteSpeed Cache, W3 Total Cache, WP Super Cache, Cloudflare APO) works without exceptions. Only JavaScript optimisation needs a few exclusions."
+msgstr ""
+
+#: src/Admin/Tabs/ToolsTab.php:143
+msgid "Performance"
+msgstr ""
+
+#: src/Admin/Tabs/ToolsTab.php:145
+msgid "Delay JavaScript, defer and combine: exclude \"bwcc-head\", \"bwccConfig\" and \"beziworld-cookie-consent/assets/js/\". The head script already carries data-no-optimize, data-no-defer, data-cfasync=\"false\" and nowprocket."
+msgstr ""
+
+#: src/Admin/Tabs/ToolsTab.php:146
+msgid "Held-back scripts have type=\"text/plain\" and data-bwcc-category; do not let optimisers change their type or move them."
+msgstr ""
+
+#: src/Admin/Tabs/ToolsTab.php:147
+msgid "Do not cache the REST routes /wp-json/bwcc/v1/geo and /wp-json/bwcc/v1/consent (they send no-cache headers; some CDNs need an extra rule)."
+msgstr ""
+
+#: src/Admin/Tabs/ToolsTab.php:148
+msgid "Clear the page cache after changing the banner, the services or the policy version."
+msgstr ""
+
+#: src/Admin/Tabs/ToolsTab.php:149
+msgid "Region detection with a CDN header: let the CDN pass CF-IPCountry (Cloudflare) or CloudFront-Viewer-Country to WordPress; the geo endpoint reads it, the cached page does not need to vary."
+msgstr ""
+
+#: src/Admin/Tabs/ToolsTab.php:158
+msgid "Shortcodes, blocks and links"
+msgstr ""
+
+#: src/Admin/Tabs/ToolsTab.php:158
+msgid "Content"
+msgstr ""
+
+#: src/Admin/Tabs/ToolsTab.php:160
+msgid "Cookie declaration table generated from the scan (also as the \"Cookie declaration\" block)."
+msgstr ""
+
+#: src/Admin/Tabs/ToolsTab.php:161
+msgid "Link that reopens the settings (also as a block). In menus add a custom link with the URL #bwcc-settings."
+msgstr ""
+
+#: src/Admin/Tabs/ToolsTab.php:162
+msgid "\"Your Privacy Choices\" link with the official icon, visible only in US opt-out regions."
+msgstr ""
+
+#: src/Admin/Tabs/ToolsTab.php:163
+msgid "Text and images shown only after consent to a category, optionally with a YouTube, Vimeo or Google Maps embed built from its URL (also as the \"Consent gate\" block). Scripts, iframes and custom HTML are removed."
+msgstr ""
+
+#: src/Admin/Tabs/ToolsTab.php:164
+msgid "Manual blocking for developers: a script or iframe that is already in your theme markup and carries this attribute waits for the category. The plugin never stores script code."
+msgstr ""
+
+#: src/Admin/Tabs/ToolsTab.php:165
+msgid "Attribute that keeps a script or iframe out of the automatic blocking."
+msgstr ""
+
+#: src/Admin/Tabs/ToolsTab.php:172
+msgid "JavaScript API: window.bwcc.getConsent(), setConsent(), open(), onChange(); events bwcc:ready and bwcc:consent. Templates can be overridden in yourtheme/beziworld-cookie-consent/. See docs/developers.md in the plugin folder."
+msgstr ""
+
+#: src/Admin/Tabs/ToolsTab.php:181
+msgid "Settings on the network"
+msgstr ""
+
+#: src/Admin/Tabs/ToolsTab.php:181
+msgid "By default every site has its own settings, services and consent log. Shared mode makes every site use the settings of the main site; services and logs stay per site."
+msgstr ""
+
+#: src/Admin/Tabs/ToolsTab.php:183
+msgid "Share the settings of the main site"
+msgstr ""
+
+#: src/Admin/Tabs/ToolsTab.php:184
+msgid "Save"
+msgstr ""
+
+#: src/Admin/Tabs/ToolsTab.php:184
+msgid "Cancel"
+msgstr ""
+
+#: src/Admin/Transfer.php:51
+msgid "The file is not a Beziworld - Cookie Consent configuration."
+msgstr ""
+
+#: src/Blocking/Placeholders.php:55
+msgid "External content"
+msgstr ""
+
+#: src/Consent/Categories.php:69
+msgid "Necessary"
+msgstr ""
+
+#: src/Consent/Categories.php:70
+msgid "Required for the site to work: security, the shopping cart, payments, forms protection and remembering this choice. They cannot be switched off."
+msgstr ""
+
+#: src/Consent/Categories.php:76
+msgid "Preferences"
+msgstr ""
+
+#: src/Consent/Categories.php:77
+msgid "Remember settings such as language or region and enable embedded content such as avatars."
+msgstr ""
+
+#: src/Consent/Categories.php:84
+msgid "Help us understand how the site is used, so we can improve it. The data is aggregated."
+msgstr ""
+
+#: src/Consent/Categories.php:90
+#: src/Settings/Schema.php:468
+msgid "Marketing"
+msgstr ""
+
+#: src/Consent/Categories.php:91
+msgid "Used by advertising partners to show relevant ads and measure campaigns, also on other sites. Includes embedded videos and maps that track viewers."
+msgstr ""
+
+#: src/Diagnostics/Diagnostics.php:170
+msgid "The site could not load its own page (loopback request)."
+msgstr ""
+
+#: src/Diagnostics/Diagnostics.php:222
+msgid "The consent script is missing from the head."
+msgstr ""
+
+#: src/Diagnostics/Diagnostics.php:223
+msgid "The banner is switched off, the theme does not call wp_head(), or a cache serves an old page. Clear the page cache."
+msgstr ""
+
+#: src/Diagnostics/Diagnostics.php:232
+msgid "Consent Mode default is the first script in the head."
+msgstr ""
+
+#: src/Diagnostics/Diagnostics.php:232
+msgid "Another script runs before the consent script in the head."
+msgstr ""
+
+#: src/Diagnostics/Diagnostics.php:233
+msgid "Switch on \"Block before consent\" so the consent script is inserted right after <head>, or exclude the plugin scripts from optimisation plugins."
+msgstr ""
+
+#: src/Diagnostics/Diagnostics.php:240
+msgid "Google tags load after the Consent Mode default."
+msgstr ""
+
+#: src/Diagnostics/Diagnostics.php:240
+msgid "A Google tag loads before the Consent Mode default."
+msgstr ""
+
+#. translators: %s: script URL.
+#: src/Diagnostics/Diagnostics.php:292
+#, php-format
+msgid "A tracking script runs before consent: %s"
+msgstr ""
+
+#. translators: %s: script URL.
+#: src/Diagnostics/Diagnostics.php:292
+#, php-format
+msgid "An unknown external script runs before consent: %s"
+msgstr ""
+
+#: src/Diagnostics/Diagnostics.php:293
+msgid "The service is known but its script was not held back. Check that \"Block before consent\" is on and clear the page cache."
+msgstr ""
+
+#: src/Diagnostics/Diagnostics.php:293
+msgid "Classify the host in Services and cookies, add it to \"Never block\" if it is necessary, or switch to the strict mode."
+msgstr ""
+
+#. translators: %s: service name.
+#: src/Diagnostics/Diagnostics.php:305
+#, php-format
+msgid "An inline %s snippet runs before consent."
+msgstr ""
+
+#. translators: %s: iframe URL.
+#: src/Diagnostics/Diagnostics.php:331
+#, php-format
+msgid "An embedded frame loads before consent: %s"
+msgstr ""
+
+#. translators: %s: host name.
+#: src/Diagnostics/Diagnostics.php:378
+#, php-format
+msgid "The browser contacts %s before consent and sends the visitor IP address."
+msgstr ""
+
+#: src/Diagnostics/Diagnostics.php:379
+msgid "Unknown third-party resource."
+msgstr ""
+
+#. translators: %s: cookie name.
+#: src/Diagnostics/Diagnostics.php:392
+#, php-format
+msgid "Necessary cookie set before consent: %s"
+msgstr ""
+
+#. translators: %s: cookie name.
+#: src/Diagnostics/Diagnostics.php:392
+#, php-format
+msgid "Cookie set before consent: %s"
+msgstr ""
+
+#: src/Diagnostics/Diagnostics.php:393
+msgid "Unknown cookie. Find the plugin that sets it or classify it."
+msgstr ""
+
+#: src/Diagnostics/Diagnostics.php:401
+msgid "No cookies are set before consent."
+msgstr ""
+
+#: src/Diagnostics/Diagnostics.php:415
+msgid "No tracking script, inline snippet or embed runs before consent."
+msgstr ""
+
+#: src/Diagnostics/Diagnostics.php:445
+msgid "Banner and blocking before consent are on."
+msgstr ""
+
+#: src/Diagnostics/Diagnostics.php:445
+msgid "The banner or the blocking before consent is off."
+msgstr ""
+
+#: src/Diagnostics/Diagnostics.php:454
+msgid "No other cookie consent plugin is active."
+msgstr ""
+
+#. translators: %s: plugin names.
+#: src/Diagnostics/Diagnostics.php:456
+#, php-format
+msgid "Another consent plugin is active: %s. Deactivate it to avoid two banners and blocking conflicts."
+msgstr ""
+
+#: src/Diagnostics/Diagnostics.php:468
+msgid "Google AdSense found: Google requires a certified IAB TCF v2.2 CMP in the EEA, the UK and Switzerland."
+msgstr ""
+
+#: src/Diagnostics/Diagnostics.php:469
+msgid "This plugin is not a Google-certified CMP and has no IAB CMP ID. Ads are blocked until marketing consent, but Google may serve limited or no ads to visitors from these regions. Use a certified CMP for AdSense, Ad Manager or AdMob there. Google Ads and GA4 as an advertiser only need Consent Mode v2, which this plugin provides."
+msgstr ""
+
+#: src/Diagnostics/Diagnostics.php:477
+msgid "WP Consent API is active and receives the decisions."
+msgstr ""
+
+#: src/Diagnostics/Diagnostics.php:477
+msgid "WP Consent API is not installed. Install it if WooCommerce, Site Kit or other plugins should follow the decisions on their own."
+msgstr ""
+
+#. translators: 1: region code, 2: source.
+#: src/Diagnostics/Diagnostics.php:489
+#, php-format
+msgid "Region of this request: %1$s (from %2$s)."
+msgstr ""
+
+#: src/Diagnostics/Diagnostics.php:492
+msgid "No CDN country header and no local database: every visitor gets the strictest preset (opt-in). This is safe; add a header or an MMDB file for regional rules."
+msgstr ""
+
+#: src/Diagnostics/Diagnostics.php:493
+msgid "A local MMDB database is configured."
+msgstr ""
+
+#. translators: %s: plugin names.
+#: src/Diagnostics/Diagnostics.php:503
+#, php-format
+msgid "Page cache detected: %s. The banner works with cached pages; exclude the plugin scripts from delay and combine options."
+msgstr ""
+
+#: src/Diagnostics/Diagnostics.php:504
+msgid "Exclude \"bwcc-head\", \"bwccConfig\", \"beziworld-cookie-consent/assets/js/\" and scripts with type=\"text/plain\" from JavaScript delay, defer and combine settings. Clear the page cache after changing the banner or the services."
+msgstr ""
+
+#: src/Diagnostics/Diagnostics.php:512
+msgid "The consent cookie is sent only over HTTPS (Secure)."
+msgstr ""
+
+#: src/Diagnostics/Diagnostics.php:512
+msgid "The site does not use HTTPS, so the consent cookie cannot be marked Secure."
+msgstr ""
+
+#: src/Docs/PrivacyPolicy.php:47
+msgid "Cookies and similar technologies"
+msgstr ""
+
+#: src/Docs/PrivacyPolicy.php:48
+msgid "We use cookies and similar technologies (local storage, pixels, embedded content). Necessary cookies keep the site working and are set without consent. Preference, statistics and marketing cookies are used only with your consent, which you give, refuse or change in the cookie banner and at any time with the \"Cookie settings\" button. Withdrawing consent deletes the cookies of the withdrawn categories."
+msgstr ""
+
+#: src/Docs/PrivacyPolicy.php:49
+msgid "We store a record of each decision as proof of consent: a random consent ID, the date, the versions of this policy and of the banner, the chosen categories, the detected region and how the decision was made. Instead of your IP address and browser we store keyed hashes that cannot be reversed. Records are deleted after the retention period set by the site owner."
+msgstr ""
+
+#: src/Docs/PrivacyPolicy.php:50
+msgid "If your browser sends a Global Privacy Control signal, we honour it as an opt-out of the sale and sharing of personal information and of targeted advertising where the law requires it, and we switch marketing off by default."
+msgstr ""
+
+#: src/Docs/PrivacyPolicy.php:51
+msgid "The full list of cookies and services, with their providers, purposes, lifetimes and countries, is in our cookie declaration."
+msgstr ""
+
+#: src/Front/Blocks.php:76
+#: src/Front/Shortcodes.php:65
+#: templates/banner.php:57
+#: templates/banner.php:131
+#: templates/gate.php:25
+#: templates/placeholder.php:48
+#: templates/reopen.php:15
+#: assets/js/blocks-editor.js:50
+msgid "Cookie settings"
+msgstr ""
+
+#: src/Front/Embeds.php:91
+msgid "YouTube video"
+msgstr ""
+
+#: src/Front/Embeds.php:123
+msgid "Vimeo video"
+msgstr ""
+
+#: src/Front/Embeds.php:146
+msgid "Google Maps map"
+msgstr ""
+
+#: src/Front/Frontend.php:284
+#: src/Front/Shortcodes.php:85
+msgid "Your Privacy Choices"
+msgstr ""
+
+#. translators: %s: consent category.
+#: src/Front/Shortcodes.php:159
+#, php-format
+msgid "This content is shown after you accept the \"%s\" cookies."
+msgstr ""
+
+#: src/Front/Texts.php:29
+msgid "We value your privacy"
+msgstr ""
+
+#: src/Front/Texts.php:30
+msgid "We use cookies and similar technologies. Necessary ones keep the site working. With your consent we also use them to remember preferences, to measure traffic and for marketing, also by our partners. You can accept all, reject all or choose in the settings, and change your decision at any time with the \"Cookie settings\" button."
+msgstr ""
+
+#: src/Front/Texts.php:31
+msgid "We and our partners use cookies, also for targeted advertising, which may count as \"selling\" or \"sharing\" personal information under US state laws. You can opt out at any time."
+msgstr ""
+
+#: src/Front/Texts.php:32
+msgid "This site uses cookies to work properly and to understand how it is used. You can find the details and change your settings at any time."
+msgstr ""
+
+#: src/Front/Texts.php:36
+msgid "Save choices"
+msgstr ""
+
+#: src/Front/Texts.php:37
+msgid "Do Not Sell or Share My Personal Information"
+msgstr ""
+
+#: src/Geo/HeaderGeoProvider.php:52
+msgid "CDN and proxy headers"
+msgstr ""
+
+#: src/Geo/MmdbGeoProvider.php:69
+msgid "Local MMDB database"
+msgstr ""
+
+#: src/Integrations/IntegrationRegistry.php:59
+msgid "consent default as the first script of the head, consent update after each decision, regional defaults, ads_data_redaction and url_passthrough."
+msgstr ""
+
+#: src/Integrations/IntegrationRegistry.php:69
+msgid "dataLayer events bwcc_consent_default and bwcc_consent_update for the Consent Initialization trigger; optional container."
+msgstr ""
+
+#: src/Integrations/IntegrationRegistry.php:78
+msgid "Shares the decision with WooCommerce, Site Kit and other plugins through wp_set_consent()."
+msgstr ""
+
+#: src/Integrations/IntegrationRegistry.php:88
+msgid "uetq consent default and update for ad_storage."
+msgstr ""
+
+#: src/Integrations/IntegrationRegistry.php:99
+msgid "clarity(\"consentv2\") with ad_Storage and analytics_Storage."
+msgstr ""
+
+#: src/Integrations/IntegrationRegistry.php:110
+msgid "fbq(\"consent\", \"grant\" or \"revoke\")."
+msgstr ""
+
+#: src/Integrations/IntegrationRegistry.php:121
+msgid "ttq.grantConsent() and ttq.revokeConsent()."
+msgstr ""
+
+#: src/Integrations/IntegrationRegistry.php:132
+msgid "requireConsent before tracking, setConsentGiven and forgetConsentGiven."
+msgstr ""
+
+#: src/Integrations/IntegrationRegistry.php:143
+msgid "Blocked until statistics consent; withdrawal deletes the _hj cookies."
+msgstr ""
+
+#: src/Privacy/LocalFonts.php:104
+msgid "This is not a Google Fonts stylesheet URL."
+msgstr ""
+
+#: src/Privacy/LocalFonts.php:119
+msgid "Google Fonts did not return the stylesheet."
+msgstr ""
+
+#. translators: %d: number of font files that could not be downloaded.
+#: src/Privacy/LocalFonts.php:152
+msgid "The stylesheet has no font files."
+msgstr ""
+
+#. translators: %d: number of font files that could not be downloaded.
+#: src/Privacy/LocalFonts.php:152
+#, php-format
+msgid "%d font files could not be downloaded."
+msgstr ""
+
+#: src/Privacy/LocalFonts.php:160
+msgid "The uploads folder is not writable."
+msgstr ""
+
+#. translators: %d: number of font files.
+#: src/Privacy/LocalFonts.php:176
+#, php-format
+msgid "%d font file is now served from this site."
+msgid_plural "%d font files are now served from this site."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Privacy/PersonalData.php:54
+#: src/Privacy/PersonalData.php:69
+#: src/Privacy/PersonalData.php:90
+msgid "Cookie consent records"
+msgstr ""
+
+#: src/Privacy/PersonalData.php:98
+msgid "Date (UTC)"
+msgstr ""
+
+#. translators: %s: site name.
+#: src/Scanner/Scanner.php:316
+#, php-format
+msgid "[%s] New cookies or services to review"
+msgstr ""
+
+#. translators: %d: number of items.
+#: src/Scanner/Scanner.php:318
+#, php-format
+msgid "The scheduled cookie scan found %d new services or items without a category. Review them before they appear in the banner:"
+msgstr ""
+
+#. translators: %s: category name.
+#: src/Services/ServiceStore.php:332
+#, php-format
+msgid "Other services: %s"
+msgstr ""
+
+#: src/Services/ServiceStore.php:333
+msgid "Various"
+msgstr ""
+
+#: src/Settings/Schema.php:127
+msgid "Bar"
+msgstr ""
+
+#: src/Settings/Schema.php:128
+msgid "Box in a corner"
+msgstr ""
+
+#: src/Settings/Schema.php:129
+msgid "Centred dialog"
+msgstr ""
+
+#: src/Settings/Schema.php:136
+msgid "Consent banner"
+msgstr ""
+
+#: src/Settings/Schema.php:137
+msgid "Shows the banner and the preference centre to visitors."
+msgstr ""
+
+#: src/Settings/Schema.php:142
+msgid "Block before consent"
+msgstr ""
+
+#: src/Settings/Schema.php:143
+msgid "Rewrites scripts, iframes and pixels of known services in the page HTML so they wait for consent. The HTML is the same for every visitor, so page caching keeps working."
+msgstr ""
+
+#: src/Settings/Schema.php:148
+msgid "Unknown external scripts"
+msgstr ""
+
+#: src/Settings/Schema.php:150
+msgid "Safe: report them for review, do not block"
+msgstr ""
+
+#: src/Settings/Schema.php:151
+msgid "Strict: block every unknown script from another domain"
+msgstr ""
+
+#: src/Settings/Schema.php:153
+msgid "Scripts of WordPress, the theme and plugins served from this domain are never blocked unless they match a tracking signature."
+msgstr ""
+
+#: src/Settings/Schema.php:158
+msgid "Block injected scripts"
+msgstr ""
+
+#: src/Settings/Schema.php:159
+msgid "Also holds back scripts and iframes that other scripts add to the page later."
+msgstr ""
+
+#: src/Settings/Schema.php:164
+msgid "Never block"
+msgstr ""
+
+#: src/Settings/Schema.php:165
+msgid "One host or URL fragment per line, for example cdn.example.com."
+msgstr ""
+
+#: src/Settings/Schema.php:170
+msgid "Ask again for new services"
+msgstr ""
+
+#: src/Settings/Schema.php:171
+msgid "Shows the banner again when a service is added to a category the visitor accepted."
+msgstr ""
+
+#: src/Settings/Schema.php:176
+msgid "Consent cookie domain"
+msgstr ""
+
+#: src/Settings/Schema.php:178
+msgid "Leave empty for this host only. Enter the parent domain to share the consent between subdomains."
+msgstr ""
+
+#: src/Settings/Schema.php:183
+msgid "Hide the banner from search engine crawlers"
+msgstr ""
+
+#: src/Settings/Schema.php:184
+msgid "Only the banner is hidden; the page content stays the same for crawlers and visitors."
+msgstr ""
+
+#: src/Settings/Schema.php:189
+msgid "Layout"
+msgstr ""
+
+#: src/Settings/Schema.php:195
+msgid "Bar position"
+msgstr ""
+
+#: src/Settings/Schema.php:197
+msgid "Bottom"
+msgstr ""
+
+#: src/Settings/Schema.php:198
+msgid "Top"
+msgstr ""
+
+#: src/Settings/Schema.php:204
+msgid "Corner"
+msgstr ""
+
+#: src/Settings/Schema.php:206
+#: src/Settings/Schema.php:265
+msgid "Bottom right"
+msgstr ""
+
+#: src/Settings/Schema.php:207
+#: src/Settings/Schema.php:264
+msgid "Bottom left"
+msgstr ""
+
+#: src/Settings/Schema.php:213
+msgid "Colour scheme"
+msgstr ""
+
+#: src/Settings/Schema.php:215
+msgid "Auto (follows the device)"
+msgstr ""
+
+#: src/Settings/Schema.php:223
+msgid "Colours"
+msgstr ""
+
+#: src/Settings/Schema.php:225
+msgid "From the theme (theme.json presets)"
+msgstr ""
+
+#: src/Settings/Schema.php:226
+msgid "Custom"
+msgstr ""
+
+#: src/Settings/Schema.php:228
+msgid "Theme colours are used through CSS custom properties with accessible fallbacks."
+msgstr ""
+
+#: src/Settings/Schema.php:233
+msgid "Button colour"
+msgstr ""
+
+#: src/Settings/Schema.php:238
+msgid "Background"
+msgstr ""
+
+#: src/Settings/Schema.php:243
+msgid "Text"
+msgstr ""
+
+#: src/Settings/Schema.php:248
+msgid "Corner radius"
+msgstr ""
+
+#: src/Settings/Schema.php:256
+msgid "Floating settings button"
+msgstr ""
+
+#: src/Settings/Schema.php:257
+msgid "A small, permanent button that reopens the preferences, so consent is as easy to withdraw as to give."
+msgstr ""
+
+#: src/Settings/Schema.php:262
+msgid "Settings button position"
+msgstr ""
+
+#: src/Settings/Schema.php:271
+msgid "Close button"
+msgstr ""
+
+#: src/Settings/Schema.php:272
+msgid "Closing the banner counts as rejecting optional cookies (CNIL)."
+msgstr ""
+
+#: src/Settings/Schema.php:277
+msgid "Lock scrolling in the dialog layout"
+msgstr ""
+
+#: src/Settings/Schema.php:278
+msgid "Off by default: visitors can read the page before deciding."
+msgstr ""
+
+#: src/Settings/Schema.php:283
+msgid "Title"
+msgstr ""
+
+#: src/Settings/Schema.php:288
+msgid "Message (consent regions)"
+msgstr ""
+
+#: src/Settings/Schema.php:293
+msgid "Message (opt-out regions, for example California)"
+msgstr ""
+
+#: src/Settings/Schema.php:298
+msgid "Message (notice-only regions)"
+msgstr ""
+
+#: src/Settings/Schema.php:303
+msgid "Accept button"
+msgstr ""
+
+#: src/Settings/Schema.php:308
+msgid "Reject button"
+msgstr ""
+
+#: src/Settings/Schema.php:313
+msgid "Settings button"
+msgstr ""
+
+#: src/Settings/Schema.php:318
+msgid "Save button"
+msgstr ""
+
+#: src/Settings/Schema.php:323
+msgid "Privacy policy page"
+msgstr ""
+
+#: src/Settings/Schema.php:328
+msgid "Cookie declaration page"
+msgstr ""
+
+#: src/Settings/Schema.php:329
+msgid "A page with the [bwcc_cookie_declaration] shortcode or the Cookie declaration block."
+msgstr ""
+
+#: src/Settings/Schema.php:336
+msgid "In the browser (works with full page caching)"
+msgstr ""
+
+#: src/Settings/Schema.php:337
+msgid "In the page HTML (only without page caching)"
+msgstr ""
+
+#: src/Settings/Schema.php:338
+msgid "Off: one legal preset everywhere"
+msgstr ""
+
+#: src/Settings/Schema.php:340
+msgid "Until the region is known, and whenever it cannot be detected, the strictest preset (opt-in) applies."
+msgstr ""
+
+#: src/Settings/Schema.php:345
+msgid "Preset when detection is off"
+msgstr ""
+
+#: src/Settings/Schema.php:350
+msgid "Country headers"
+msgstr ""
+
+#: src/Settings/Schema.php:351
+msgid "Request headers set by your CDN or proxy, checked in this order. One per line."
+msgstr ""
+
+#: src/Settings/Schema.php:356
+msgid "Region overrides"
+msgstr ""
+
+#: src/Settings/Schema.php:358
+msgid "One per line: country or subdivision code, equals sign, preset id. An override can only make the rules stricter than the built-in mapping when \"Never weaken\" is on."
+msgstr ""
+
+#: src/Settings/Schema.php:363
+msgid "Consent lifetime by legal preset"
+msgstr ""
+
+#: src/Settings/Schema.php:371
+msgid "GPC rejects marketing in consent regions"
+msgstr ""
+
+#: src/Settings/Schema.php:372
+msgid "A Global Privacy Control signal pre-selects \"no\" for marketing where consent is required. In opt-out regions GPC is always honoured as an opt-out of sale, sharing and targeted advertising."
+msgstr ""
+
+#: src/Settings/Schema.php:377
+msgid "Never weaken"
+msgstr ""
+
+#: src/Settings/Schema.php:378
+msgid "Uses the device time zone only to make the rules stricter (a European time zone switches to opt-in), never to relax them."
+msgstr ""
+
+#: src/Settings/Schema.php:384
+msgid "Sends gtag consent default as the first script in the head and consent update after every decision."
+msgstr ""
+
+#: src/Settings/Schema.php:389
+msgid "Consent Mode type"
+msgstr ""
+
+#: src/Settings/Schema.php:391
+msgid "Basic: Google tags are blocked until consent"
+msgstr ""
+
+#: src/Settings/Schema.php:392
+msgid "Advanced: Google tags load with consent denied and send cookieless pings"
+msgstr ""
+
+#: src/Settings/Schema.php:398
+msgid "wait_for_update"
+msgstr ""
+
+#: src/Settings/Schema.php:406
+msgid "ads_data_redaction"
+msgstr ""
+
+#: src/Settings/Schema.php:411
+msgid "url_passthrough"
+msgstr ""
+
+#: src/Settings/Schema.php:416
+msgid "Regional defaults"
+msgstr ""
+
+#: src/Settings/Schema.php:417
+msgid "Until the region is known, adds region-specific defaults (the region parameter) so Google applies opt-out defaults only in opt-out regions."
+msgstr ""
+
+#: src/Settings/Schema.php:422
+msgid "Google Tag Manager container"
+msgstr ""
+
+#: src/Settings/Schema.php:424
+msgid "Optional. Leave empty when the theme or another plugin already adds GTM."
+msgstr ""
+
+#: src/Settings/Schema.php:429
+msgid "WP Consent API"
+msgstr ""
+
+#: src/Settings/Schema.php:430
+msgid "Shares the decision with plugins that read the WP Consent API (WooCommerce, Site Kit and others) when the WP Consent API plugin is active."
+msgstr ""
+
+#: src/Settings/Schema.php:435
+msgid "Microsoft UET consent mode"
+msgstr ""
+
+#: src/Settings/Schema.php:440
+msgid "Microsoft Clarity consent API"
+msgstr ""
+
+#: src/Settings/Schema.php:445
+msgid "Meta Pixel consent"
+msgstr ""
+
+#: src/Settings/Schema.php:450
+msgid "TikTok Pixel consent"
+msgstr ""
+
+#: src/Settings/Schema.php:455
+msgid "Matomo requireConsent"
+msgstr ""
+
+#: src/Settings/Schema.php:460
+msgid "Hotjar"
+msgstr ""
+
+#: src/Settings/Schema.php:470
+msgid "Category that controls the sbjs_* cookies of WooCommerce order attribution."
+msgstr ""
+
+#: src/Settings/Schema.php:475
+msgid "Do not load emoji from s.w.org"
+msgstr ""
+
+#: src/Settings/Schema.php:476
+msgid "The WordPress emoji script can download images from a WordPress.org server, which receives the visitor IP address."
+msgstr ""
+
+#: src/Settings/Schema.php:481
+msgid "Gravatar"
+msgstr ""
+
+#: src/Settings/Schema.php:483
+msgid "Load after consent to preferences, local avatar before"
+msgstr ""
+
+#: src/Settings/Schema.php:484
+msgid "Always use a local avatar"
+msgstr ""
+
+#: src/Settings/Schema.php:485
+msgid "Load from Gravatar without consent"
+msgstr ""
+
+#: src/Settings/Schema.php:491
+msgid "Serve hosted Google Fonts locally"
+msgstr ""
+
+#: src/Settings/Schema.php:492
+msgid "Off by default. When on, your server downloads Google Fonts found on the site from fonts.googleapis.com and fonts.gstatic.com (no visitor data is sent) and links to them are replaced with the local copies. Copies can also be made by hand in the Tools tab."
+msgstr ""
+
+#: src/Settings/Schema.php:497
+msgid "Download video thumbnails during the scan"
+msgstr ""
+
+#: src/Settings/Schema.php:498
+msgid "Off by default. When on, your server downloads YouTube and Vimeo preview images of embedded videos during the scan (only the video ID is sent), so placeholders never load images from those services before consent."
+msgstr ""
+
+#: src/Settings/Schema.php:503
+msgid "Pages per scan"
+msgstr ""
+
+#: src/Settings/Schema.php:510
+msgid "Pages per batch"
+msgstr ""
+
+#: src/Settings/Schema.php:517
+msgid "Automatic scan"
+msgstr ""
+
+#: src/Settings/Schema.php:519
+msgid "Weekly"
+msgstr ""
+
+#: src/Settings/Schema.php:520
+msgid "Monthly"
+msgstr ""
+
+#: src/Settings/Schema.php:527
+msgid "Browser scanner for administrators"
+msgstr ""
+
+#: src/Settings/Schema.php:528
+msgid "While you browse the site, reports cookie and storage names and requested domains set by scripts. No personal data is sent."
+msgstr ""
+
+#: src/Settings/Schema.php:533
+msgid "Browser scanner for visitors"
+msgstr ""
+
+#: src/Settings/Schema.php:537
+msgid "Share of page views that report names of cookies and domains. 0 turns it off."
+msgstr ""
+
+#: src/Settings/Schema.php:542
+msgid "Notice about new services"
+msgstr ""
+
+#: src/Settings/Schema.php:543
+msgid "Shows an admin notice when a scan finds services or cookies that need a category."
+msgstr ""
+
+#: src/Settings/Schema.php:548
+msgid "E-mail about new services"
+msgstr ""
+
+#: src/Settings/Schema.php:549
+msgid "Sends a short e-mail to the site administrator after a scheduled scan finds something to classify."
+msgstr ""
+
+#: src/Settings/Schema.php:555
+msgid "Stores each decision as proof: consent ID, time, versions, categories, region, method and keyed hashes of the IP address and browser. No IP address is stored."
+msgstr ""
+
+#: src/Settings/Schema.php:560
+msgid "Keep records for"
+msgstr ""
+
+#: src/Settings/Schema.php:568
+msgid "Decisions per visitor in 10 minutes"
+msgstr ""
+
+#: src/Settings/Schema.php:571
+msgid "Limits the public consent endpoint per IP address hash."
+msgstr ""
+
+#: src/Settings/Schema.php:576
+msgid "Delete the plugin data on uninstall"
+msgstr ""
+
+#: src/Settings/Schema.php:577
+msgid "Removes settings, services, scan results and the consent log when the plugin is deleted."
+msgstr ""
+
+#: templates/banner.php:27
+msgid "Opt-out request honored: your browser sent a Global Privacy Control signal, so we do not sell or share your personal information or use it for targeted advertising."
+msgstr ""
+
+#: templates/banner.php:28
+msgid "Global Privacy Control signal detected: marketing cookies stay off unless you switch them on."
+msgstr ""
+
+#: templates/banner.php:32
+msgid "Privacy policy"
+msgstr ""
+
+#: templates/banner.php:35
+msgid "Cookie declaration"
+msgstr ""
+
+#: templates/banner.php:49
+msgid "Close and reject optional cookies"
+msgstr ""
+
+#: templates/banner.php:58
+msgid "Close the settings"
+msgstr ""
+
+#: templates/banner.php:61
+msgid "Choose which cookies and similar technologies we may use. Necessary ones are always on. You can change or withdraw your consent here at any time; withdrawing deletes the cookies of the category."
+msgstr ""
+
+#: templates/banner.php:62
+msgid "Your browser sends a Global Privacy Control signal. Marketing is off by default."
+msgstr ""
+
+#: templates/banner.php:70
+msgid "Always on"
+msgstr ""
+
+#. translators: %d: number of services.
+#: templates/banner.php:79
+#, php-format
+msgid "%d service"
+msgid_plural "%d services"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: country codes.
+#: templates/banner.php:97
+#, php-format
+msgid "Data processed in: %s"
+msgstr ""
+
+#: templates/banner.php:101
+msgid "Privacy policy of the provider"
+msgstr ""
+
+#: templates/banner.php:107
+#: templates/declaration.php:38
+msgid "Lifetime"
+msgstr ""
+
+#: templates/banner.php:121
+#: templates/declaration.php:22
+msgid "Your consent ID:"
+msgstr ""
+
+#: templates/banner.php:131
+msgid "This external content is blocked until you consent to the cookies it needs."
+msgstr ""
+
+#: templates/banner.php:131
+#: templates/gate.php:25
+#: templates/placeholder.php:47
+msgid "Load and accept"
+msgstr ""
+
+#: templates/declaration.php:18
+msgid "This page lists the cookies and similar technologies used on this website, grouped by purpose. Necessary cookies are set without consent; all others only with your consent, which you can change or withdraw at any time."
+msgstr ""
+
+#: templates/declaration.php:21
+msgid "Change cookie settings"
+msgstr ""
+
+#: templates/declaration.php:29
+msgid "No services in this category."
+msgstr ""
+
+#: templates/declaration.php:39
+msgid "Country"
+msgstr ""
+
+#. translators: %s: date of the last scan.
+#: templates/declaration.php:86
+#, php-format
+msgid "Last checked: %s"
+msgstr ""
+
+#. translators: 1: service name, 2: consent category.
+#: templates/placeholder.php:39
+#, php-format
+msgid "This content is provided by %1$s. Loading it sends your IP address to the provider and may set cookies. It is allowed by the \"%2$s\" category."
+msgstr ""
+
+#: assets/js/blocks-editor.js:26
+msgid "Show the \"Change cookie settings\" button"
+msgstr ""
+
+#: assets/js/blocks-editor.js:99
+msgid "Required category"
+msgstr ""
+
+#: assets/js/blocks-editor.js:107
+msgid "Message before consent"
+msgstr ""
+
+#: assets/js/blocks-editor.js:114
+msgid "Video or map URL"
+msgstr ""
+
+#: assets/js/blocks-editor.js:115
+msgid "Optional. A YouTube or Vimeo video address, or the Google Maps \"Embed a map\" address. The plugin builds the embed itself."
+msgstr ""
+
+#: assets/js/blocks-editor.js:123
+msgid "Embed title"
+msgstr ""
+
+#: assets/js/blocks-editor.js:124
+msgid "Describes the video or map for screen readers."
+msgstr ""
+
+#: assets/js/blocks-editor.js:132
+msgid "Shown after consent:"
+msgstr ""
+
+#: assets/js/blocks-editor.js:133
+msgid "Embed:"
+msgstr ""
+
+#: blocks/consent-gate/block.json
+msgctxt "block title"
+msgid "Consent gate"
+msgstr ""
+
+#: blocks/consent-gate/block.json
+msgctxt "block description"
+msgid "Shows text, images and a YouTube, Vimeo or Google Maps embed only after the visitor accepts a cookie category. Scripts and custom HTML are not allowed."
+msgstr ""
+
+#: blocks/consent-gate/block.json
+#: blocks/declaration/block.json
+#: blocks/settings-link/block.json
+msgctxt "block keyword"
+msgid "cookie"
+msgstr ""
+
+#: blocks/consent-gate/block.json
+#: blocks/settings-link/block.json
+msgctxt "block keyword"
+msgid "consent"
+msgstr ""
+
+#: blocks/consent-gate/block.json
+msgctxt "block keyword"
+msgid "embed"
+msgstr ""
+
+#: blocks/declaration/block.json
+msgctxt "block title"
+msgid "Cookie declaration"
+msgstr ""
+
+#: blocks/declaration/block.json
+msgctxt "block description"
+msgid "Table of the cookies and services used on this site, grouped by category, generated from the scan."
+msgstr ""
+
+#: blocks/declaration/block.json
+#: blocks/settings-link/block.json
+msgctxt "block keyword"
+msgid "privacy"
+msgstr ""
+
+#: blocks/declaration/block.json
+msgctxt "block keyword"
+msgid "gdpr"
+msgstr ""
+
+#: blocks/settings-link/block.json
+msgctxt "block title"
+msgid "Cookie settings link"
+msgstr ""
+
+#: blocks/settings-link/block.json
+msgctxt "block description"
+msgid "A link that reopens the cookie settings, so visitors can change or withdraw consent."
+msgstr ""

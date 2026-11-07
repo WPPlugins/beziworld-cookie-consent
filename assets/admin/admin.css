@@ -1,0 +1,525 @@
+/*
+ * Beziworld Cookie Consent: layout of the plugin screen on top of the Beziworld Admin UI kit.
+ *
+ * Only layout specific to this plugin lives here; colours, cards, buttons,
+ * tables and form controls come from the kit tokens.
+ */
+
+.bwcc-admin .bwcc-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+	gap: var(--bw-space-4);
+	align-items: start;
+	margin-bottom: var(--bw-space-4);
+}
+
+.bwcc-admin .bwcc-grid--wide {
+	grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+}
+
+.bwcc-admin .bwcc-grid > .bw-card {
+	margin: 0;
+}
+
+.bwcc-admin .bwcc-muted {
+	color: var(--bw-muted);
+	font-size: 12.5px;
+}
+
+.bwcc-admin .bwcc-ellipsis {
+	display: inline-block;
+	max-width: 560px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	vertical-align: bottom;
+}
+
+.bwcc-admin .bwcc-desc {
+	margin-top: 4px;
+	font-size: 12.5px;
+	color: var(--bw-muted);
+	max-width: 520px;
+}
+
+.bwcc-admin .bwcc-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--bw-space-2);
+	margin: var(--bw-space-4) 0 0;
+}
+
+.bwcc-admin .bwcc-number {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--bw-space-2);
+}
+
+.bwcc-admin .bwcc-number .bw-input {
+	width: 96px;
+}
+
+.bwcc-admin .bwcc-suffix {
+	color: var(--bw-muted);
+}
+
+.bwcc-admin .form-table td .bw-input:not(.bw-input--num),
+.bwcc-admin .form-table td .bw-select,
+.bwcc-admin .form-table td .bw-textarea {
+	max-width: 560px;
+	width: 100%;
+}
+
+.bwcc-admin .bwcc-services .bw-select {
+	min-width: 150px;
+}
+
+.bwcc-admin .bw-select--sm {
+	min-height: var(--bw-control-h-sm);
+	height: var(--bw-control-h-sm);
+	padding-top: 0;
+	padding-bottom: 0;
+	font-size: 13px;
+}
+
+.bwcc-admin .bwcc-color {
+	width: 56px;
+	height: var(--bw-control-h-sm);
+	padding: 2px;
+	border: 1px solid var(--bw-line-strong);
+	border-radius: var(--bw-radius-sm);
+	background: var(--bw-surface-2);
+	vertical-align: middle;
+}
+
+.bwcc-admin .bwcc-color-control {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.bwcc-admin .bwcc-color-value {
+	width: 220px;
+	max-width: 100%;
+	font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+}
+
+.bw-ui.bw-ui--wp.bwcc-admin .bw-card dl.bwcc-dl,
+.bwcc-admin .bwcc-dl {
+	display: grid;
+	grid-template-columns: max-content 1fr;
+	gap: 8px 16px;
+	margin: 0;
+}
+
+.bwcc-admin .bwcc-dl dt {
+	color: var(--bw-muted);
+	font-weight: 600;
+}
+
+.bwcc-admin .bwcc-dl dd {
+	margin: 0;
+}
+
+.bwcc-admin .bwcc-dl--code {
+	grid-template-columns: minmax(0, max-content) 1fr;
+}
+
+.bw-ui.bw-ui--wp.bwcc-admin .bw-card ul.bwcc-checks,
+.bw-ui.bw-ui--wp.bwcc-admin .bw-card ul.bwcc-cats,
+.bw-ui.bw-ui--wp.bwcc-admin .bw-card ul.bwcc-bars,
+.bw-ui.bw-ui--wp.bwcc-admin .bw-card ul.bwcc-hosts,
+.bw-ui.bw-ui--wp.bwcc-admin .bw-card ul.bwcc-summary,
+.bw-ui.bw-ui--wp.bwcc-admin .bw-card ul.bwcc-cookie-list {
+	display: grid;
+	gap: var(--bw-space-2);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.bw-ui.bw-ui--wp.bwcc-admin .bw-card ul.bwcc-list {
+	margin: 0 0 var(--bw-space-3) 18px;
+	list-style: disc;
+}
+
+.bwcc-admin .bwcc-list li {
+	margin-bottom: 6px;
+}
+
+.bwcc-admin .bwcc-check {
+	display: grid;
+	grid-template-columns: 82px minmax(0, 1fr) auto;
+	gap: var(--bw-space-3);
+	align-items: start;
+	padding: var(--bw-space-3);
+	border: 1px solid var(--bw-line);
+	border-radius: var(--bw-radius-sm);
+	background: var(--bw-surface-2);
+}
+
+.bwcc-admin .bwcc-check .bw-badge {
+	justify-content: center;
+}
+
+.bwcc-admin .bwcc-check__body p {
+	margin: 4px 0 0;
+	color: var(--bw-muted);
+	font-size: 12.5px;
+}
+
+.bwcc-admin .bwcc-check__body strong {
+	overflow-wrap: anywhere;
+}
+
+.bwcc-admin .bwcc-check--fix {
+	border-color: var(--bw-danger);
+}
+
+.bwcc-admin .bwcc-cats li,
+.bwcc-admin .bwcc-hosts li,
+.bwcc-admin .bwcc-summary li {
+	display: flex;
+	align-items: center;
+	gap: var(--bw-space-2);
+	flex-wrap: wrap;
+}
+
+.bwcc-admin .bwcc-cats li strong {
+	margin-left: auto;
+	font-size: 18px;
+}
+
+.bwcc-admin .bwcc-bars li {
+	display: grid;
+	grid-template-columns: minmax(150px, 1fr) 2fr 40px;
+	gap: var(--bw-space-2);
+	align-items: center;
+	font-size: 13px;
+}
+
+.bwcc-admin .bwcc-bar {
+	display: block;
+	height: 8px;
+	border-radius: 8px;
+	background: var(--bw-surface-2);
+	overflow: hidden;
+}
+
+.bwcc-admin .bwcc-bar span {
+	display: block;
+	height: 100%;
+	background: linear-gradient(90deg, var(--bw-cyan), var(--bw-mint));
+}
+
+.bwcc-admin .bwcc-bars strong {
+	text-align: right;
+}
+
+.bwcc-admin .bwcc-progress {
+	height: 10px;
+	margin: var(--bw-space-3) 0;
+	border-radius: 10px;
+	background: var(--bw-surface-2);
+	overflow: hidden;
+}
+
+.bwcc-admin .bwcc-progress span {
+	display: block;
+	width: 0;
+	height: 100%;
+	background: linear-gradient(90deg, var(--bw-cyan), var(--bw-mint));
+	transition: width 0.3s;
+}
+
+.bw-ui.bw-ui--wp.bwcc-admin ol.bwcc-steps,
+.bwcc-admin .bwcc-steps {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--bw-space-2);
+	margin: 0 0 var(--bw-space-4);
+	padding: 0;
+	list-style: none;
+	counter-reset: bwcc-step;
+}
+
+.bwcc-admin .bwcc-steps li {
+	counter-increment: bwcc-step;
+	padding: 6px 14px;
+	border: 1px solid var(--bw-line);
+	border-radius: 999px;
+	color: var(--bw-muted);
+	font-weight: 600;
+}
+
+.bwcc-admin .bwcc-steps li::before {
+	content: counter(bwcc-step) ". ";
+}
+
+.bwcc-admin .bwcc-steps li.is-current {
+	border-color: var(--bw-cyan);
+	color: var(--bw-ink);
+	background: var(--bw-info-bg);
+}
+
+.bwcc-admin .bwcc-steps li.is-done {
+	color: var(--bw-mint);
+}
+
+.bwcc-admin .bwcc-skip {
+	margin-top: var(--bw-space-3);
+}
+
+.bwcc-admin .bwcc-filter {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.bwcc-admin .bwcc-services td,
+.bwcc-admin .bwcc-presets td,
+.bwcc-admin .bwcc-log td {
+	vertical-align: top;
+}
+
+.bwcc-admin .bwcc-regions {
+	max-width: 260px;
+	font-size: 12px;
+	color: var(--bw-muted);
+}
+
+.bwcc-admin .bwcc-law {
+	max-width: 320px;
+	font-size: 12px;
+}
+
+.bwcc-admin .bwcc-inline-form {
+	display: inline;
+}
+
+.bwcc-admin tr.is-saved td {
+	background: var(--bw-ok-bg);
+	transition: background 0.4s;
+}
+
+.bwcc-admin .bwcc-search {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--bw-space-2);
+	align-items: center;
+	margin-bottom: var(--bw-space-3);
+}
+
+.bwcc-admin .bwcc-search .bw-input {
+	max-width: 320px;
+}
+
+.bwcc-admin .bwcc-search .bw-select {
+	width: auto;
+	max-width: 240px;
+}
+
+.bwcc-admin .bwcc-log code {
+	white-space: nowrap;
+	font-size: 12px;
+}
+
+.bwcc-admin .bwcc-search .bwcc-input-short {
+	max-width: 140px;
+}
+
+.bwcc-admin .bwcc-pager {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+}
+
+.bwcc-admin .bwcc-code {
+	margin: var(--bw-space-3) 0 0;
+	padding: var(--bw-space-3);
+	border-radius: var(--bw-radius-sm);
+	background: var(--bw-surface-2);
+	font-family: var(--bw-mono);
+	font-size: 12px;
+	white-space: pre-wrap;
+}
+
+.bwcc-admin .bwcc-preview {
+	position: relative;
+	height: 380px;
+	overflow: hidden;
+	border: 1px solid var(--bw-line);
+	border-radius: var(--bw-radius-sm);
+	background: #f6f7f7;
+	color: #1d2327;
+}
+
+.bwcc-admin .bwcc-preview__page {
+	display: grid;
+	gap: 14px;
+	padding: 24px;
+}
+
+.bwcc-admin .bwcc-preview__page span {
+	display: block;
+	height: 14px;
+	border-radius: 6px;
+	background: #dcdfe3;
+}
+
+.bwcc-admin .bwcc-preview__page span:first-child {
+	width: 40%;
+	height: 26px;
+}
+
+.bwcc-admin .bwcc-preview #bwcc dialog {
+	position: absolute;
+	font-size: 13px;
+}
+
+.bwcc-admin .bwcc-preview #bwcc-reopen {
+	position: absolute;
+}
+
+.bwcc-admin .bwcc-preview #bwcc .bwcc-banner__title {
+	font-size: 16px;
+	margin: 0 0 6px;
+}
+
+.bwcc-admin .bwcc-preview .bwcc--modal::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: rgba(0, 0, 0, 0.45);
+}
+
+.bwcc-admin .bwcc-preview .bwcc--modal .bwcc-banner {
+	max-height: calc(100% - 24px);
+}
+
+.bwcc-admin .bwcc-contrast {
+	min-height: 1.5em;
+	margin: var(--bw-space-2) 0 0;
+	font-size: 12.5px;
+}
+
+.bwcc-admin .bwcc-contrast.is-low {
+	color: var(--bw-danger);
+}
+
+/* About. */
+.bwcc-admin .bwcc-about-lead {
+	margin: 0 0 var(--bw-space-4);
+}
+
+.bwcc-admin .bwcc-about-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+	gap: 16px;
+}
+
+.bwcc-admin .bwcc-about-grid > .bw-card {
+	margin: 0;
+}
+
+.bwcc-admin .bwcc-about-card address {
+	font-style: normal;
+	line-height: 1.8;
+	color: var(--bw-ink);
+}
+
+.bwcc-admin .bwcc-about-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 16px 0 0;
+}
+
+.bwcc-admin .bwcc-about-bank {
+	display: grid;
+	grid-template-columns: max-content 1fr;
+	gap: 8px 16px;
+	margin: 12px 0;
+}
+
+.bwcc-admin .bwcc-about-bank dt {
+	font-weight: 600;
+	color: var(--bw-muted);
+}
+
+.bwcc-admin .bwcc-about-bank dd {
+	margin: 0;
+}
+
+@media (max-width: 782px) {
+	.bwcc-admin .bwcc-grid,
+	.bwcc-admin .bwcc-grid--wide {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.bwcc-admin .bwcc-check {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.bwcc-admin .bwcc-dl {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+/**
+ * Vertical rhythm inside cards.
+ *
+ * The shared kit removes paragraph margins, so consecutive blocks of a card
+ * (actions, filters, lists, tables, forms) are separated here. The title,
+ * the eyebrow and the lead keep their own spacing.
+ */
+.bw-ui.bw-ui--wp.bwcc-admin .bw-card > * + :not(.bw-card__title):not(.bw-card__lead):not(:empty),
+.bw-ui.bw-ui--wp.bwcc-admin .bw-card > form > * + :not(input[type="hidden"]):not(:empty) {
+	margin-top: var(--bw-space-4);
+}
+
+.bwcc-admin .bwcc-actions--status {
+	align-items: center;
+	column-gap: var(--bw-space-3);
+}
+
+/* File fields: the native control stays focusable but is drawn by the label button. */
+.bwcc-admin .bwcc-file {
+	position: relative;
+	display: inline-flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--bw-space-3);
+	max-width: 100%;
+	margin-top: 6px;
+}
+
+.bwcc-admin .bwcc-file-field .bw-field__label {
+	display: block;
+}
+
+.bwcc-admin .bwcc-file__input {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	opacity: 0;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+}
+
+.bwcc-admin .bwcc-file__button {
+	cursor: pointer;
+}
+
+.bwcc-admin .bwcc-file__input:focus-visible + .bwcc-file__button {
+	box-shadow: var(--bw-focus);
+}
+
+.bwcc-admin .bwcc-file__name {
+	overflow: hidden;
+	max-width: 320px;
+	color: var(--bw-muted);
+	font-size: 13px;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}

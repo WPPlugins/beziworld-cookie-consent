@@ -1,0 +1,19 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "beziworld-cookie-consent/consent-gate",
+	"title": "Consent gate",
+	"category": "widgets",
+	"icon": "lock",
+	"description": "Shows text, images and a YouTube, Vimeo or Google Maps embed only after the visitor accepts a cookie category. Scripts and custom HTML are not allowed.",
+	"keywords": [ "cookie", "consent", "embed" ],
+	"textdomain": "beziworld-cookie-consent",
+	"attributes": {
+		"category": { "type": "string", "default": "marketing" },
+		"message": { "type": "string", "default": "" },
+		"embedUrl": { "type": "string", "default": "" },
+		"embedTitle": { "type": "string", "default": "" }
+	},
+	"supports": { "html": false },
+	"editorScript": "bwcc-blocks-editor"
+}

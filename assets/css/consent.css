@@ -1,0 +1,126 @@
+/*
+ * Beziworld Cookie Consent: banner, preference centre, placeholders and declaration.
+ *
+ * Colours come from theme.json presets through CSS custom properties, with
+ * accessible fallbacks. Override any --bwcc-* property in the theme.
+ */
+#bwcc,#bwcc-reopen,.bwcc-choices,.bwcc-placeholder,.bwcc-gate,.bwcc-declaration{
+	--bwcc-bg:var(--wp--preset--color--base,#fff);
+	--bwcc-fg:var(--wp--preset--color--contrast,#1d2327);
+	--bwcc-accent:var(--bwcc-fg);
+	--bwcc-accent-fg:var(--bwcc-bg);
+	--bwcc-line:rgba(127,127,127,.35);
+	--bwcc-soft:rgba(127,127,127,.1);
+	--bwcc-radius:12px;
+	--bwcc-font:inherit;
+	--bwcc-shadow:0 10px 40px rgba(0,0,0,.25);
+	--bwcc-z:2147483000;
+}
+#bwcc.bwcc--theme-dark,.bwcc--theme-dark~#bwcc-reopen,.bwcc--theme-dark~.bwcc-choices{--bwcc-bg:#14191c;--bwcc-fg:#eef3f2;--bwcc-accent:#eef3f2;--bwcc-accent-fg:#14191c}
+@media (prefers-color-scheme:dark){
+	#bwcc.bwcc--theme-auto,.bwcc--theme-auto~#bwcc-reopen,.bwcc--theme-auto~.bwcc-choices{--bwcc-bg:#14191c;--bwcc-fg:#eef3f2;--bwcc-accent:#eef3f2;--bwcc-accent-fg:#14191c}
+}
+#bwcc[hidden],#bwcc [hidden],#bwcc-reopen[hidden],.bwcc-choices[hidden]{display:none!important}
+#bwcc dialog{position:fixed;z-index:var(--bwcc-z);margin:0;padding:0;border:1px solid var(--bwcc-line);border-radius:var(--bwcc-radius);background:var(--bwcc-bg);color:var(--bwcc-fg);font-family:var(--bwcc-font);font-size:15px;line-height:1.5;box-shadow:var(--bwcc-shadow);max-width:none;box-sizing:border-box}
+#bwcc dialog:not([open]){display:none}
+#bwcc dialog::backdrop{background:rgba(0,0,0,.45)}
+#bwcc *,#bwcc *::before,#bwcc *::after{box-sizing:border-box}
+#bwcc h2,#bwcc h3,#bwcc p{margin:0;color:inherit;font-family:inherit;letter-spacing:normal;text-transform:none}
+#bwcc a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.bwcc-banner__inner{position:relative;display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;padding:20px 24px}
+.bwcc-banner__content{flex:1 1 420px;min-width:0}
+.bwcc-banner__title{font-size:18px;font-weight:700;margin-bottom:6px!important;padding-right:32px}
+.bwcc-banner__text p+p{margin-top:8px}
+.bwcc-banner__links{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px}
+.bwcc-banner__actions,.bwcc-prefs__actions{display:flex;flex-wrap:wrap;gap:10px}
+#bwcc.bwcc--bar .bwcc-banner{left:0;right:0;width:100%;border-radius:0;border-width:1px 0 0}
+#bwcc.bwcc--bar.bwcc--pos-bottom .bwcc-banner{bottom:0;top:auto}
+#bwcc.bwcc--bar.bwcc--pos-top .bwcc-banner{top:0;bottom:auto;border-width:0 0 1px}
+#bwcc.bwcc--bar .bwcc-banner__inner{max-width:1200px;margin:0 auto}
+#bwcc.bwcc--corner .bwcc-banner{bottom:16px;top:auto;width:min(440px,calc(100% - 32px))}
+#bwcc.bwcc--corner.bwcc--pos-right .bwcc-banner{right:16px;left:auto}
+#bwcc.bwcc--corner.bwcc--pos-left .bwcc-banner{left:16px;right:auto}
+#bwcc#bwcc.bwcc--corner .bwcc-banner__actions,#bwcc.bwcc--modal .bwcc-banner__actions{width:100%}
+#bwcc#bwcc.bwcc--corner .bwcc-btn,#bwcc.bwcc--modal .bwcc-btn{flex:1 1 auto}
+#bwcc.bwcc--modal .bwcc-banner{inset:0;margin:auto;width:min(560px,calc(100% - 32px));height:fit-content;max-height:calc(100% - 32px);overflow:auto}
+.bwcc-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 20px;border:2px solid var(--bwcc-accent);border-radius:calc(var(--bwcc-radius) * .66);font:inherit;font-size:15px;font-weight:600;line-height:1.2;cursor:pointer;text-align:center;text-decoration:none;transition:filter .15s}
+.bwcc-btn--primary{background:var(--bwcc-accent);color:var(--bwcc-accent-fg)}
+.bwcc-btn--secondary{background:transparent;color:var(--bwcc-fg)}
+.bwcc-btn:hover{filter:brightness(1.12)}
+.bwcc-btn:focus-visible,.bwcc-close:focus-visible,.bwcc-linkbtn:focus-visible,#bwcc-reopen:focus-visible,.bwcc-switch input:focus-visible,#bwcc a:focus-visible,.bwcc-choices:focus-visible,#bwcc summary:focus-visible,.bwcc-prefs__title:focus-visible{outline:3px solid var(--bwcc-accent);outline-offset:2px}
+.bwcc-linkbtn{background:none;border:0;padding:4px;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
+.bwcc-close{position:absolute;top:10px;right:10px;width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:inherit;font-size:26px;line-height:1;cursor:pointer}
+.bwcc-close:hover{background:var(--bwcc-soft)}
+.bwcc-gpc{padding:8px 12px;border-left:4px solid var(--bwcc-accent);background:var(--bwcc-soft);border-radius:4px}
+#bwcc .bwcc-prefs{inset:0;margin:auto;width:min(720px,calc(100% - 24px));max-height:min(88vh,860px);height:fit-content;overflow:hidden}
+.bwcc-prefs__inner{display:flex;flex-direction:column;max-height:min(88vh,860px)}
+.bwcc-prefs__head{position:relative;padding:18px 56px 14px 24px;border-bottom:1px solid var(--bwcc-line)}
+.bwcc-prefs__title{font-size:20px;font-weight:700}
+.bwcc-prefs__head .bwcc-close{top:12px}
+.bwcc-prefs__body{padding:16px 24px;overflow:auto;display:grid;gap:14px}
+.bwcc-prefs__actions{padding:14px 24px;border-top:1px solid var(--bwcc-line);justify-content:flex-end}
+.bwcc-cat{padding:14px 16px;border:1px solid var(--bwcc-line);border-radius:calc(var(--bwcc-radius) * .66)}
+.bwcc-cat__head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bwcc-cat__title{font-size:16px;font-weight:700}
+.bwcc-cat__desc{margin-top:6px!important;font-size:14px}
+.bwcc-cat__details{margin-top:8px;font-size:14px}
+.bwcc-cat__details summary{cursor:pointer;font-weight:600;padding:4px 0}
+.bwcc-service{padding:10px 0;border-top:1px solid var(--bwcc-line)}
+.bwcc-service p+p{margin-top:4px}
+.bwcc-service__meta{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px}
+.bwcc-switch{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;white-space:nowrap}
+.bwcc-switch input{appearance:none;-webkit-appearance:none;position:relative;width:46px;height:26px;margin:0;border:2px solid var(--bwcc-fg);border-radius:26px;background:transparent;cursor:pointer;flex:none}
+.bwcc-switch input::before{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--bwcc-fg);transition:transform .15s}
+.bwcc-switch input:checked{background:var(--bwcc-accent);border-color:var(--bwcc-accent)}
+.bwcc-switch input:checked::before{transform:translateX(20px);background:var(--bwcc-accent-fg)}
+.bwcc-switch input:disabled{opacity:.6;cursor:not-allowed}
+.bwcc-switch__track{display:none}
+.bwcc-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
+.bwcc-table th,.bwcc-table td{padding:6px 8px;border-bottom:1px solid var(--bwcc-line);text-align:left;vertical-align:top}
+.bwcc-table code{font-size:12px;word-break:break-all}
+.bwcc-prefs__id{font-size:13px}
+#bwcc-reopen{position:fixed;bottom:16px;z-index:calc(var(--bwcc-z) - 1);width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:1px solid var(--bwcc-line);border-radius:50%;background:var(--bwcc-bg);color:var(--bwcc-fg);box-shadow:0 4px 16px rgba(0,0,0,.2);cursor:pointer;padding:0}
+.bwcc-reopen--left{left:16px}
+.bwcc-reopen--right{right:16px}
+.bwcc-choices{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:inherit}
+.bwcc-choices--floating{position:fixed;bottom:22px;z-index:calc(var(--bwcc-z) - 1);padding:6px 10px;border-radius:20px;background:var(--bwcc-bg);color:var(--bwcc-fg);border:1px solid var(--bwcc-line);box-shadow:0 4px 16px rgba(0,0,0,.15)}
+.bwcc-choices--floating.bwcc-choices--left{left:70px}
+.bwcc-choices--floating.bwcc-choices--right{right:70px}
+html.bwcc-has-banner{scroll-padding-bottom:var(--bwcc-banner-h,0)}
+html.bwcc-lock{overflow:hidden}
+.bwcc-placeholder{position:relative;display:flex;align-items:center;justify-content:center;width:100%;min-height:220px;margin:0 0 1em;overflow:hidden;border-radius:var(--bwcc-radius);background:#1c2a2d;color:#fff;text-align:center}
+.bwcc-placeholder__thumb,.bwcc-placeholder__art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.3}
+.bwcc-placeholder__art{background:radial-gradient(circle at 30% 20%,#2b5f63,transparent 60%),radial-gradient(circle at 80% 90%,#3a3f6b,transparent 55%),#1c2a2d;opacity:1}
+.bwcc-placeholder--youtube .bwcc-placeholder__art{background:radial-gradient(circle at 30% 20%,#7a2323,transparent 60%),#1d1d1d}
+.bwcc-placeholder--maps .bwcc-placeholder__art{background:repeating-linear-gradient(45deg,#24403c 0 18px,#20383a 18px 36px)}
+.bwcc-placeholder__body{position:relative;text-shadow:0 1px 3px rgba(0,0,0,.6);max-width:520px;padding:20px;font-size:14px;line-height:1.5}
+.bwcc-placeholder__title{font-size:18px;font-weight:700;margin:0 0 6px}
+.bwcc-placeholder__text{margin:0 0 12px}
+.bwcc-placeholder__actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin:0}
+.bwcc-placeholder .bwcc-btn{--bwcc-accent:#fff;--bwcc-accent-fg:#111}
+.bwcc-placeholder .bwcc-linkbtn{color:#fff}
+.bwcc-gate__notice{padding:16px;border:1px dashed var(--bwcc-line);border-radius:var(--bwcc-radius)}
+.bwcc-gate__embed{position:relative;width:100%;aspect-ratio:16/9}
+.bwcc-gate__embed--maps{aspect-ratio:4/3}
+.bwcc-gate__embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.bwcc-declaration__scroll{overflow-x:auto}
+.bwcc-declaration__table td:first-child{min-width:190px}
+.bwcc-declaration__table code{word-break:normal;overflow-wrap:anywhere}
+.bwcc-declaration__service{font-size:12px;opacity:.8}
+.bwcc-declaration .bwcc-btn{--bwcc-accent:var(--wp--preset--color--contrast,#1d2327);--bwcc-accent-fg:var(--wp--preset--color--base,#fff)}
+.bwcc-sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:640px){
+	.bwcc-banner__inner{padding:16px}
+	.bwcc-banner__actions,.bwcc-prefs__actions{width:100%}
+	.bwcc-banner__actions .bwcc-btn,.bwcc-prefs__actions .bwcc-btn{flex:1 1 100%}
+	#bwcc.bwcc--corner .bwcc-banner{left:8px!important;right:8px!important;bottom:8px;width:auto}
+	.bwcc-banner__text{max-height:40vh;overflow:auto}
+}
+@media (prefers-reduced-motion:reduce){
+	#bwcc *,#bwcc-reopen{transition:none!important;animation:none!important}
+}
+@media (forced-colors:active){
+	.bwcc-btn,.bwcc-switch input,#bwcc dialog{border:2px solid CanvasText}
+	.bwcc-switch input:checked::before{background:Highlight}
+}
+@media print{#bwcc,#bwcc-reopen,.bwcc-choices{display:none!important}}
