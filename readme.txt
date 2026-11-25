@@ -2,9 +2,9 @@
 Contributors: beziworld
 Tags: cookie consent, gdpr, ccpa, consent mode, cookie banner
 Requires at least: 6.6
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.5
+Stable tag: 1.0.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -41,7 +41,7 @@ Beziworld - Cookie Consent runs entirely on your own server. It scans your site,
 * Bar, corner box or dialog; light, dark or automatic theme; colours from theme.json or your own with a contrast check; live preview.
 * Accessible (WCAG 2.2 AA goal): keyboard operation, focus trap only in the dialog, ARIA, switches with role="switch", reduced motion, no scroll lock by default, no layout shift, the banner comes first in the tab order and never hides the focused element.
 * Small: no jQuery, no external requests; the banner script loads deferred and the stylesheet does not block rendering. Hidden from search engine crawlers without changing the page content.
-* Every text is translatable and a Polish translation is included; custom texts work with WPML and Polylang string translation.
+* Every text is translatable and Polish and German translations are included; custom texts work with WPML and Polylang string translation.
 
 = Laws of every region =
 
@@ -265,6 +265,9 @@ bwcc_consent holds the decision and the consent ID (signed, first-party, SameSit
 
 == Changelog ==
 
+= 1.0.6 =
+* German translation included: the banner, the preference centre, the cookie declaration, the admin screens and the blocks follow the site language. Language packs from translate.wordpress.org take precedence when available.
+
 = 1.0.5 =
 * Polish translation included: the banner, the preference centre, the cookie declaration, the admin screens and the blocks follow the site language. Language packs from translate.wordpress.org take precedence when available.
 * The dashboard shows the result of the latest before-consent check, also when the check was run after the last scan.
@@ -299,6 +302,9 @@ bwcc_consent holds the decision and the consent ID (signed, first-party, SameSit
 * First release.
 
 == Upgrade Notice ==
+
+= 1.0.6 =
+Adds the German translation. Clear the page cache after updating so visitors see the translated banner.
 
 = 1.0.5 =
 Adds the Polish translation. Clear the page cache after updating so visitors see the translated banner.
