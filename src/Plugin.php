@@ -41,6 +41,7 @@ use Beziworld\CookieConsent\Scanner\Scanner;
 use Beziworld\CookieConsent\Services\ServiceStore;
 use Beziworld\CookieConsent\Settings\Settings;
 use Beziworld\CookieConsent\Signatures\SignatureRegistry;
+use Beziworld\CookieConsent\Support\PageCache;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -112,6 +113,8 @@ class Plugin {
 		 * @param Plugin    $plugin    Plugin.
 		 */
 		do_action( 'bwcc/register_services', $plugin->container, $plugin );
+
+		add_action( 'update_option_bwcc_settings', array( PageCache::class, 'purge' ), 10, 0 );
 
 		Installer::maybe_upgrade();
 		$plugin->register_modules();

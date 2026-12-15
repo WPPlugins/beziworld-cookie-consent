@@ -142,6 +142,7 @@ class Config {
 			'dyn'   => $settings->get( 'dynamic_blocking' ) && $settings->get( 'blocking' ) ? 1 : 0,
 			'cm'    => $cm,
 			'sh'    => (object) $this->c->get( 'services' )->category_hashes(),
+			'sa'    => (object) $this->c->get( 'services' )->asked_since(),
 			'rn'    => $settings->get( 'reconsent_new_services' ) ? 1 : 0,
 			'ad'    => $this->c->get( 'integrations' )->browser_flags(),
 		);

@@ -13,6 +13,7 @@ use Beziworld\CookieConsent\Consent\Maintenance;
 use Beziworld\CookieConsent\Privacy\LocalFonts;
 use Beziworld\CookieConsent\Scanner\Scanner;
 use Beziworld\CookieConsent\Services\ServiceStore;
+use Beziworld\CookieConsent\Support\PageCache;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -104,6 +105,7 @@ class Installer {
 	public static function maybe_upgrade(): void {
 		if ( BWCC_VERSION !== get_option( self::VERSION_OPTION ) ) {
 			self::install_site();
+			PageCache::purge();
 		}
 	}
 

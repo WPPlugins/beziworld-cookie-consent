@@ -119,7 +119,8 @@
 	 * @return {boolean} Result.
 	 */
 	function isValid( s, P ) {
-		if ( ! s || +s.v !== +C.v ) {
+		// A page from a page cache may carry an older version or list than the consent itself.
+		if ( ! s || +s.v < +C.v ) {
 			return false;
 		}
 		var months = Math.min( P.x, ( C.p[ s.preset ] || P ).x );
@@ -129,7 +130,7 @@
 		if ( C.rn ) {
 			for ( var i = 0; i < s.cats.length; i++ ) {
 				var c = s.cats[ i ];
-				if ( C.sh[ c ] && 'necessary' !== c && ( ! s.sh || s.sh[ c ] !== C.sh[ c ] ) ) {
+				if ( 'necessary' !== c && C.sa && +s.ts < +( C.sa[ c ] || 0 ) ) {
 					return false;
 				}
 			}

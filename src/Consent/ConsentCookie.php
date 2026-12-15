@@ -217,7 +217,7 @@ class ConsentCookie {
 	 * @param array<string, mixed> $consent Consent.
 	 */
 	public function is_current( array $consent ): bool {
-		if ( (int) $consent['v'] !== (int) $this->settings->get( 'policy_version', 1 ) ) {
+		if ( (int) $consent['v'] < (int) $this->settings->get( 'policy_version', 1 ) ) {
 			return false;
 		}
 		$preset = bwcc()->get( 'presets' )->get( (string) $consent['preset'] );

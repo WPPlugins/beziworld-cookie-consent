@@ -8,6 +8,7 @@
 namespace Beziworld\CookieConsent\Services;
 
 use Beziworld\CookieConsent\Signatures\BuiltinSource;
+use Beziworld\CookieConsent\Support\PageCache;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -54,9 +55,15 @@ class ServiceStore {
 	 * @param array<string, mixed> $data Data.
 	 */
 	public function save( array $data ): void {
+		$stored          = get_option( self::OPTION, array() );
+		$before          = is_array( $stored ) && isset( $stored['services'] ) ? (array) $stored['services'] : array();
+		$data            = $this->stamp( $data, $before );
 		$data['updated'] = time();
 		$this->data      = $data;
 		update_option( self::OPTION, $data, true );
+		if ( $this->in_use( (array) ( $data['services'] ?? array() ), false ) !== $this->in_use( $before, false ) ) {
+			PageCache::purge();
+		}
 
 		/**
 		 * Fires after the list of services changed.
@@ -64,6 +71,64 @@ class ServiceStore {
 		 * @param array<string, mixed> $data Stored data.
 		 */
 		do_action( 'bwcc/services/updated', $data );
+	}
+
+	/**
+	 * Categories of the services in use.
+	 *
+	 * @param array<string, mixed> $services Stored services.
+	 * @param bool                 $reviewed Whether to skip services the administrator has not reviewed.
+	 * @return array<string, string> Category by service id.
+	 */
+	protected function in_use( array $services, bool $reviewed ): array {
+		$out = array();
+		foreach ( $services as $id => $service ) {
+			$service = $this->complete( (string) $id, (array) $service );
+			if ( 'ignored' !== $service['status'] && ! ( $reviewed && $service['is_new'] ) ) {
+				$out[ (string) $id ] = (string) $service['category'];
+			}
+		}
+		ksort( $out );
+		return $out;
+	}
+
+	/**
+	 * Dates the services that came into use or moved to another category.
+	 *
+	 * Services found by the scanner count once the administrator reviews them;
+	 * until then they stay blocked and the visitors are not asked again.
+	 *
+	 * @param array<string, mixed> $data   Data to save.
+	 * @param array<string, mixed> $before Services stored so far.
+	 * @return array<string, mixed>
+	 */
+	protected function stamp( array $data, array $before ): array {
+		$old = $this->in_use( $before, true );
+		foreach ( $this->in_use( (array) ( $data['services'] ?? array() ), true ) as $id => $category ) {
+			if ( ( $old[ $id ] ?? '' ) !== $category ) {
+				$data['services'][ $id ]['asked_at'] = time();
+			}
+		}
+		return $data;
+	}
+
+	/**
+	 * Time the newest reviewed service of each category came into use. A
+	 * consent given earlier does not cover that service.
+	 *
+	 * @return array<string, int>
+	 */
+	public function asked_since(): array {
+		$stored = $this->data()['services'];
+		$since  = array();
+		foreach ( $this->active() as $id => $service ) {
+			$time     = (int) ( $stored[ $id ]['asked_at'] ?? 0 );
+			$category = (string) $service['category'];
+			if ( $time > 0 && empty( $service['is_new'] ) ) {
+				$since[ $category ] = max( $time, $since[ $category ] ?? 0 );
+			}
+		}
+		return $since;
 	}
 
 	/**
@@ -357,8 +422,8 @@ class ServiceStore {
 	}
 
 	/**
-	 * Short hash of the services in each category, used to ask again when a
-	 * service is added to a category the visitor accepted.
+	 * Short hash of the services in each category, stored with the consent as
+	 * a record of the list the visitor decided on.
 	 *
 	 * @return array<string, string>
 	 */

@@ -4,7 +4,7 @@ Tags: cookie consent, gdpr, ccpa, consent mode, cookie banner
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.6
+Stable tag: 1.0.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -265,6 +265,11 @@ bwcc_consent holds the decision and the consent ID (signed, first-party, SameSit
 
 == Changelog ==
 
+= 1.0.7 =
+* Fixed the banner coming back after a decision on sites with a page cache: pages cached before and after a change of the service list no longer invalidate each other's consent.
+* Services found by the scanner ask visitors again only after you review them; until then they stay blocked. Removing a service no longer asks again.
+* The page cache of LiteSpeed Cache, WP Rocket, W3 Total Cache, WP Super Cache, WP Fastest Cache, Cache Enabler, Hummingbird and SiteGround Optimizer is emptied when services or settings change and after an update. New filter bwcc/page_cache/purge and action bwcc/page_cache/purged.
+
 = 1.0.6 =
 * German translation included: the banner, the preference centre, the cookie declaration, the admin screens and the blocks follow the site language. Language packs from translate.wordpress.org take precedence when available.
 
@@ -302,6 +307,9 @@ bwcc_consent holds the decision and the consent ID (signed, first-party, SameSit
 * First release.
 
 == Upgrade Notice ==
+
+= 1.0.7 =
+Fixes the banner that kept coming back on sites with a page cache.
 
 = 1.0.6 =
 Adds the German translation. Clear the page cache after updating so visitors see the translated banner.

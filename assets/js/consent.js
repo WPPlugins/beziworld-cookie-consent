@@ -477,6 +477,10 @@
 			gpc: st.gpc ? 1 : 0,
 			sh: sh,
 		};
+		for ( var a in C.sa || {} ) {
+			// A device clock that runs late must not outdate the decision just made.
+			consent.ts = Math.max( consent.ts, +C.sa[ a ] || 0 );
+		}
 		var months = st.P.x;
 		writeCookie( C.ck.n, b64( JSON.stringify( consent ) ) + '.', consent.ts + months * 2592000 );
 		st.consent = consent;
