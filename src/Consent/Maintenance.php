@@ -12,7 +12,7 @@ use Beziworld\CookieConsent\Plugin;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Applies the retention of the consent log and starts scheduled scans.
+ * Applies the retention of the consent log and the statistics and starts scheduled scans.
  */
 class Maintenance {
 
@@ -49,6 +49,7 @@ class Maintenance {
 	 */
 	public function run(): void {
 		$this->purge();
+		$this->purge_statistics();
 		$this->maybe_scan();
 	}
 
@@ -60,6 +61,21 @@ class Maintenance {
 	public function purge(): int {
 		$months = max( 1, (int) $this->plugin->settings()->get( 'log_retention_months', 24 ) );
 		return $this->plugin->get( 'consent_store' )->purge_before( time() - $months * 30 * DAY_IN_SECONDS );
+	}
+
+	/**
+	 * Deletes old daily totals.
+	 *
+	 * @return int Deleted rows.
+	 */
+	public function purge_statistics(): int {
+		/**
+		 * Filters how long the daily totals of the statistics are kept.
+		 *
+		 * @param int $months Months of 30 days.
+		 */
+		$months = max( 1, (int) apply_filters( 'bwcc/stats/retention_months', 36 ) );
+		return $this->plugin->get( 'statistics' )->purge_before( time() - $months * 30 * DAY_IN_SECONDS );
 	}
 
 	/**

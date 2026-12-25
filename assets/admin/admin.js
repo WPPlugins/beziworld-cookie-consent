@@ -51,6 +51,15 @@
 		} );
 	}
 
+	// Actions that cannot be undone ask first.
+	document.querySelectorAll( '[data-bwcc-confirm]' ).forEach( function ( button ) {
+		button.addEventListener( 'click', function ( event ) {
+			if ( ! window.confirm( button.getAttribute( 'data-bwcc-confirm' ) ) ) {
+				event.preventDefault();
+			}
+		} );
+	} );
+
 	// Scan with progress; each status request advances the scan by one batch.
 	document.querySelectorAll( '[data-bwcc-scan]' ).forEach( function ( box ) {
 		var button = box.querySelector( '[data-bwcc-scan-start]' );

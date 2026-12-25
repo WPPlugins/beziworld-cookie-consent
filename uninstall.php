@@ -2,8 +2,8 @@
 /**
  * Uninstall cleanup.
  *
- * Settings, services, scan results, local copies of fonts and thumbnails and
- * the consent log are removed only when the site owner switched on "Delete
+ * Settings, services, scan results, statistics, local copies of fonts and
+ * thumbnails and the consent log are removed only when the site owner switched on "Delete
  * the plugin data on uninstall". The consent log is proof of consent, so it
  * is kept by default.
  *
@@ -29,12 +29,15 @@ function bwcc_uninstall_site() {
 		return;
 	}
 
-	foreach ( array( 'bwcc_settings', 'bwcc_version', 'bwcc_services', 'bwcc_rules', 'bwcc_secret', 'bwcc_scan_state', 'bwcc_beacon', 'bwcc_diagnostics', 'bwcc_local_fonts', 'bwcc_local_fonts_queue', 'bwcc_attention' ) as $bwcc_option ) {
+	foreach ( array( 'bwcc_settings', 'bwcc_version', 'bwcc_services', 'bwcc_rules', 'bwcc_secret', 'bwcc_scan_state', 'bwcc_beacon', 'bwcc_diagnostics', 'bwcc_local_fonts', 'bwcc_local_fonts_queue', 'bwcc_attention', 'bwcc_stats_since' ) as $bwcc_option ) {
 		delete_option( $bwcc_option );
 	}
 
 	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange -- Removes the plugin's own consent log table on uninstall.
 	$wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS %i', $wpdb->prefix . 'bwcc_consents' ) );
+
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange -- Removes the plugin's own statistics table on uninstall.
+	$wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS %i', $wpdb->prefix . 'bwcc_stats' ) );
 
 	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Bulk removal of the plugin's own rate limit transients on uninstall.
 	$wpdb->query(

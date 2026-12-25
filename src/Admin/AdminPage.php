@@ -14,6 +14,7 @@ use Beziworld\CookieConsent\Admin\Tabs\IntegrationsTab;
 use Beziworld\CookieConsent\Admin\Tabs\RegionsTab;
 use Beziworld\CookieConsent\Admin\Tabs\ScannerTab;
 use Beziworld\CookieConsent\Admin\Tabs\ServicesTab;
+use Beziworld\CookieConsent\Admin\Tabs\StatisticsTab;
 use Beziworld\CookieConsent\Admin\Tabs\ToolsTab;
 use Beziworld\CookieConsent\Integrations\Conflicts;
 use Beziworld\CookieConsent\Plugin;
@@ -139,6 +140,10 @@ class AdminPage {
 				'label'    => __( 'Consent log', 'beziworld-cookie-consent' ),
 				'callback' => array( new ConsentsTab( $p ), 'render' ),
 			),
+			'statistics'   => array(
+				'label'    => __( 'Statistics', 'beziworld-cookie-consent' ),
+				'callback' => array( new StatisticsTab( $p ), 'render' ),
+			),
 			'tools'        => array(
 				'label'    => __( 'Tools', 'beziworld-cookie-consent' ),
 				'callback' => array( new ToolsTab( $p ), 'render' ),
@@ -261,6 +266,7 @@ class AdminPage {
 			'reviewed'   => array( 'success', __( 'All services are marked as reviewed.', 'beziworld-cookie-consent' ) ),
 			'fonts'      => array( 'success', __( 'Local font copies were removed.', 'beziworld-cookie-consent' ) ),
 			'wizard'     => array( 'success', __( 'The banner is live. Visitors now see it and nothing optional loads before consent.', 'beziworld-cookie-consent' ) ),
+			'statsreset' => array( 'success', __( 'All totals were deleted.', 'beziworld-cookie-consent' ) ),
 			'purged'     => array( 'success', __( 'Records older than the retention period were deleted.', 'beziworld-cookie-consent' ) ),
 			'network'    => array( 'success', __( 'The network setting was saved.', 'beziworld-cookie-consent' ) ),
 		);

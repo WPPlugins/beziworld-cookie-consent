@@ -8,10 +8,12 @@
 namespace Beziworld\CookieConsent\Diagnostics;
 
 use Beziworld\CookieConsent\Container;
+use Beziworld\CookieConsent\Integrations\CacheExclusions;
 use Beziworld\CookieConsent\Integrations\Conflicts;
 use Beziworld\CookieConsent\Integrations\WpConsentApi;
 use Beziworld\CookieConsent\Scanner\HtmlParser;
 use Beziworld\CookieConsent\Support\Html;
+use Beziworld\CookieConsent\Support\TrustedProxy;
 use Beziworld\CookieConsent\Support\Url;
 
 defined( 'ABSPATH' ) || exit;
@@ -474,7 +476,7 @@ class Diagnostics {
 			$checks[] = array(
 				'id'     => 'tcf',
 				'status' => 'fix',
-				'title'  => __( 'Google AdSense found: Google requires a certified IAB TCF v2.2 CMP in the EEA, the UK and Switzerland.', 'beziworld-cookie-consent' ),
+				'title'  => __( 'Google AdSense found: Google requires a certified IAB TCF CMP in the EEA, the UK and Switzerland.', 'beziworld-cookie-consent' ),
 				'detail' => __( 'This plugin is not a Google-certified CMP and has no IAB CMP ID. Ads are blocked until marketing consent, but Google may serve limited or no ads to visitors from these regions. Use a certified CMP for AdSense, Ad Manager or AdMob there. Google Ads and GA4 as an advertiser only need Consent Mode v2, which this plugin provides.', 'beziworld-cookie-consent' ),
 				'action' => 'https://support.google.com/adsense/answer/13554116',
 			);
@@ -503,14 +505,38 @@ class Diagnostics {
 			'action' => self::link( 'regions' ),
 		);
 
+		$proxy = TrustedProxy::status( $settings );
+		if ( 'none' !== $proxy['state'] ) {
+			$trusted  = 'trusted' === $proxy['state'];
+			$checks[] = array(
+				'id'     => 'proxy',
+				'status' => $trusted ? 'ok' : 'warn',
+				'title'  => $trusted ? __( 'The visitor address is read from a trusted proxy.', 'beziworld-cookie-consent' ) : sprintf(
+					/* translators: %s: header names. */
+					__( 'This request carries proxy headers (%s) that are not trusted.', 'beziworld-cookie-consent' ),
+					implode( ', ', $proxy['headers'] )
+				),
+				'detail' => $trusted ? '' : __( 'If the site is behind a proxy or CDN, all visitors share one limit of decisions. Set up the trusted proxy in the Consent log tab.', 'beziworld-cookie-consent' ),
+				'action' => self::link( 'consents' ),
+			);
+		}
+
 		$caches = self::cache_plugins();
 		if ( array() !== $caches ) {
+			$manual   = array_diff( $caches, self::cache_plugins( true ), array( 'WP Super Cache' ) );
 			$checks[] = array(
 				'id'     => 'cache',
-				'status' => 'info',
-				/* translators: %s: plugin names. */
-				'title'  => sprintf( __( 'Page cache detected: %s. The banner works with cached pages; exclude the plugin scripts from delay and combine options.', 'beziworld-cookie-consent' ), implode( ', ', $caches ) ),
-				'detail' => __( 'Exclude "bwcc-head", "bwccConfig", "beziworld-cookie-consent/assets/js/" and scripts with type="text/plain" from JavaScript delay, defer and combine settings. Clear the page cache after changing the banner or the services.', 'beziworld-cookie-consent' ),
+				'status' => array() === $manual ? 'ok' : 'info',
+				'title'  => array() === $manual ? sprintf(
+					/* translators: %s: plugin names. */
+					__( 'Page cache detected: %s. The banner works with cached pages and its scripts are excluded from JavaScript optimisation automatically.', 'beziworld-cookie-consent' ),
+					implode( ', ', $caches )
+				) : sprintf(
+					/* translators: %s: plugin names. */
+					__( 'Cache or optimisation plugin without automatic exclusions: %s. The banner works with cached pages; exclude the plugin scripts from delay and combine options.', 'beziworld-cookie-consent' ),
+					implode( ', ', $manual )
+				),
+				'detail' => array() === $manual ? '' : __( 'Exclude "bwcc-head", "bwccConfig", "beziworld-cookie-consent/assets/js/" and scripts with type="text/plain" from JavaScript delay, defer and combine settings. Clear the page cache after changing the banner or the services.', 'beziworld-cookie-consent' ),
 				'action' => self::link( 'tools', array( 'section' => 'cache' ) ),
 			);
 		}
@@ -528,9 +554,10 @@ class Diagnostics {
 	/**
 	 * Active page cache and optimisation plugins.
 	 *
+	 * @param bool $automatic Whether to list only the plugins with automatic exclusions.
 	 * @return string[]
 	 */
-	public static function cache_plugins(): array {
+	public static function cache_plugins( bool $automatic = false ): array {
 		$known  = array(
 			'wp-rocket/wp-rocket.php'                     => 'WP Rocket',
 			'litespeed-cache/litespeed-cache.php'         => 'LiteSpeed Cache',
@@ -550,7 +577,7 @@ class Diagnostics {
 		$active = (array) get_option( 'active_plugins', array() );
 		$found  = array();
 		foreach ( $known as $file => $name ) {
-			if ( in_array( $file, $active, true ) ) {
+			if ( in_array( $file, $active, true ) && ( ! $automatic || ( CacheExclusions::enabled() && in_array( $file, CacheExclusions::SUPPORTED, true ) ) ) ) {
 				$found[] = $name;
 			}
 		}

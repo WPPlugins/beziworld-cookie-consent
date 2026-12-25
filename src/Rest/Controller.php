@@ -161,6 +161,23 @@ class Controller {
 		);
 		register_rest_route(
 			self::NS,
+			'/stats',
+			array(
+				'methods'             => 'GET',
+				'callback'            => array( $this, 'stats' ),
+				'permission_callback' => array( $this, 'can_manage' ),
+				'args'                => array(
+					'days' => array(
+						'type'    => 'integer',
+						'default' => 30,
+						'minimum' => 1,
+						'maximum' => 3650,
+					),
+				),
+			)
+		);
+		register_rest_route(
+			self::NS,
 			'/diagnostics',
 			array(
 				'methods'             => 'POST',
@@ -418,6 +435,16 @@ class Controller {
 			)
 		);
 		return new \WP_REST_Response( $result, 200 );
+	}
+
+	/**
+	 * Totals of decisions.
+	 *
+	 * @param \WP_REST_Request $request Request.
+	 * @return \WP_REST_Response
+	 */
+	public function stats( \WP_REST_Request $request ) {
+		return new \WP_REST_Response( $this->plugin->get( 'statistics' )->report( (int) $request->get_param( 'days' ) ), 200 );
 	}
 
 	/**

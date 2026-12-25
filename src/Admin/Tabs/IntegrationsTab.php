@@ -45,8 +45,8 @@ class IntegrationsTab extends Tab {
 		if ( 'google' === $current ) {
 			$this->card( __( 'Tag Manager setup', 'beziworld-cookie-consent' ), __( 'Use these dataLayer events as triggers. Google tags read the consent state themselves; for other tags add a consent check or a trigger on bwcc_consent_update.', 'beziworld-cookie-consent' ), __( 'GTM', 'beziworld-cookie-consent' ) );
 			echo '<ul class="bwcc-list">';
-			echo '<li><code>bwcc_consent_default</code> — ' . esc_html__( 'pushed before GTM loads, with bwcc_categories, bwcc_region, bwcc_preset and bwcc_decided. Fires together with the Consent Initialization trigger.', 'beziworld-cookie-consent' ) . '</li>';
-			echo '<li><code>bwcc_consent_update</code> — ' . esc_html__( 'pushed after every decision, with bwcc_categories and bwcc_method.', 'beziworld-cookie-consent' ) . '</li>';
+			echo '<li><code>bwcc_consent_default</code>: ' . esc_html__( 'pushed before GTM loads, with bwcc_categories, bwcc_region, bwcc_preset and bwcc_decided. Fires together with the Consent Initialization trigger.', 'beziworld-cookie-consent' ) . '</li>';
+			echo '<li><code>bwcc_consent_update</code>: ' . esc_html__( 'pushed after every decision, with bwcc_categories and bwcc_method.', 'beziworld-cookie-consent' ) . '</li>';
 			echo '</ul>';
 			echo '<pre class="bwcc-code"><code>' . esc_html( "gtag('consent', 'default', {\n  ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',\n  analytics_storage: 'denied', functionality_storage: 'denied',\n  personalization_storage: 'denied', security_storage: 'granted',\n  wait_for_update: 500\n});" ) . '</code></pre>';
 			$this->end();
@@ -60,7 +60,7 @@ class IntegrationsTab extends Tab {
 				if ( array() !== $found ) {
 					$this->render_badge( __( 'Found', 'beziworld-cookie-consent' ), 'info' );
 				} else {
-					echo '<span class="bwcc-muted">—</span>';
+					echo '<span class="bwcc-muted">' . esc_html__( 'not found', 'beziworld-cookie-consent' ) . '</span>';
 				}
 				echo '</td><td>';
 				if ( $adapter->enabled() ) {
@@ -74,8 +74,8 @@ class IntegrationsTab extends Tab {
 			echo '<p class="bwcc-muted">' . esc_html( WpConsentApi::available() ? __( 'The WP Consent API plugin is active.', 'beziworld-cookie-consent' ) : __( 'The WP Consent API plugin is not installed; the integration starts as soon as it is.', 'beziworld-cookie-consent' ) ) . '</p>';
 			$this->end();
 
-			$this->card( __( 'IAB TCF v2.2 and Google-certified CMP', 'beziworld-cookie-consent' ), '', __( 'Limitation', 'beziworld-cookie-consent' ) );
-			echo '<p>' . esc_html__( 'Publishers that show Google ads (AdSense, Ad Manager, AdMob) to visitors in the EEA, the UK and Switzerland must use a consent platform certified by Google that implements IAB TCF v2.2 and is registered with IAB Europe under its own CMP ID. This free, local plugin does not hold such a registration, so it does not provide TCF and is not on the Google list. Ads stay blocked until marketing consent. Advertisers using Google Ads conversion tracking and GA4 only need Consent Mode v2, which is fully supported.', 'beziworld-cookie-consent' ) . '</p>';
+			$this->card( __( 'IAB TCF and Google-certified CMP', 'beziworld-cookie-consent' ), '', __( 'Limitation', 'beziworld-cookie-consent' ) );
+			echo '<p>' . esc_html__( 'Publishers that show Google ads (AdSense, Ad Manager, AdMob) to visitors in the EEA, the UK and Switzerland must use a consent platform certified by Google that implements IAB TCF and is registered with IAB Europe under its own CMP ID. This free, local plugin does not hold such a registration, so it does not provide TCF and is not on the Google list. Ads stay blocked until marketing consent. Advertisers using Google Ads conversion tracking and GA4 only need Consent Mode v2, which is fully supported.', 'beziworld-cookie-consent' ) . '</p>';
 			echo '<p class="bwcc-muted">' . esc_html__( 'The plugin is prepared for a TCF add-on: it exposes a consent framework interface and hooks for the __tcfapi stub and the TC string.', 'beziworld-cookie-consent' ) . '</p>';
 			$this->end();
 		}

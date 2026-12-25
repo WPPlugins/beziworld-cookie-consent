@@ -20,8 +20,10 @@
 	}
 	var C = B.config;
 	var listeners = [];
-	var ran = {};
+	var ran = B.ran;
 	var reloadNeeded = false;
+	var retryTimer = 0;
+	var RETRY = [ 5000, 30000, 120000 ];
 	var root;
 	var banner;
 	var prefs;
@@ -143,30 +145,43 @@
 	}
 
 	/**
-	 * Removes cookies and storage keys of a withdrawn category.
+	 * Whether a name matches any pattern of the given categories.
 	 *
-	 * @param {string} cat Category.
+	 * @param {Object}   map  Patterns by category.
+	 * @param {string[]} cats Categories.
+	 * @param {string}   name Name.
+	 * @return {boolean} Result.
 	 */
-	function clearCategory( cat ) {
-		var patterns = ( U.ck && U.ck[ cat ] ) || [];
-		var names = cookieNames();
-		for ( var i = 0; i < names.length; i++ ) {
-			for ( var j = 0; j < patterns.length; j++ ) {
-				if ( nameMatches( patterns[ j ], names[ i ] ) ) {
-					deleteCookie( names[ i ] );
-				}
+	function belongsTo( map, cats, name ) {
+		return cats.some( function ( cat ) {
+			return ( ( map && map[ cat ] ) || [] ).some( function ( pattern ) {
+				return nameMatches( pattern, name );
+			} );
+		} );
+	}
+
+	/**
+	 * Removes cookies and storage keys of categories without consent.
+	 *
+	 * Names that a necessary service or an allowed category also uses stay.
+	 *
+	 * @param {string[]} cats Allowed categories.
+	 * @param {string[]} gone Categories to clear.
+	 */
+	function clearCategories( cats, gone ) {
+		var keep = [ 'necessary' ].concat( cats );
+		cookieNames().forEach( function ( name ) {
+			if ( name !== C.ck.n && name !== C.rc && belongsTo( U.ck, gone, name ) && ! belongsTo( U.ck, keep, name ) ) {
+				deleteCookie( name );
 			}
-		}
-		var keys = ( U.ls && U.ls[ cat ] ) || [];
+		} );
 		[ 'localStorage', 'sessionStorage' ].forEach( function ( store ) {
 			try {
 				var s = w[ store ];
 				for ( var k = s.length - 1; k >= 0; k-- ) {
 					var key = s.key( k );
-					for ( var m = 0; m < keys.length; m++ ) {
-						if ( nameMatches( keys[ m ], key ) ) {
-							s.removeItem( key );
-						}
+					if ( belongsTo( U.ls, gone, key ) && ! belongsTo( U.ls, keep, key ) ) {
+						s.removeItem( key );
 					}
 				}
 			} catch ( e ) {}
@@ -174,10 +189,26 @@
 	}
 
 	/**
+	 * Passes a load or error event of a restored script on to the element it
+	 * replaced, where the page attached its handlers.
+	 *
+	 * @param {Element} from Restored script.
+	 * @param {Element} to   Held-back script.
+	 */
+	function forwardEvents( from, to ) {
+		[ 'load', 'error' ].forEach( function ( type ) {
+			from.addEventListener( type, function () {
+				to.dispatchEvent( new w.Event( type ) );
+			} );
+		} );
+	}
+
+	/**
 	 * Restores held-back scripts of allowed categories, one after another.
 	 *
 	 * Scripts without async wait for the previous external script to load,
-	 * so the original execution order is kept.
+	 * so the original execution order is kept. Handlers attached to the
+	 * held-back element run when its replacement loads or fails.
 	 */
 	function restoreScripts() {
 		var list = d.querySelectorAll( 'script[type="text/plain"][data-bwcc-category]' );
@@ -198,20 +229,24 @@
 			var attrs = old.attributes;
 			for ( var a = 0; a < attrs.length; a++ ) {
 				var n = attrs[ a ].name;
-				if ( 'type' !== n && 'src' !== n && 0 !== n.indexOf( 'data-bwcc-' ) ) {
+				if ( 'type' !== n && 'src' !== n && 'onload' !== n && 'onerror' !== n && 0 !== n.indexOf( 'data-bwcc-' ) ) {
 					s.setAttribute( n, attrs[ a ].value );
 				}
+			}
+			if ( old.nonce ) {
+				// Browsers hide the attribute, so the value is only available as a property.
+				s.nonce = old.nonce;
 			}
 			var type = old.getAttribute( 'data-bwcc-type' );
 			if ( type ) {
 				s.setAttribute( 'type', type );
 			}
-			var cat = old.getAttribute( 'data-bwcc-category' );
-			ran[ cat ] = 1;
+			B.markRan( old.getAttribute( 'data-bwcc-category' ) );
 			var src = old.getAttribute( 'src' );
 			if ( src ) {
 				var wait = ! old.hasAttribute( 'async' );
 				s.async = ! wait;
+				forwardEvents( s, old );
 				if ( wait ) {
 					var done = false;
 					var go = function () {
@@ -220,8 +255,8 @@
 							next();
 						}
 					};
-					s.onload = go;
-					s.onerror = go;
+					s.addEventListener( 'load', go );
+					s.addEventListener( 'error', go );
 					w.setTimeout( go, 4000 );
 				}
 				s.src = src;
@@ -419,15 +454,17 @@
 	 * @param {string[]} cats   Allowed categories.
 	 * @param {string}   method Method.
 	 * @param {boolean}  silent Whether to skip events (initial state).
+	 * @param {boolean}  full   Whether to clear every category without consent, not only the withdrawn ones.
 	 */
-	function apply( cats, method, silent ) {
+	function apply( cats, method, silent, full ) {
 		var prev = B.state.cats.slice();
 		B.setCategories( cats );
-		var removed = prev.filter( function ( c ) {
+		var missing = function ( c ) {
 			return cats.indexOf( c ) < 0;
-		} );
+		};
+		var removed = prev.filter( missing );
+		clearCategories( cats, full ? C.cats.filter( missing ) : removed );
 		for ( var i = 0; i < removed.length; i++ ) {
-			clearCategory( removed[ i ] );
 			if ( ran[ removed[ i ] ] ) {
 				reloadNeeded = true;
 			}
@@ -482,55 +519,121 @@
 			consent.ts = Math.max( consent.ts, +C.sa[ a ] || 0 );
 		}
 		var months = st.P.x;
-		writeCookie( C.ck.n, b64( JSON.stringify( consent ) ) + '.', consent.ts + months * 2592000 );
+		var raw = b64( JSON.stringify( consent ) ) + '.';
+		writeCookie( C.ck.n, raw, consent.ts + months * 2592000 );
 		st.consent = consent;
 		st.stored = consent;
 		st.decided = true;
 		hideBanner();
-		apply( list, method, false );
+		apply( list, method, false, true );
 		updateId( consent.id );
-		var finish = function () {
+		send( consent, raw, 0, function () {
 			if ( reloadNeeded ) {
+				// Scripts of the withdrawn categories may have written their cookies again in the meantime.
+				clearCategories( st.cats, C.cats.filter( function ( c ) {
+					return st.cats.indexOf( c ) < 0;
+				} ) );
 				w.location.reload();
 			}
-		};
-		send( consent, finish );
+		} );
 	}
 
 	/**
 	 * Sends a decision to the consent endpoint, which logs it and signs the cookie.
 	 *
+	 * A decision that could not be saved (no connection, server error, too many
+	 * requests) is sent again a few times on this page and then on the next
+	 * page view, because its cookie stays unsigned. The server recognises a
+	 * repeated decision by its age and does not log it twice. When the server
+	 * refuses the decision itself, the cookie is marked so it is not sent again.
+	 *
 	 * @param {Object}   consent Consent.
-	 * @param {Function} done    Called when finished.
+	 * @param {string}   raw     Unsigned cookie value of the consent.
+	 * @param {number}   attempt Number of the attempt on this page; from 1 for a repeated decision.
+	 * @param {Function} done    Called once, when finished or after 1.5 seconds.
 	 */
-	function send( consent, done ) {
+	function send( consent, raw, attempt, done ) {
+		w.clearTimeout( retryTimer );
 		if ( ! w.fetch ) {
 			done();
 			return;
 		}
-		var headers = { 'Content-Type': 'application/json' };
-		if ( U.nonce ) {
-			headers[ 'X-WP-Nonce' ] = U.nonce;
-		}
-		var timer = w.setTimeout( done, 1500 );
-		w.fetch( U.rest, {
-			method: 'POST',
-			credentials: 'same-origin',
-			headers: headers,
-			keepalive: true,
-			body: JSON.stringify( { consent: consent, bv: C.bv, url: w.location.href } ),
-		} ).then( function ( r ) {
-			return r.ok ? r.json() : null;
-		} ).then( function ( data ) {
-			if ( data && data.value ) {
-				writeCookie( C.ck.n, data.value, data.expires );
+		var finished = false;
+		var finish = function () {
+			if ( ! finished ) {
+				finished = true;
+				w.clearTimeout( timer );
+				done();
 			}
-			w.clearTimeout( timer );
-			done();
-		} ).catch( function () {
-			w.clearTimeout( timer );
-			done();
+		};
+		var timer = w.setTimeout( finish, 1500 );
+		var isCurrent = function () {
+			return raw === B.readCookie( C.ck.n );
+		};
+		var later = function () {
+			if ( attempt < RETRY.length && isCurrent() ) {
+				w.clearTimeout( retryTimer );
+				retryTimer = w.setTimeout( function () {
+					if ( isCurrent() ) {
+						send( consent, raw, attempt + 1, function () {} );
+					}
+				}, RETRY[ attempt ] );
+			}
+		};
+		var body = { consent: consent, bv: C.bv, url: w.location.href };
+		if ( attempt ) {
+			body.age = Math.max( 0, Math.floor( Date.now() / 1000 ) - consent.ts );
+		}
+		var post = function ( nonce ) {
+			var headers = { 'Content-Type': 'application/json' };
+			if ( nonce ) {
+				headers[ 'X-WP-Nonce' ] = nonce;
+			}
+			return w.fetch( U.rest, {
+				method: 'POST',
+				credentials: 'same-origin',
+				headers: headers,
+				keepalive: true,
+				body: JSON.stringify( body ),
+			} ).then( function ( r ) {
+				if ( 403 === r.status && nonce ) {
+					// The nonce of a page left open for long has expired; guests need none.
+					U.nonce = '';
+					return post( '' );
+				}
+				return r;
+			} );
+		};
+		post( U.nonce ).then( function ( r ) {
+			if ( r.ok ) {
+				return r.json().then( function ( data ) {
+					if ( data && data.value && isCurrent() ) {
+						writeCookie( C.ck.n, data.value, data.expires );
+					}
+				} );
+			}
+			if ( r.status >= 400 && r.status < 500 && 408 !== r.status && 425 !== r.status && 429 !== r.status ) {
+				if ( isCurrent() ) {
+					writeCookie( C.ck.n, raw + '0', consent.ts + B.state.P.x * 2592000 );
+				}
+				return;
+			}
+			later();
+		} ).then( finish, function () {
+			later();
+			finish();
 		} );
+	}
+
+	/**
+	 * Sends the stored decision again when it was never confirmed by the server.
+	 */
+	function resend() {
+		var raw = B.readCookie( C.ck.n );
+		var consent = B.state.consent;
+		if ( consent && '.' === raw.slice( -1 ) ) {
+			send( consent, raw, 1, function () {} );
+		}
 	}
 
 	/**
@@ -782,14 +885,20 @@
 	}
 
 	/**
-	 * Closes the preference centre after a decision.
+	 * Closes the preference centre after a decision and keeps the keyboard
+	 * focus on the page: on the element that opened it, or on the button that
+	 * reopens the settings when that element is gone or hidden.
 	 */
 	function closeIfOpen() {
-		if ( prefs && prefs.open ) {
+		var inPrefs = prefs && prefs.open;
+		if ( inPrefs ) {
 			prefs.close();
-			if ( lastFocus && lastFocus.focus ) {
-				lastFocus.focus();
-			}
+		}
+		var back = inPrefs ? lastFocus : null;
+		var usable = back && back.focus && back !== d.body && ( ! root || ! root.contains( back ) );
+		var target = usable ? back : d.getElementById( 'bwcc-reopen' );
+		if ( target && target.focus ) {
+			target.focus();
 		}
 	}
 
@@ -879,6 +988,7 @@
 			}
 			if ( st.decided ) {
 				apply( st.cats, 'stored', true );
+				resend();
 				if ( U.wpca ) {
 					notify( st.cats, 'stored' );
 				}

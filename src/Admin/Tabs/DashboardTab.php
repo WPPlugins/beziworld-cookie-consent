@@ -10,8 +10,10 @@ namespace Beziworld\CookieConsent\Admin\Tabs;
 use Beziworld\CookieConsent\Admin\Actions;
 use Beziworld\CookieConsent\Admin\AdminPage;
 use Beziworld\CookieConsent\Admin\Fields;
+use Beziworld\CookieConsent\Consent\Statistics;
 use Beziworld\CookieConsent\Diagnostics\Diagnostics;
 use Beziworld\CookieConsent\Integrations\Conflicts;
+use Beziworld\CookieConsent\Support\TrustedProxy;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -116,28 +118,15 @@ class DashboardTab extends Tab {
 		echo '<p class="bwcc-actions"><a class="bw-btn bw-btn--sm" href="' . esc_url( AdminPage::url( 'scanner' ) ) . '">' . esc_html__( 'Open the scanner', 'beziworld-cookie-consent' ) . '</a></p>';
 		$this->end();
 
-		$stats  = $this->plugin->get( 'consent_store' )->stats( time() - 30 * DAY_IN_SECONDS );
-		$method = array();
-		foreach ( $stats as $row ) {
-			$method[ (string) $row['method'] ] = ( $method[ (string) $row['method'] ] ?? 0 ) + (int) $row['total'];
-		}
-		$this->card( __( 'Decisions in the last 30 days', 'beziworld-cookie-consent' ), __( 'Counted from the consent log, without tracking anyone.', 'beziworld-cookie-consent' ), __( 'Consent log', 'beziworld-cookie-consent' ) );
-		$total = array_sum( $method );
-		$names = array(
-			'accept_all'  => __( 'Accepted all', 'beziworld-cookie-consent' ),
-			'reject_all'  => __( 'Rejected all', 'beziworld-cookie-consent' ),
-			'custom'      => __( 'Custom choice', 'beziworld-cookie-consent' ),
-			'placeholder' => __( 'Accepted from a placeholder', 'beziworld-cookie-consent' ),
-			'implicit'    => __( 'Notice acknowledged', 'beziworld-cookie-consent' ),
-			'close'       => __( 'Closed (rejected)', 'beziworld-cookie-consent' ),
-		);
+		$report = $this->plugin->get( 'statistics' )->report( 30 );
+		$this->card( __( 'Decisions in the last 30 days', 'beziworld-cookie-consent' ), __( 'Daily totals from this server, without tracking anyone.', 'beziworld-cookie-consent' ), __( 'Statistics', 'beziworld-cookie-consent' ) );
 		echo '<ul class="bwcc-bars">';
-		foreach ( $names as $key => $label ) {
-			$value = (int) ( $method[ $key ] ?? 0 );
-			$pct   = $total > 0 ? round( 100 * $value / $total ) : 0;
-			echo '<li><span>' . esc_html( $label ) . '</span><span class="bwcc-bar"><span style="width:' . esc_attr( (string) $pct ) . '%"></span></span><strong>' . esc_html( (string) $value ) . '</strong></li>';
+		foreach ( StatisticsTab::outcome_labels() as $outcome => $label ) {
+			$value = (int) $report['outcomes'][ $outcome ];
+			echo '<li><span>' . esc_html( $label ) . '</span><span class="bwcc-bar" aria-hidden="true"><span style="width:' . esc_attr( (string) round( Statistics::share( $value, $report['total'] ) ) ) . '%"></span></span><strong>' . esc_html( number_format_i18n( $value ) ) . '</strong></li>';
 		}
 		echo '</ul>';
+		echo '<p class="bwcc-actions"><a class="bw-btn bw-btn--sm" href="' . esc_url( AdminPage::url( 'statistics' ) ) . '">' . esc_html__( 'Open the statistics', 'beziworld-cookie-consent' ) . '</a></p>';
 		$this->end();
 
 		echo '</div>';
@@ -175,9 +164,12 @@ class DashboardTab extends Tab {
 				)
 			) . '</div></div>';
 		}
+		if ( 'untrusted' === TrustedProxy::status( $this->plugin->settings() )['state'] ) {
+			echo '<div class="bw-notice bw-notice--warn"><div class="bw-notice__body"><strong>' . esc_html__( 'The site seems to be behind a proxy or CDN.', 'beziworld-cookie-consent' ) . '</strong> ' . esc_html__( 'Visitors may share one limit of decisions, so some decisions are saved late.', 'beziworld-cookie-consent' ) . ' <a href="' . esc_url( AdminPage::url( 'consents' ) ) . '#bwcc-field-proxy_mode">' . esc_html__( 'Set up the trusted proxy', 'beziworld-cookie-consent' ) . '</a></div></div>';
+		}
 		$services = $this->plugin->get( 'services' )->all();
 		if ( isset( $services['google-adsense'] ) && ! $this->plugin->get( 'frameworks' )->has_tcf() ) {
-			echo '<div class="bw-notice bw-notice--warn"><div class="bw-notice__body"><strong>' . esc_html__( 'Google AdSense detected.', 'beziworld-cookie-consent' ) . '</strong> ' . esc_html__( 'Google requires publishers that show ads in the EEA, the UK and Switzerland to use a Google-certified CMP registered with IAB Europe (TCF v2.2). This plugin is not certified, so ads wait for marketing consent and Google may serve limited ads there. Google Ads and GA4 only need Consent Mode v2, which is included.', 'beziworld-cookie-consent' ) . '</div></div>';
+			echo '<div class="bw-notice bw-notice--warn"><div class="bw-notice__body"><strong>' . esc_html__( 'Google AdSense detected.', 'beziworld-cookie-consent' ) . '</strong> ' . esc_html__( 'Google requires publishers that show ads in the EEA, the UK and Switzerland to use a Google-certified CMP registered with IAB Europe (TCF). This plugin is not certified, so ads wait for marketing consent and Google may serve limited ads there. Google Ads and GA4 only need Consent Mode v2, which is included.', 'beziworld-cookie-consent' ) . '</div></div>';
 		}
 	}
 

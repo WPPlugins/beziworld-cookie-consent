@@ -211,7 +211,7 @@ class Actions {
 				foreach ( $columns as $column ) {
 					$value = (string) ( $row[ $column ] ?? '' );
 					// Values that a spreadsheet would run as formulas are prefixed.
-					if ( '' !== $value && in_array( $value[0], array( '=', '+', '-', '@' ), true ) ) {
+					if ( '' !== $value && in_array( $value[0], array( '=', '+', '-', '@', "\t", "\r" ), true ) ) {
 						$value = "'" . $value;
 					}
 					$cells[] = $value;
@@ -383,6 +383,14 @@ class Actions {
 			$module->purge();
 		}
 		$this->back( 'consents', 'purged' );
+	}
+
+	/**
+	 * Deletes the daily totals of the statistics.
+	 */
+	protected function task_reset_stats(): void {
+		$this->plugin->get( 'statistics' )->reset();
+		$this->back( 'statistics', 'statsreset' );
 	}
 
 	/**

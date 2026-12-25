@@ -18,6 +18,7 @@ use Beziworld\CookieConsent\Consent\ConsentCookie;
 use Beziworld\CookieConsent\Consent\DbConsentStore;
 use Beziworld\CookieConsent\Consent\Maintenance;
 use Beziworld\CookieConsent\Consent\RateLimiter;
+use Beziworld\CookieConsent\Consent\Statistics;
 use Beziworld\CookieConsent\Diagnostics\Diagnostics;
 use Beziworld\CookieConsent\Docs\PrivacyPolicy;
 use Beziworld\CookieConsent\Frameworks\FrameworkRegistry;
@@ -28,6 +29,7 @@ use Beziworld\CookieConsent\Front\Shortcodes;
 use Beziworld\CookieConsent\Geo\GeoLocator;
 use Beziworld\CookieConsent\I18n\Strings;
 use Beziworld\CookieConsent\Install\Installer;
+use Beziworld\CookieConsent\Integrations\CacheExclusions;
 use Beziworld\CookieConsent\Integrations\IntegrationRegistry;
 use Beziworld\CookieConsent\Privacy\Hardening;
 use Beziworld\CookieConsent\Privacy\LocalFonts;
@@ -267,6 +269,12 @@ class Plugin {
 			}
 		);
 		$c->set(
+			'statistics',
+			static function () {
+				return new Statistics();
+			}
+		);
+		$c->set(
 			'rate_limiter',
 			static function () {
 				return new RateLimiter();
@@ -329,6 +337,7 @@ class Plugin {
 		$modules = array(
 			Frontend::class,
 			OutputBuffer::class,
+			CacheExclusions::class,
 			ScriptTags::class,
 			Shortcodes::class,
 			Blocks::class,

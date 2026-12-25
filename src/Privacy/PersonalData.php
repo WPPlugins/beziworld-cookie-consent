@@ -73,18 +73,26 @@ class PersonalData {
 	}
 
 	/**
-	 * Exports the consent records of a user.
+	 * Exports the consent records of a user, 500 per page.
 	 *
 	 * @param string $email E-mail address.
 	 * @param int    $page  Page.
 	 * @return array{data: array<int, mixed>, done: bool}
 	 */
 	public function export( $email, $page = 1 ) {
-		unset( $page );
-		$user = get_user_by( 'email', (string) $email );
-		$data = array();
+		$user  = get_user_by( 'email', (string) $email );
+		$data  = array();
+		$rows  = array();
+		$done  = true;
+		$store = $this->plugin->get( 'consent_store' );
+		if ( $user && method_exists( $store, 'for_user_page' ) ) {
+			$rows = $store->for_user_page( (int) $user->ID, (int) $page, 500 );
+			$done = count( $rows ) < 500;
+		} elseif ( $user ) {
+			$rows = $store->for_user( (int) $user->ID );
+		}
 		if ( $user ) {
-			foreach ( $this->plugin->get( 'consent_store' )->for_user( (int) $user->ID ) as $row ) {
+			foreach ( $rows as $row ) {
 				$data[] = array(
 					'group_id'    => 'bwcc-consents',
 					'group_label' => __( 'Cookie consent records', 'beziworld-cookie-consent' ),
@@ -120,7 +128,7 @@ class PersonalData {
 		}
 		return array(
 			'data' => $data,
-			'done' => true,
+			'done' => $done,
 		);
 	}
 

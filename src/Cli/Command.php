@@ -112,7 +112,7 @@ class Command {
 			)
 		);
 		if ( ! empty( $summary['adsense'] ) ) {
-			\WP_CLI::warning( 'Google AdSense found: Google requires a certified IAB TCF v2.2 CMP in the EEA, the UK and Switzerland. This plugin is not one.' );
+			\WP_CLI::warning( 'Google AdSense found: Google requires a certified IAB TCF CMP in the EEA, the UK and Switzerland. This plugin is not one.' );
 		}
 	}
 
@@ -268,6 +268,58 @@ class Command {
 	}
 
 	/**
+	 * Shows the totals of decisions.
+	 *
+	 * ## OPTIONS
+	 *
+	 * [--days=<n>]
+	 * : Period in days. Default: 30.
+	 *
+	 * [--by=<group>]
+	 * : outcome, category, region or period. Default: outcome.
+	 *
+	 * [--format=<format>]
+	 * : table, json, csv or yaml.
+	 *
+	 * @param string[]             $args  Positional arguments.
+	 * @param array<string, mixed> $assoc Associative arguments.
+	 */
+	public function stats( $args, $assoc ) {
+		unset( $args );
+		$report = $this->plugin->get( 'statistics' )->report( max( 1, (int) ( $assoc['days'] ?? 30 ) ) );
+		$group  = (string) ( $assoc['by'] ?? 'outcome' );
+		$rows   = array();
+		switch ( $group ) {
+			case 'outcome':
+				foreach ( $report['outcomes'] as $name => $total ) {
+					$rows[] = array(
+						'outcome' => $name,
+						'total'   => $total,
+					);
+				}
+				break;
+			case 'category':
+				foreach ( $report['categories'] as $name => $row ) {
+					$rows[] = array_merge( array( 'category' => $name ), $row );
+				}
+				break;
+			case 'region':
+			case 'period':
+				foreach ( $report[ $group . 's' ] as $name => $row ) {
+					$rows[] = array_merge( array( $group => $name ), $row );
+				}
+				break;
+			default:
+				\WP_CLI::error( 'Unknown group. Use outcome, category, region or period.' );
+		}
+		if ( array() === $rows ) {
+			\WP_CLI::log( 'No decisions in this period.' );
+			return;
+		}
+		\WP_CLI\Utils\format_items( (string) ( $assoc['format'] ?? 'table' ), $rows, array_keys( $rows[0] ) );
+	}
+
+	/**
 	 * Exports the configuration (settings and services) as JSON.
 	 *
 	 * ## OPTIONS
@@ -320,7 +372,7 @@ class Command {
 	 *
 	 * ## OPTIONS
 	 *
-	 * [--url=<url>]
+	 * [--page=<url>]
 	 * : Page to check. Default: the home page and scanned pages.
 	 *
 	 * [--base-url=<url>]
@@ -336,7 +388,7 @@ class Command {
 		unset( $args );
 		$this->base_url( (array) $assoc );
 		$diagnostics = $this->plugin->get( 'diagnostics' );
-		$result      = $diagnostics->run_pre_consent( ! empty( $assoc['url'] ) ? array( (string) $assoc['url'] ) : array() );
+		$result      = $diagnostics->run_pre_consent( ! empty( $assoc['page'] ) ? array( (string) $assoc['page'] ) : array() );
 		$rows        = array();
 		foreach ( array_merge( $diagnostics->environment(), $result['checks'] ) as $check ) {
 			$rows[] = array(

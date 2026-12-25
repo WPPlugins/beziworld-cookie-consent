@@ -2,40 +2,40 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Beziworld - Cookie Consent 1.0.5\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/beziworld-cookie-consent\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-07T12:57:53+01:00\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
+"POT-Creation-Date: 2026-12-25T20:57:09+01:00\n"
+"Project-Id-Version: Beziworld - Cookie Consent 1.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/beziworld-cookie-consent\n"
 "X-Domain: beziworld-cookie-consent\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
-#: beziworld-cookie-consent.php
+#: beziworld-cookie-consent.php:3
 msgid "Beziworld - Cookie Consent"
 msgstr ""
 
 #. Plugin URI of the plugin
-#: beziworld-cookie-consent.php
+#: beziworld-cookie-consent.php:4
 msgid "https://beziworld.eu/projekty/cookie-consent"
 msgstr ""
 
 #. Description of the plugin
-#: beziworld-cookie-consent.php
+#: beziworld-cookie-consent.php:5
 msgid "Fully local cookie consent: built-in scanner, script blocking before consent, Google Consent Mode v2, GTM, WP Consent API, regional legal presets (GDPR, UK, CCPA and more), GPC and a consent log. No external services."
 msgstr ""
 
 #. Author of the plugin
-#: beziworld-cookie-consent.php
+#: beziworld-cookie-consent.php:9
 msgid "Beziworld"
 msgstr ""
 
 #. Author URI of the plugin
-#: beziworld-cookie-consent.php
+#: beziworld-cookie-consent.php:10
 msgid "https://beziworld.eu/"
 msgstr ""
 
@@ -204,7 +204,7 @@ msgid "Whether the store notice was dismissed."
 msgstr ""
 
 #: data/services.php:103
-#: src/Settings/Schema.php:465
+#: src/Settings/Schema.php:471
 msgid "WooCommerce order attribution"
 msgstr ""
 
@@ -875,7 +875,7 @@ msgid "Account number"
 msgstr ""
 
 #: src/Admin/AboutTab.php:63
-#: src/Admin/AdminPage.php:231
+#: src/Admin/AdminPage.php:236
 msgid "Copied"
 msgstr ""
 
@@ -896,14 +896,14 @@ msgid "Thank you. Every contribution goes into maintenance, compatibility update
 msgstr ""
 
 #: src/Admin/Actions.php:67
-#: src/Admin/Actions.php:434
-#: src/Admin/AdminPage.php:182
-#: src/Admin/Fields.php:190
+#: src/Admin/Actions.php:442
+#: src/Admin/AdminPage.php:187
+#: src/Admin/Fields.php:191
 msgid "You do not have permission to access this page."
 msgstr ""
 
 #: src/Admin/Actions.php:73
-#: src/Admin/Fields.php:193
+#: src/Admin/Fields.php:194
 msgid "These settings are shared from the main site and can only be changed by a network administrator."
 msgstr ""
 
@@ -911,202 +911,215 @@ msgstr ""
 msgid "Unknown action."
 msgstr ""
 
-#: src/Admin/AdminPage.php:93
-#: src/Admin/AdminPage.php:98
+#: src/Admin/AdminPage.php:94
+#: src/Admin/AdminPage.php:99
 #: src/Admin/AdminShell.php:64
 msgid "Cookie Consent"
 msgstr ""
 
-#: src/Admin/AdminPage.php:115
+#: src/Admin/AdminPage.php:116
 msgid "Dashboard"
 msgstr ""
 
-#: src/Admin/AdminPage.php:119
-#: src/Admin/Tabs/DashboardTab.php:101
+#: src/Admin/AdminPage.php:120
+#: src/Admin/Tabs/DashboardTab.php:103
 #: src/Admin/Tabs/ScannerTab.php:29
 msgid "Scanner"
 msgstr ""
 
-#: src/Admin/AdminPage.php:123
-#: src/Admin/Tabs/DashboardTab.php:87
+#: src/Admin/AdminPage.php:124
+#: src/Admin/Tabs/DashboardTab.php:89
 msgid "Services and cookies"
 msgstr ""
 
-#: src/Admin/AdminPage.php:127
+#: src/Admin/AdminPage.php:128
 #: src/Admin/Tabs/BannerTab.php:44
-#: src/Admin/Tabs/DashboardTab.php:53
+#: src/Admin/Tabs/DashboardTab.php:55
 msgid "Banner"
 msgstr ""
 
-#: src/Admin/AdminPage.php:131
+#: src/Admin/AdminPage.php:132
 #: src/Admin/Tabs/RegionsTab.php:75
+#: src/Admin/Tabs/StatisticsTab.php:94
 msgid "Regions"
 msgstr ""
 
-#: src/Admin/AdminPage.php:135
+#: src/Admin/AdminPage.php:136
 msgid "Integrations"
 msgstr ""
 
-#: src/Admin/AdminPage.php:139
-#: src/Admin/Tabs/ConsentsTab.php:54
-#: src/Admin/Tabs/DashboardTab.php:124
-#: src/Settings/Schema.php:554
+#: src/Admin/AdminPage.php:140
+#: src/Admin/Tabs/ConsentsTab.php:55
+#: src/Settings/Schema.php:560
 msgid "Consent log"
 msgstr ""
 
-#: src/Admin/AdminPage.php:143
+#: src/Admin/AdminPage.php:144
+#: src/Admin/Tabs/DashboardTab.php:122
+#: src/Admin/Tabs/StatisticsTab.php:59
+#: src/Consent/Categories.php:83
+#: src/Settings/Schema.php:473
+msgid "Statistics"
+msgstr ""
+
+#: src/Admin/AdminPage.php:148
 msgid "Tools"
 msgstr ""
 
-#: src/Admin/AdminPage.php:147
-#: src/Admin/AdminPage.php:341
+#: src/Admin/AdminPage.php:152
+#: src/Admin/AdminPage.php:347
 msgid "About the author"
 msgstr ""
 
-#: src/Admin/AdminPage.php:198
+#: src/Admin/AdminPage.php:203
 msgid "This site uses the Cookie Consent settings of the main network site."
 msgstr ""
 
-#: src/Admin/AdminPage.php:200
+#: src/Admin/AdminPage.php:205
 msgid "Open the main site settings"
 msgstr ""
 
 #. translators: 1: pages done, 2: pages in total.
-#: src/Admin/AdminPage.php:226
+#: src/Admin/AdminPage.php:231
 #, php-format
 msgid "Scanning: %1$d of %2$d pages"
 msgstr ""
 
-#: src/Admin/AdminPage.php:227
+#: src/Admin/AdminPage.php:232
 msgid "Scan complete. Reloading the results..."
 msgstr ""
 
-#: src/Admin/AdminPage.php:228
+#: src/Admin/AdminPage.php:233
 msgid "The request failed. Check the connection and try again."
 msgstr ""
 
-#: src/Admin/AdminPage.php:229
+#: src/Admin/AdminPage.php:234
 msgid "Saved"
 msgstr ""
 
-#: src/Admin/AdminPage.php:230
+#: src/Admin/AdminPage.php:235
 msgid "Running the check..."
 msgstr ""
 
-#: src/Admin/AdminPage.php:232
+#: src/Admin/AdminPage.php:237
 #: src/Admin/Fields.php:112
 #: src/Admin/Fields.php:114
 #: src/Admin/Tabs/IntegrationsTab.php:67
 msgid "On"
 msgstr ""
 
-#: src/Admin/AdminPage.php:233
+#: src/Admin/AdminPage.php:238
 #: src/Admin/Fields.php:113
 #: src/Admin/Fields.php:114
-#: src/Admin/Tabs/DashboardTab.php:57
-#: src/Admin/Tabs/DashboardTab.php:63
-#: src/Admin/Tabs/DashboardTab.php:69
+#: src/Admin/Tabs/DashboardTab.php:59
+#: src/Admin/Tabs/DashboardTab.php:65
+#: src/Admin/Tabs/DashboardTab.php:71
 #: src/Admin/Tabs/IntegrationsTab.php:69
-#: src/Settings/Schema.php:521
+#: src/Settings/Schema.php:527
 msgid "Off"
 msgstr ""
 
 #. translators: %s: contrast ratio, for example 4.52.
-#: src/Admin/AdminPage.php:235
+#: src/Admin/AdminPage.php:240
 #, php-format
 msgid "Contrast of the button text: %s:1"
 msgstr ""
 
-#: src/Admin/AdminPage.php:236
+#: src/Admin/AdminPage.php:241
 msgid "Too low for WCAG AA (4.5:1). Pick a darker or lighter colour."
 msgstr ""
 
-#: src/Admin/AdminPage.php:251
+#: src/Admin/AdminPage.php:256
 msgid "Settings saved. Clear the page cache if the site uses one."
 msgstr ""
 
-#: src/Admin/AdminPage.php:252
+#: src/Admin/AdminPage.php:257
 msgid "The settings could not be saved. Please try again or check the database connection."
 msgstr ""
 
-#: src/Admin/AdminPage.php:253
+#: src/Admin/AdminPage.php:258
 #: src/Admin/Transfer.php:79
 msgid "The configuration was imported."
 msgstr ""
 
-#: src/Admin/AdminPage.php:254
+#: src/Admin/AdminPage.php:259
 msgid "The file is not a valid configuration."
 msgstr ""
 
-#: src/Admin/AdminPage.php:255
+#: src/Admin/AdminPage.php:260
 msgid "The policy version was raised. Every visitor will be asked for consent again."
 msgstr ""
 
-#: src/Admin/AdminPage.php:256
+#: src/Admin/AdminPage.php:261
 msgid "The geolocation database was uploaded and works."
 msgstr ""
 
-#: src/Admin/AdminPage.php:257
+#: src/Admin/AdminPage.php:262
 msgid "The file is not a valid MaxMind DB (MMDB) database."
 msgstr ""
 
-#: src/Admin/AdminPage.php:258
+#: src/Admin/AdminPage.php:263
 msgid "The geolocation database was removed."
 msgstr ""
 
-#: src/Admin/AdminPage.php:259
+#: src/Admin/AdminPage.php:264
 msgid "The service was saved."
 msgstr ""
 
-#: src/Admin/AdminPage.php:260
+#: src/Admin/AdminPage.php:265
 msgid "The service was removed."
 msgstr ""
 
-#: src/Admin/AdminPage.php:261
+#: src/Admin/AdminPage.php:266
 msgid "All services are marked as reviewed."
 msgstr ""
 
-#: src/Admin/AdminPage.php:262
+#: src/Admin/AdminPage.php:267
 msgid "Local font copies were removed."
 msgstr ""
 
-#: src/Admin/AdminPage.php:263
+#: src/Admin/AdminPage.php:268
 msgid "The banner is live. Visitors now see it and nothing optional loads before consent."
 msgstr ""
 
-#: src/Admin/AdminPage.php:264
+#: src/Admin/AdminPage.php:269
+msgid "All totals were deleted."
+msgstr ""
+
+#: src/Admin/AdminPage.php:270
 msgid "Records older than the retention period were deleted."
 msgstr ""
 
-#: src/Admin/AdminPage.php:265
+#: src/Admin/AdminPage.php:271
 msgid "The network setting was saved."
 msgstr ""
 
-#: src/Admin/AdminPage.php:291
-#: src/Admin/AdminPage.php:305
+#: src/Admin/AdminPage.php:297
+#: src/Admin/AdminPage.php:311
 msgid "Cookie Consent:"
 msgstr ""
 
 #. translators: %s: plugin names.
-#: src/Admin/AdminPage.php:295
+#: src/Admin/AdminPage.php:301
 #, php-format
 msgid "Another cookie consent plugin is active (%s). Two banners confuse visitors and the plugins can block each other. Deactivate one of them."
 msgstr ""
 
 #. translators: %d: number of items.
-#: src/Admin/AdminPage.php:309
+#: src/Admin/AdminPage.php:315
 #, php-format
 msgid "The scan found %d new service or cookie to review."
 msgid_plural "The scan found %d new services or cookies to review."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Admin/AdminPage.php:314
+#: src/Admin/AdminPage.php:320
 msgid "Review now"
 msgstr ""
 
-#: src/Admin/AdminPage.php:327
+#: src/Admin/AdminPage.php:333
 #: src/Admin/Tabs/ScannerTab.php:46
+#: src/Admin/Tabs/StatisticsTab.php:117
 #: src/Front/Texts.php:35
 #: assets/js/blocks-editor.js:24
 msgid "Settings"
@@ -1131,15 +1144,14 @@ msgstr ""
 msgid "Theme: %s"
 msgstr ""
 
-#. translators: %s: theme name (Dark, Light or Auto).
 #: src/Admin/AdminShell.php:111
 #: src/Admin/AdminShell.php:115
-#: src/Settings/Schema.php:217
+#: src/Settings/Schema.php:223
 msgid "Dark"
 msgstr ""
 
 #: src/Admin/AdminShell.php:112
-#: src/Settings/Schema.php:216
+#: src/Settings/Schema.php:222
 msgid "Light"
 msgstr ""
 
@@ -1202,446 +1214,464 @@ msgid "Saved texts are shown in the language of your profile; visitors see their
 msgstr ""
 
 #: src/Admin/Tabs/BannerTab.php:63
-#: src/Admin/Tabs/DashboardTab.php:55
+#: src/Admin/Tabs/DashboardTab.php:57
 msgid "Live"
 msgstr ""
 
-#: src/Admin/Tabs/ConsentsTab.php:43
+#: src/Admin/Tabs/ConsentsTab.php:44
 msgid "All methods"
 msgstr ""
 
-#: src/Admin/Tabs/ConsentsTab.php:44
+#: src/Admin/Tabs/ConsentsTab.php:45
 #: src/Front/Texts.php:33
 msgid "Accept all"
 msgstr ""
 
-#: src/Admin/Tabs/ConsentsTab.php:45
+#: src/Admin/Tabs/ConsentsTab.php:46
 #: src/Front/Texts.php:34
 msgid "Reject all"
 msgstr ""
 
-#: src/Admin/Tabs/ConsentsTab.php:46
-#: src/Admin/Tabs/DashboardTab.php:129
+#: src/Admin/Tabs/ConsentsTab.php:47
 msgid "Custom choice"
 msgstr ""
 
-#: src/Admin/Tabs/ConsentsTab.php:47
+#: src/Admin/Tabs/ConsentsTab.php:48
 msgid "Placeholder"
 msgstr ""
 
-#: src/Admin/Tabs/ConsentsTab.php:48
+#: src/Admin/Tabs/ConsentsTab.php:49
 #: src/Admin/Tabs/RegionsTab.php:32
 msgid "Notice"
 msgstr ""
 
-#: src/Admin/Tabs/ConsentsTab.php:49
+#: src/Admin/Tabs/ConsentsTab.php:50
 msgid "Closed"
 msgstr ""
 
-#: src/Admin/Tabs/ConsentsTab.php:50
+#: src/Admin/Tabs/ConsentsTab.php:51
 msgid "GPC signal"
 msgstr ""
 
-#: src/Admin/Tabs/ConsentsTab.php:51
+#: src/Admin/Tabs/ConsentsTab.php:52
 msgid "API"
 msgstr ""
 
-#: src/Admin/Tabs/ConsentsTab.php:54
+#: src/Admin/Tabs/ConsentsTab.php:55
 msgid "Proof of every decision. Visitors see their consent ID in the cookie settings; search for it here. No IP address is stored, only keyed hashes."
 msgstr ""
 
-#: src/Admin/Tabs/ConsentsTab.php:54
+#: src/Admin/Tabs/ConsentsTab.php:55
 msgid "Proof"
 msgstr ""
 
-#: src/Admin/Tabs/ConsentsTab.php:57
-#: src/Admin/Tabs/ConsentsTab.php:68
-#: src/Privacy/PersonalData.php:94
+#: src/Admin/Tabs/ConsentsTab.php:58
+#: src/Admin/Tabs/ConsentsTab.php:69
+#: src/Privacy/PersonalData.php:102
 msgid "Consent ID"
 msgstr ""
 
-#: src/Admin/Tabs/ConsentsTab.php:57
+#: src/Admin/Tabs/ConsentsTab.php:58
 msgid "Consent ID or its beginning"
 msgstr ""
 
-#: src/Admin/Tabs/ConsentsTab.php:58
-#: src/Admin/Tabs/ConsentsTab.php:68
-#: src/Admin/Tabs/ConsentsTab.php:119
-#: src/Admin/Tabs/DashboardTab.php:191
-#: src/Privacy/PersonalData.php:110
+#: src/Admin/Tabs/ConsentsTab.php:59
+#: src/Admin/Tabs/ConsentsTab.php:69
+#: src/Admin/Tabs/DashboardTab.php:183
+#: src/Admin/Tabs/StatisticsTab.php:99
+#: src/Privacy/PersonalData.php:118
 msgid "Region"
 msgstr ""
 
-#: src/Admin/Tabs/ConsentsTab.php:58
+#: src/Admin/Tabs/ConsentsTab.php:59
 msgid "Region, e.g. PL"
 msgstr ""
 
-#: src/Admin/Tabs/ConsentsTab.php:59
-#: src/Admin/Tabs/ConsentsTab.php:68
-#: src/Admin/Tabs/ConsentsTab.php:119
-#: src/Privacy/PersonalData.php:106
+#: src/Admin/Tabs/ConsentsTab.php:60
+#: src/Admin/Tabs/ConsentsTab.php:69
+#: src/Privacy/PersonalData.php:114
 msgid "Method"
 msgstr ""
 
-#: src/Admin/Tabs/ConsentsTab.php:63
+#: src/Admin/Tabs/ConsentsTab.php:64
 msgid "Search"
 msgstr ""
 
 #. translators: %d: number of records.
-#: src/Admin/Tabs/ConsentsTab.php:66
+#: src/Admin/Tabs/ConsentsTab.php:67
 #, php-format
 msgid "%d record"
 msgid_plural "%d records"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Admin/Tabs/ConsentsTab.php:68
+#: src/Admin/Tabs/ConsentsTab.php:69
 msgid "Time (UTC)"
 msgstr ""
 
-#: src/Admin/Tabs/ConsentsTab.php:68
-#: src/Privacy/PersonalData.php:102
+#: src/Admin/Tabs/ConsentsTab.php:69
+#: src/Admin/Tabs/StatisticsTab.php:86
+#: src/Privacy/PersonalData.php:110
 msgid "Categories"
 msgstr ""
 
-#: src/Admin/Tabs/ConsentsTab.php:68
-#: src/Admin/Tabs/ToolsTab.php:115
+#: src/Admin/Tabs/ConsentsTab.php:69
+#: src/Admin/Tabs/ToolsTab.php:116
 msgid "Versions"
 msgstr ""
 
-#: src/Admin/Tabs/ConsentsTab.php:68
+#: src/Admin/Tabs/ConsentsTab.php:69
 #: src/Admin/Tabs/ScannerTab.php:56
 msgid "Page"
 msgstr ""
 
-#: src/Admin/Tabs/ConsentsTab.php:73
+#: src/Admin/Tabs/ConsentsTab.php:74
 msgid "No records."
 msgstr ""
 
+#: src/Admin/Tabs/ConsentsTab.php:88
+#: src/Admin/Tabs/ConsentsTab.php:137
+#: src/Admin/Tabs/ConsentsTab.php:138
+#: src/Admin/Tabs/DashboardTab.php:143
+#: src/Admin/Tabs/StatisticsTab.php:97
+msgid "unknown"
+msgstr ""
+
 #. translators: 1: policy version, 2: banner version.
-#: src/Admin/Tabs/ConsentsTab.php:89
+#: src/Admin/Tabs/ConsentsTab.php:90
 #, php-format
 msgid "policy %1$s · banner %2$s"
 msgstr ""
 
-#: src/Admin/Tabs/ConsentsTab.php:113
+#: src/Admin/Tabs/ConsentsTab.php:114
 msgid "Export CSV"
 msgstr ""
 
-#: src/Admin/Tabs/ConsentsTab.php:117
-msgid "Decisions by region (90 days)"
-msgstr ""
-
-#: src/Admin/Tabs/ConsentsTab.php:117
-#: src/Consent/Categories.php:83
-#: src/Settings/Schema.php:467
-msgid "Statistics"
-msgstr ""
-
-#: src/Admin/Tabs/ConsentsTab.php:119
-msgid "Decisions"
-msgstr ""
-
-#: src/Admin/Tabs/ConsentsTab.php:121
-msgid "No decisions yet."
-msgstr ""
-
-#: src/Admin/Tabs/ConsentsTab.php:124
-#: src/Admin/Tabs/DashboardTab.php:154
-msgid "unknown"
-msgstr ""
-
-#: src/Admin/Tabs/ConsentsTab.php:129
+#: src/Admin/Tabs/ConsentsTab.php:118
 msgid "Log settings"
 msgstr ""
 
-#: src/Admin/Tabs/ConsentsTab.php:129
+#: src/Admin/Tabs/ConsentsTab.php:118
 msgid "Retention"
 msgstr ""
 
-#: src/Admin/Tabs/ConsentsTab.php:135
+#: src/Admin/Tabs/ConsentsTab.php:124
 msgid "Delete records older than the retention period now"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:51
+#: src/Admin/Tabs/ConsentsTab.php:135
+msgid "Visitors behind a proxy or CDN"
+msgstr ""
+
+#: src/Admin/Tabs/ConsentsTab.php:135
+msgid "Behind a proxy every visitor seems to come from the same address, so they share the limit of decisions and the region of a local database. Name the proxy here and the plugin reads the visitor address from its header. Headers from any other connection are ignored."
+msgstr ""
+
+#: src/Admin/Tabs/ConsentsTab.php:135
+msgid "Network"
+msgstr ""
+
+#: src/Admin/Tabs/ConsentsTab.php:137
+msgid "Connection address"
+msgstr ""
+
+#: src/Admin/Tabs/ConsentsTab.php:138
+msgid "Your address as the plugin sees it"
+msgstr ""
+
+#: src/Admin/Tabs/ConsentsTab.php:139
+msgid "Proxy headers in this request"
+msgstr ""
+
+#: src/Admin/Tabs/ConsentsTab.php:139
+#: src/Admin/Tabs/ServicesTab.php:33
+#: src/Admin/Tabs/ServicesTab.php:178
+msgid "none"
+msgstr ""
+
+#: src/Admin/Tabs/ConsentsTab.php:141
+msgid "Trusted proxy"
+msgstr ""
+
+#: src/Admin/Tabs/ConsentsTab.php:143
+msgid "Not used"
+msgstr ""
+
+#: src/Admin/Tabs/DashboardTab.php:53
 #: src/Admin/Tabs/IntegrationsTab.php:54
 #: src/Admin/Tabs/IntegrationsTab.php:56
 msgid "Status"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:51
+#: src/Admin/Tabs/DashboardTab.php:53
 #: assets/js/blocks-editor.js:97
 msgid "Consent"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:59
+#: src/Admin/Tabs/DashboardTab.php:61
 msgid "Blocking before consent"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:61
+#: src/Admin/Tabs/DashboardTab.php:63
 msgid "On, strict"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:61
+#: src/Admin/Tabs/DashboardTab.php:63
 msgid "On, safe"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:65
-#: src/Settings/Schema.php:383
+#: src/Admin/Tabs/DashboardTab.php:67
+#: src/Settings/Schema.php:389
 msgid "Google Consent Mode v2"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:67
+#: src/Admin/Tabs/DashboardTab.php:69
 msgid "Advanced"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:67
+#: src/Admin/Tabs/DashboardTab.php:69
 msgid "Basic"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:73
+#: src/Admin/Tabs/DashboardTab.php:75
 msgid "In the browser"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:74
+#: src/Admin/Tabs/DashboardTab.php:76
 msgid "In the HTML"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:75
+#: src/Admin/Tabs/DashboardTab.php:77
 msgid "One preset everywhere"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:77
+#: src/Admin/Tabs/DashboardTab.php:79
 #: src/Admin/Tabs/RegionsTab.php:41
-#: src/Settings/Schema.php:334
+#: src/Settings/Schema.php:340
 msgid "Region detection"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:78
-#: src/Privacy/PersonalData.php:114
+#: src/Admin/Tabs/DashboardTab.php:80
+#: src/Privacy/PersonalData.php:122
 msgid "Policy version"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:80
+#: src/Admin/Tabs/DashboardTab.php:82
 msgid "Banner settings"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:80
+#: src/Admin/Tabs/DashboardTab.php:82
 msgid "View the site"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:87
+#: src/Admin/Tabs/DashboardTab.php:89
 #: src/Admin/Tabs/ServicesTab.php:112
 msgid "Inventory"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:96
+#: src/Admin/Tabs/DashboardTab.php:98
 msgid "To review"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:98
+#: src/Admin/Tabs/DashboardTab.php:100
 msgid "Review services"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:101
+#: src/Admin/Tabs/DashboardTab.php:103
 #: src/Admin/Tabs/ScannerTab.php:35
 msgid "Last scan"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:103
+#: src/Admin/Tabs/DashboardTab.php:105
 msgid "Finished"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:104
+#: src/Admin/Tabs/DashboardTab.php:106
 msgid "Pages"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:109
+#: src/Admin/Tabs/DashboardTab.php:111
 #: src/Admin/Tabs/ScannerTab.php:80
 msgid "Before-consent check"
 msgstr ""
 
 #. translators: %d: count.
-#: src/Admin/Tabs/DashboardTab.php:110
+#: src/Admin/Tabs/DashboardTab.php:112
 #, php-format
 msgid "%d OK"
 msgstr ""
 
 #. translators: %d: count.
-#: src/Admin/Tabs/DashboardTab.php:112
+#: src/Admin/Tabs/DashboardTab.php:114
 #, php-format
 msgid "%d to fix"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:116
+#: src/Admin/Tabs/DashboardTab.php:118
 msgid "Open the scanner"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:124
+#: src/Admin/Tabs/DashboardTab.php:122
 msgid "Decisions in the last 30 days"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:124
-msgid "Counted from the consent log, without tracking anyone."
+#: src/Admin/Tabs/DashboardTab.php:122
+msgid "Daily totals from this server, without tracking anyone."
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:127
-msgid "Accepted all"
+#: src/Admin/Tabs/DashboardTab.php:129
+msgid "Open the statistics"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:128
-msgid "Rejected all"
-msgstr ""
-
-#: src/Admin/Tabs/DashboardTab.php:130
-msgid "Accepted from a placeholder"
-msgstr ""
-
-#: src/Admin/Tabs/DashboardTab.php:131
-msgid "Notice acknowledged"
-msgstr ""
-
-#: src/Admin/Tabs/DashboardTab.php:132
-msgid "Closed (rejected)"
-msgstr ""
-
-#: src/Admin/Tabs/DashboardTab.php:147
+#: src/Admin/Tabs/DashboardTab.php:136
 msgid "Requests that send the visitor IP address to third parties"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:147
+#: src/Admin/Tabs/DashboardTab.php:136
 msgid "These resources load without cookies but still transfer the IP address (LG München I, 3 O 17493/20 on Google Fonts). Host fonts locally, switch off the emoji CDN and hold back Gravatar."
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:147
+#: src/Admin/Tabs/DashboardTab.php:136
 msgid "Beyond cookies"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:159
-#: src/Admin/Tabs/ToolsTab.php:64
+#: src/Admin/Tabs/DashboardTab.php:148
+#: src/Admin/Tabs/ToolsTab.php:65
 msgid "Host Google Fonts locally"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:159
+#: src/Admin/Tabs/DashboardTab.php:148
 msgid "Emoji and Gravatar"
 msgstr ""
 
 #. translators: %s: plugin names.
-#: src/Admin/Tabs/DashboardTab.php:173
+#: src/Admin/Tabs/DashboardTab.php:162
 #, php-format
 msgid "Another consent plugin is active: %s. Deactivate it to avoid two banners."
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:180
+#: src/Admin/Tabs/DashboardTab.php:168
+msgid "The site seems to be behind a proxy or CDN."
+msgstr ""
+
+#: src/Admin/Tabs/DashboardTab.php:168
+msgid "Visitors may share one limit of decisions, so some decisions are saved late."
+msgstr ""
+
+#: src/Admin/Tabs/DashboardTab.php:168
+msgid "Set up the trusted proxy"
+msgstr ""
+
+#: src/Admin/Tabs/DashboardTab.php:172
 msgid "Google AdSense detected."
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:180
-msgid "Google requires publishers that show ads in the EEA, the UK and Switzerland to use a Google-certified CMP registered with IAB Europe (TCF v2.2). This plugin is not certified, so ads wait for marketing consent and Google may serve limited ads there. Google Ads and GA4 only need Consent Mode v2, which is included."
+#: src/Admin/Tabs/DashboardTab.php:172
+msgid "Google requires publishers that show ads in the EEA, the UK and Switzerland to use a Google-certified CMP registered with IAB Europe (TCF). This plugin is not certified, so ads wait for marketing consent and Google may serve limited ads there. Google Ads and GA4 only need Consent Mode v2, which is included."
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:192
+#: src/Admin/Tabs/DashboardTab.php:184
 msgid "Scan"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:193
+#: src/Admin/Tabs/DashboardTab.php:185
 #: src/Admin/Tabs/Tab.php:122
 msgid "Review"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:194
-#: src/Admin/Tabs/DashboardTab.php:234
+#: src/Admin/Tabs/DashboardTab.php:186
+#: src/Admin/Tabs/DashboardTab.php:226
 msgid "Appearance"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:195
-#: src/Admin/Tabs/DashboardTab.php:242
+#: src/Admin/Tabs/DashboardTab.php:187
+#: src/Admin/Tabs/DashboardTab.php:234
 msgid "Publish"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:210
+#: src/Admin/Tabs/DashboardTab.php:202
 msgid "Where are your visitors?"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:210
+#: src/Admin/Tabs/DashboardTab.php:202
 msgid "Choose whether the rules follow the visitor region (GDPR in Europe, CCPA in California and so on) or one preset applies everywhere. Without a CDN header or a local database every visitor gets the strictest opt-in rules, which is always lawful."
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:210
+#: src/Admin/Tabs/DashboardTab.php:202
 msgid "Step 1 of 5"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:214
+#: src/Admin/Tabs/DashboardTab.php:206
+#: src/Admin/Tabs/DashboardTab.php:222
 #: src/Admin/Tabs/DashboardTab.php:230
-#: src/Admin/Tabs/DashboardTab.php:238
 msgid "Continue"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:218
+#: src/Admin/Tabs/DashboardTab.php:210
 msgid "Scan the site"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:218
+#: src/Admin/Tabs/DashboardTab.php:210
 msgid "The scanner loads pages of your site on this server and recognises services and cookies with the built-in database. Nothing is sent to external services."
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:218
+#: src/Admin/Tabs/DashboardTab.php:210
 msgid "Step 2 of 5"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:220
+#: src/Admin/Tabs/DashboardTab.php:212
 msgid "Start the scan"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:220
+#: src/Admin/Tabs/DashboardTab.php:212
 msgid "Skip"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:226
+#: src/Admin/Tabs/DashboardTab.php:218
 msgid "Review what was found"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:226
+#: src/Admin/Tabs/DashboardTab.php:218
 msgid "Known services are already in their categories. Items without a category are listed in Services and cookies; you can assign them now or later."
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:226
+#: src/Admin/Tabs/DashboardTab.php:218
 msgid "Step 3 of 5"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:230
+#: src/Admin/Tabs/DashboardTab.php:222
 msgid "Edit services"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:234
+#: src/Admin/Tabs/DashboardTab.php:226
 msgid "\"Accept all\" and \"Reject all\" always have the same visual weight. Colours follow the theme unless you pick your own."
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:234
+#: src/Admin/Tabs/DashboardTab.php:226
 msgid "Step 4 of 5"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:242
+#: src/Admin/Tabs/DashboardTab.php:234
 msgid "From now on visitors see the banner and nothing optional loads before their consent. Clear the page cache after publishing."
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:242
+#: src/Admin/Tabs/DashboardTab.php:234
 msgid "Step 5 of 5"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:243
+#: src/Admin/Tabs/DashboardTab.php:235
 msgid "Add the Cookie declaration block or the [bwcc_cookie_declaration] shortcode to your cookie or privacy policy page."
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:243
+#: src/Admin/Tabs/DashboardTab.php:235
 msgid "Add a \"Cookie settings\" link to the footer menu: a custom link with the URL #bwcc-settings."
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:246
+#: src/Admin/Tabs/DashboardTab.php:238
 msgid "Publish the banner"
 msgstr ""
 
-#: src/Admin/Tabs/DashboardTab.php:250
+#: src/Admin/Tabs/DashboardTab.php:242
 msgid "Skip the wizard"
 msgstr ""
 
@@ -1709,6 +1739,10 @@ msgstr ""
 msgid "Found"
 msgstr ""
 
+#: src/Admin/Tabs/IntegrationsTab.php:63
+msgid "not found"
+msgstr ""
+
 #: src/Admin/Tabs/IntegrationsTab.php:74
 msgid "The WP Consent API plugin is active."
 msgstr ""
@@ -1718,7 +1752,7 @@ msgid "The WP Consent API plugin is not installed; the integration starts as soo
 msgstr ""
 
 #: src/Admin/Tabs/IntegrationsTab.php:77
-msgid "IAB TCF v2.2 and Google-certified CMP"
+msgid "IAB TCF and Google-certified CMP"
 msgstr ""
 
 #: src/Admin/Tabs/IntegrationsTab.php:77
@@ -1726,7 +1760,7 @@ msgid "Limitation"
 msgstr ""
 
 #: src/Admin/Tabs/IntegrationsTab.php:78
-msgid "Publishers that show Google ads (AdSense, Ad Manager, AdMob) to visitors in the EEA, the UK and Switzerland must use a consent platform certified by Google that implements IAB TCF v2.2 and is registered with IAB Europe under its own CMP ID. This free, local plugin does not hold such a registration, so it does not provide TCF and is not on the Google list. Ads stay blocked until marketing consent. Advertisers using Google Ads conversion tracking and GA4 only need Consent Mode v2, which is fully supported."
+msgid "Publishers that show Google ads (AdSense, Ad Manager, AdMob) to visitors in the EEA, the UK and Switzerland must use a consent platform certified by Google that implements IAB TCF and is registered with IAB Europe under its own CMP ID. This free, local plugin does not hold such a registration, so it does not provide TCF and is not on the Google list. Ads stay blocked until marketing consent. Advertisers using Google Ads conversion tracking and GA4 only need Consent Mode v2, which is fully supported."
 msgstr ""
 
 #: src/Admin/Tabs/IntegrationsTab.php:79
@@ -1793,7 +1827,6 @@ msgstr ""
 msgid "Upload"
 msgstr ""
 
-#. translators: 1: region code, 2: source.
 #: src/Admin/Tabs/RegionsTab.php:67
 #, php-format
 msgid "Your current request: %1$s (from %2$s)."
@@ -1857,7 +1890,7 @@ msgstr ""
 
 #. translators: %s: preset name.
 #: src/Admin/Tabs/RegionsTab.php:94
-#: src/Settings/Schema.php:563
+#: src/Settings/Schema.php:569
 msgid "months"
 msgstr ""
 
@@ -1892,7 +1925,7 @@ msgid "To classify"
 msgstr ""
 
 #: src/Admin/Tabs/ScannerTab.php:42
-msgid "Google AdSense was found. Google requires a certified IAB TCF v2.2 CMP for ads in the EEA, the UK and Switzerland; this plugin is not certified. See Tools > Diagnostics."
+msgid "Google AdSense was found. Google requires a certified IAB TCF CMP for ads in the EEA, the UK and Switzerland; this plugin is not certified. See Tools > Diagnostics."
 msgstr ""
 
 #: src/Admin/Tabs/ScannerTab.php:46
@@ -1939,7 +1972,6 @@ msgstr ""
 msgid "Unclassified"
 msgstr ""
 
-#. translators: %d: number of items.
 #: src/Admin/Tabs/ServicesTab.php:38
 #, php-format
 msgid "%d item"
@@ -2123,6 +2155,116 @@ msgstr ""
 msgid "Add the service"
 msgstr ""
 
+#: src/Admin/Tabs/StatisticsTab.php:34
+#: src/Admin/Tabs/StatisticsTab.php:150
+msgid "Accepted all"
+msgstr ""
+
+#: src/Admin/Tabs/StatisticsTab.php:35
+msgid "Accepted some categories"
+msgstr ""
+
+#: src/Admin/Tabs/StatisticsTab.php:36
+#: src/Admin/Tabs/StatisticsTab.php:150
+msgid "Rejected all"
+msgstr ""
+
+#: src/Admin/Tabs/StatisticsTab.php:37
+msgid "Notice acknowledged"
+msgstr ""
+
+#: src/Admin/Tabs/StatisticsTab.php:59
+msgid "Consent statistics"
+msgstr ""
+
+#: src/Admin/Tabs/StatisticsTab.php:59
+msgid "Totals of decisions, counted on this server. They count decisions, not people: a visitor who changes the choice is counted again, and visitors who ignore the banner are not counted."
+msgstr ""
+
+#: src/Admin/Tabs/StatisticsTab.php:60
+msgid "Period"
+msgstr ""
+
+#. translators: %d: number of days.
+#: src/Admin/Tabs/StatisticsTab.php:64
+#, php-format
+msgid "%d day"
+msgid_plural "%d days"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin/Tabs/StatisticsTab.php:68
+msgid "Counting is off. The totals below stop at the day it was switched off."
+msgstr ""
+
+#: src/Admin/Tabs/StatisticsTab.php:71
+#: src/Admin/Tabs/StatisticsTab.php:150
+msgid "Decisions"
+msgstr ""
+
+#: src/Admin/Tabs/StatisticsTab.php:86
+msgid "Consent by category"
+msgstr ""
+
+#: src/Admin/Tabs/StatisticsTab.php:86
+msgid "Share of decisions that allow the category. Acknowledged notices are left out, because they are not a choice."
+msgstr ""
+
+#: src/Admin/Tabs/StatisticsTab.php:94
+msgid "Decisions by region"
+msgstr ""
+
+#: src/Admin/Tabs/StatisticsTab.php:103
+#: src/Admin/Tabs/StatisticsTab.php:104
+msgid "Day (UTC)"
+msgstr ""
+
+#: src/Admin/Tabs/StatisticsTab.php:105
+msgid "Week from"
+msgstr ""
+
+#: src/Admin/Tabs/StatisticsTab.php:106
+msgid "Month"
+msgstr ""
+
+#: src/Admin/Tabs/StatisticsTab.php:108
+msgid "Decisions over time"
+msgstr ""
+
+#: src/Admin/Tabs/StatisticsTab.php:108
+msgid "Time"
+msgstr ""
+
+#: src/Admin/Tabs/StatisticsTab.php:117
+msgid "Statistics settings"
+msgstr ""
+
+#: src/Admin/Tabs/StatisticsTab.php:123
+msgid "Delete all totals? This cannot be undone. The consent log stays."
+msgstr ""
+
+#: src/Admin/Tabs/StatisticsTab.php:123
+msgid "Delete all totals"
+msgstr ""
+
+#. translators: %s: number of decisions.
+#: src/Admin/Tabs/StatisticsTab.php:138
+#, php-format
+msgid "decisions: %s"
+msgstr ""
+
+#: src/Admin/Tabs/StatisticsTab.php:150
+msgid "Some"
+msgstr ""
+
+#: src/Admin/Tabs/StatisticsTab.php:150
+msgid "Acceptance rate"
+msgstr ""
+
+#: src/Admin/Tabs/StatisticsTab.php:152
+msgid "No decisions yet."
+msgstr ""
+
 #: src/Admin/Tabs/Tab.php:83
 msgid "No file chosen"
 msgstr ""
@@ -2148,233 +2290,253 @@ msgstr ""
 msgid "Sections"
 msgstr ""
 
-#: src/Admin/Tabs/ToolsTab.php:28
-#: src/Admin/Tabs/ToolsTab.php:51
-msgid "Diagnostics"
+#: src/Admin/Tabs/Tab.php:213
+msgid "never"
 msgstr ""
 
 #: src/Admin/Tabs/ToolsTab.php:29
-msgid "Local Google Fonts"
+#: src/Admin/Tabs/ToolsTab.php:52
+msgid "Diagnostics"
 msgstr ""
 
 #: src/Admin/Tabs/ToolsTab.php:30
-msgid "Ask again for consent"
+msgid "Local Google Fonts"
 msgstr ""
 
 #: src/Admin/Tabs/ToolsTab.php:31
-msgid "Export and import"
+msgid "Ask again for consent"
 msgstr ""
 
 #: src/Admin/Tabs/ToolsTab.php:32
-msgid "Caching and optimisation"
+msgid "Export and import"
 msgstr ""
 
 #: src/Admin/Tabs/ToolsTab.php:33
+msgid "Caching and optimisation"
+msgstr ""
+
+#: src/Admin/Tabs/ToolsTab.php:34
 msgid "Shortcodes and blocks"
 msgstr ""
 
-#: src/Admin/Tabs/ToolsTab.php:36
-#: src/Admin/Tabs/ToolsTab.php:181
+#: src/Admin/Tabs/ToolsTab.php:37
+#: src/Admin/Tabs/ToolsTab.php:203
 msgid "Multisite"
 msgstr ""
 
-#: src/Admin/Tabs/ToolsTab.php:51
+#: src/Admin/Tabs/ToolsTab.php:52
 msgid "Environment"
 msgstr ""
 
-#: src/Admin/Tabs/ToolsTab.php:51
+#: src/Admin/Tabs/ToolsTab.php:52
 msgid "Checks that need no network request."
 msgstr ""
 
-#: src/Admin/Tabs/ToolsTab.php:64
+#: src/Admin/Tabs/ToolsTab.php:65
 msgid "Loading fonts from fonts.googleapis.com sends every visitor IP address to Google; a German court found this unlawful without consent (LG München I, 3 O 17493/20). The tool downloads the stylesheet and the WOFF2 files to this site once; links to Google are then replaced automatically."
 msgstr ""
 
-#: src/Admin/Tabs/ToolsTab.php:64
+#: src/Admin/Tabs/ToolsTab.php:65
 msgid "Privacy"
 msgstr ""
 
-#: src/Admin/Tabs/ToolsTab.php:70
+#: src/Admin/Tabs/ToolsTab.php:71
 msgid "Local"
 msgstr ""
 
 #. translators: %d: number of files.
-#: src/Admin/Tabs/ToolsTab.php:71
+#: src/Admin/Tabs/ToolsTab.php:72
 #, php-format
 msgid "%d file"
 msgid_plural "%d files"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Admin/Tabs/ToolsTab.php:87
+#: src/Admin/Tabs/ToolsTab.php:88
 msgid "Found on the site:"
 msgstr ""
 
-#: src/Admin/Tabs/ToolsTab.php:91
+#: src/Admin/Tabs/ToolsTab.php:92
 msgid "Downloading in the background"
 msgstr ""
 
-#: src/Admin/Tabs/ToolsTab.php:94
+#: src/Admin/Tabs/ToolsTab.php:95
 msgid "Download failed"
 msgstr ""
 
-#: src/Admin/Tabs/ToolsTab.php:97
-#: src/Admin/Tabs/ToolsTab.php:101
+#: src/Admin/Tabs/ToolsTab.php:98
+#: src/Admin/Tabs/ToolsTab.php:102
 msgid "Host locally"
 msgstr ""
 
-#: src/Admin/Tabs/ToolsTab.php:101
+#: src/Admin/Tabs/ToolsTab.php:102
 msgid "Stylesheet URL"
 msgstr ""
 
-#: src/Admin/Tabs/ToolsTab.php:105
+#: src/Admin/Tabs/ToolsTab.php:106
 msgid "Remove local copies"
 msgstr ""
 
-#: src/Admin/Tabs/ToolsTab.php:115
+#: src/Admin/Tabs/ToolsTab.php:116
 msgid "Ask every visitor again"
 msgstr ""
 
-#: src/Admin/Tabs/ToolsTab.php:115
+#: src/Admin/Tabs/ToolsTab.php:116
 msgid "Raise the policy version after a material change of your privacy or cookie policy. Every stored consent becomes outdated and visitors see the banner again. Consents also expire after the period of their legal preset and when a new service joins a category the visitor accepted."
 msgstr ""
 
 #. translators: %d: version number.
-#: src/Admin/Tabs/ToolsTab.php:117
+#: src/Admin/Tabs/ToolsTab.php:118
 #, php-format
 msgid "Current policy version: %d"
 msgstr ""
 
-#: src/Admin/Tabs/ToolsTab.php:119
+#: src/Admin/Tabs/ToolsTab.php:120
 msgid "Raise the version and ask again"
 msgstr ""
 
-#: src/Admin/Tabs/ToolsTab.php:127
+#: src/Admin/Tabs/ToolsTab.php:128
 msgid "Export the configuration"
 msgstr ""
 
-#: src/Admin/Tabs/ToolsTab.php:127
+#: src/Admin/Tabs/ToolsTab.php:128
 msgid "Settings and services as a JSON file, for a backup or another site. The consent log and the site secret are not included."
 msgstr ""
 
-#: src/Admin/Tabs/ToolsTab.php:127
-#: src/Admin/Tabs/ToolsTab.php:131
+#: src/Admin/Tabs/ToolsTab.php:128
+#: src/Admin/Tabs/ToolsTab.php:132
 msgid "Transfer"
 msgstr ""
 
-#: src/Admin/Tabs/ToolsTab.php:129
+#: src/Admin/Tabs/ToolsTab.php:130
 msgid "Download JSON"
 msgstr ""
 
-#: src/Admin/Tabs/ToolsTab.php:131
+#: src/Admin/Tabs/ToolsTab.php:132
 msgid "Import a configuration"
 msgstr ""
 
-#: src/Admin/Tabs/ToolsTab.php:131
+#: src/Admin/Tabs/ToolsTab.php:132
 msgid "Replaces the settings and the services of this site."
 msgstr ""
 
-#: src/Admin/Tabs/ToolsTab.php:133
+#: src/Admin/Tabs/ToolsTab.php:134
 msgid "JSON file"
 msgstr ""
 
-#: src/Admin/Tabs/ToolsTab.php:133
+#: src/Admin/Tabs/ToolsTab.php:134
 msgid "Choose a JSON file"
 msgstr ""
 
-#: src/Admin/Tabs/ToolsTab.php:134
+#: src/Admin/Tabs/ToolsTab.php:135
 msgid "Import"
 msgstr ""
 
-#: src/Admin/Tabs/ToolsTab.php:135
+#: src/Admin/Tabs/ToolsTab.php:136
 msgid "WP-CLI: wp bwcc export --file=config.json and wp bwcc import config.json"
 msgstr ""
 
-#: src/Admin/Tabs/ToolsTab.php:143
+#: src/Admin/Tabs/ToolsTab.php:144
 msgid "Caching and optimisation plugins"
 msgstr ""
 
-#: src/Admin/Tabs/ToolsTab.php:143
-msgid "Pages contain the same HTML for every visitor, so full page caching (WP Rocket, LiteSpeed Cache, W3 Total Cache, WP Super Cache, Cloudflare APO) works without exceptions. Only JavaScript optimisation needs a few exclusions."
+#: src/Admin/Tabs/ToolsTab.php:144
+msgid "Pages contain the same HTML for every visitor, so full page caching (WP Rocket, LiteSpeed Cache, W3 Total Cache, WP Super Cache, Cloudflare APO) works without exceptions. Only JavaScript optimisation needs exclusions, and the plugin adds them itself where the cache plugin allows it."
 msgstr ""
 
-#: src/Admin/Tabs/ToolsTab.php:143
+#: src/Admin/Tabs/ToolsTab.php:144
 msgid "Performance"
 msgstr ""
 
-#: src/Admin/Tabs/ToolsTab.php:145
-msgid "Delay JavaScript, defer and combine: exclude \"bwcc-head\", \"bwccConfig\" and \"beziworld-cookie-consent/assets/js/\". The head script already carries data-no-optimize, data-no-defer, data-cfasync=\"false\" and nowprocket."
+#: src/Admin/Tabs/ToolsTab.php:147
+msgid "Excluded automatically"
 msgstr ""
 
-#: src/Admin/Tabs/ToolsTab.php:146
+#: src/Admin/Tabs/ToolsTab.php:154
+msgid "No supported cache plugin is active."
+msgstr ""
+
+#: src/Admin/Tabs/ToolsTab.php:156
+msgid "Supported: WP Rocket, LiteSpeed Cache, W3 Total Cache, Autoptimize, SiteGround Optimizer, Breeze, Hummingbird and WP-Optimize."
+msgstr ""
+
+#: src/Admin/Tabs/ToolsTab.php:158
+msgid "Needs manual exclusions"
+msgstr ""
+
+#: src/Admin/Tabs/ToolsTab.php:167
+msgid "In other optimisation plugins exclude \"bwcc-head\", \"bwccConfig\" and \"beziworld-cookie-consent/assets/js/\". The head script already carries data-no-optimize, data-no-defer, data-cfasync=\"false\" and nowprocket."
+msgstr ""
+
+#: src/Admin/Tabs/ToolsTab.php:168
 msgid "Held-back scripts have type=\"text/plain\" and data-bwcc-category; do not let optimisers change their type or move them."
 msgstr ""
 
-#: src/Admin/Tabs/ToolsTab.php:147
+#: src/Admin/Tabs/ToolsTab.php:169
 msgid "Do not cache the REST routes /wp-json/bwcc/v1/geo and /wp-json/bwcc/v1/consent (they send no-cache headers; some CDNs need an extra rule)."
 msgstr ""
 
-#: src/Admin/Tabs/ToolsTab.php:148
-msgid "Clear the page cache after changing the banner, the services or the policy version."
+#: src/Admin/Tabs/ToolsTab.php:170
+msgid "The plugin clears the page cache of the supported plugins when its settings change. Clear other caches and the CDN yourself after changing the banner, the services or the policy version."
 msgstr ""
 
-#: src/Admin/Tabs/ToolsTab.php:149
+#: src/Admin/Tabs/ToolsTab.php:171
 msgid "Region detection with a CDN header: let the CDN pass CF-IPCountry (Cloudflare) or CloudFront-Viewer-Country to WordPress; the geo endpoint reads it, the cached page does not need to vary."
 msgstr ""
 
-#: src/Admin/Tabs/ToolsTab.php:158
+#: src/Admin/Tabs/ToolsTab.php:180
 msgid "Shortcodes, blocks and links"
 msgstr ""
 
-#: src/Admin/Tabs/ToolsTab.php:158
+#: src/Admin/Tabs/ToolsTab.php:180
 msgid "Content"
 msgstr ""
 
-#: src/Admin/Tabs/ToolsTab.php:160
+#: src/Admin/Tabs/ToolsTab.php:182
 msgid "Cookie declaration table generated from the scan (also as the \"Cookie declaration\" block)."
 msgstr ""
 
-#: src/Admin/Tabs/ToolsTab.php:161
+#: src/Admin/Tabs/ToolsTab.php:183
 msgid "Link that reopens the settings (also as a block). In menus add a custom link with the URL #bwcc-settings."
 msgstr ""
 
-#: src/Admin/Tabs/ToolsTab.php:162
+#: src/Admin/Tabs/ToolsTab.php:184
 msgid "\"Your Privacy Choices\" link with the official icon, visible only in US opt-out regions."
 msgstr ""
 
-#: src/Admin/Tabs/ToolsTab.php:163
+#: src/Admin/Tabs/ToolsTab.php:185
 msgid "Text and images shown only after consent to a category, optionally with a YouTube, Vimeo or Google Maps embed built from its URL (also as the \"Consent gate\" block). Scripts, iframes and custom HTML are removed."
 msgstr ""
 
-#: src/Admin/Tabs/ToolsTab.php:164
+#: src/Admin/Tabs/ToolsTab.php:186
 msgid "Manual blocking for developers: a script or iframe that is already in your theme markup and carries this attribute waits for the category. The plugin never stores script code."
 msgstr ""
 
-#: src/Admin/Tabs/ToolsTab.php:165
+#: src/Admin/Tabs/ToolsTab.php:187
 msgid "Attribute that keeps a script or iframe out of the automatic blocking."
 msgstr ""
 
-#: src/Admin/Tabs/ToolsTab.php:172
+#: src/Admin/Tabs/ToolsTab.php:194
 msgid "JavaScript API: window.bwcc.getConsent(), setConsent(), open(), onChange(); events bwcc:ready and bwcc:consent. Templates can be overridden in yourtheme/beziworld-cookie-consent/. See docs/developers.md in the plugin folder."
 msgstr ""
 
-#: src/Admin/Tabs/ToolsTab.php:181
+#: src/Admin/Tabs/ToolsTab.php:203
 msgid "Settings on the network"
 msgstr ""
 
-#: src/Admin/Tabs/ToolsTab.php:181
+#: src/Admin/Tabs/ToolsTab.php:203
 msgid "By default every site has its own settings, services and consent log. Shared mode makes every site use the settings of the main site; services and logs stay per site."
 msgstr ""
 
-#: src/Admin/Tabs/ToolsTab.php:183
+#: src/Admin/Tabs/ToolsTab.php:205
 msgid "Share the settings of the main site"
 msgstr ""
 
-#: src/Admin/Tabs/ToolsTab.php:184
+#: src/Admin/Tabs/ToolsTab.php:206
 msgid "Save"
 msgstr ""
 
-#: src/Admin/Tabs/ToolsTab.php:184
+#: src/Admin/Tabs/ToolsTab.php:206
 msgid "Cancel"
 msgstr ""
 
@@ -2407,7 +2569,7 @@ msgid "Help us understand how the site is used, so we can improve it. The data i
 msgstr ""
 
 #: src/Consent/Categories.php:90
-#: src/Settings/Schema.php:468
+#: src/Settings/Schema.php:474
 msgid "Marketing"
 msgstr ""
 
@@ -2415,167 +2577,185 @@ msgstr ""
 msgid "Used by advertising partners to show relevant ads and measure campaigns, also on other sites. Includes embedded videos and maps that track viewers."
 msgstr ""
 
-#: src/Diagnostics/Diagnostics.php:179
+#: src/Diagnostics/Diagnostics.php:181
 msgid "The site could not load its own page (loopback request)."
 msgstr ""
 
-#: src/Diagnostics/Diagnostics.php:231
+#: src/Diagnostics/Diagnostics.php:233
 msgid "The consent script is missing from the head."
 msgstr ""
 
-#: src/Diagnostics/Diagnostics.php:232
+#: src/Diagnostics/Diagnostics.php:234
 msgid "The banner is switched off, the theme does not call wp_head(), or a cache serves an old page. Clear the page cache."
 msgstr ""
 
-#: src/Diagnostics/Diagnostics.php:241
+#: src/Diagnostics/Diagnostics.php:243
 msgid "Consent Mode default is the first script in the head."
 msgstr ""
 
-#: src/Diagnostics/Diagnostics.php:241
+#: src/Diagnostics/Diagnostics.php:243
 msgid "Another script runs before the consent script in the head."
 msgstr ""
 
-#: src/Diagnostics/Diagnostics.php:242
+#: src/Diagnostics/Diagnostics.php:244
 msgid "Switch on \"Block before consent\" so the consent script is inserted right after <head>, or exclude the plugin scripts from optimisation plugins."
 msgstr ""
 
-#: src/Diagnostics/Diagnostics.php:249
+#: src/Diagnostics/Diagnostics.php:251
 msgid "Google tags load after the Consent Mode default."
 msgstr ""
 
-#: src/Diagnostics/Diagnostics.php:249
+#: src/Diagnostics/Diagnostics.php:251
 msgid "A Google tag loads before the Consent Mode default."
 msgstr ""
 
 #. translators: %s: script URL.
-#: src/Diagnostics/Diagnostics.php:301
+#: src/Diagnostics/Diagnostics.php:303
 #, php-format
 msgid "A tracking script runs before consent: %s"
 msgstr ""
 
-#. translators: %s: script URL.
-#: src/Diagnostics/Diagnostics.php:301
+#: src/Diagnostics/Diagnostics.php:303
 #, php-format
 msgid "An unknown external script runs before consent: %s"
 msgstr ""
 
-#: src/Diagnostics/Diagnostics.php:302
+#: src/Diagnostics/Diagnostics.php:304
 msgid "The service is known but its script was not held back. Check that \"Block before consent\" is on and clear the page cache."
 msgstr ""
 
-#: src/Diagnostics/Diagnostics.php:302
+#: src/Diagnostics/Diagnostics.php:304
 msgid "Classify the host in Services and cookies, add it to \"Never block\" if it is necessary, or switch to the strict mode."
 msgstr ""
 
 #. translators: %s: service name.
-#: src/Diagnostics/Diagnostics.php:314
+#: src/Diagnostics/Diagnostics.php:316
 #, php-format
 msgid "An inline %s snippet runs before consent."
 msgstr ""
 
 #. translators: %s: iframe URL.
-#: src/Diagnostics/Diagnostics.php:340
+#: src/Diagnostics/Diagnostics.php:342
 #, php-format
 msgid "An embedded frame loads before consent: %s"
 msgstr ""
 
 #. translators: %s: host name.
-#: src/Diagnostics/Diagnostics.php:387
+#: src/Diagnostics/Diagnostics.php:389
 #, php-format
 msgid "The browser contacts %s before consent and sends the visitor IP address."
 msgstr ""
 
-#: src/Diagnostics/Diagnostics.php:388
+#: src/Diagnostics/Diagnostics.php:390
 msgid "Unknown third-party resource."
 msgstr ""
 
 #. translators: %s: cookie name.
-#: src/Diagnostics/Diagnostics.php:401
+#: src/Diagnostics/Diagnostics.php:403
 #, php-format
 msgid "Necessary cookie set before consent: %s"
 msgstr ""
 
-#. translators: %s: cookie name.
-#: src/Diagnostics/Diagnostics.php:401
+#: src/Diagnostics/Diagnostics.php:403
 #, php-format
 msgid "Cookie set before consent: %s"
 msgstr ""
 
-#: src/Diagnostics/Diagnostics.php:402
+#: src/Diagnostics/Diagnostics.php:404
 msgid "Unknown cookie. Find the plugin that sets it or classify it."
 msgstr ""
 
-#: src/Diagnostics/Diagnostics.php:410
+#: src/Diagnostics/Diagnostics.php:412
 msgid "No cookies are set before consent."
 msgstr ""
 
-#: src/Diagnostics/Diagnostics.php:424
+#: src/Diagnostics/Diagnostics.php:426
 msgid "No tracking script, inline snippet or embed runs before consent."
 msgstr ""
 
-#: src/Diagnostics/Diagnostics.php:454
+#: src/Diagnostics/Diagnostics.php:456
 msgid "Banner and blocking before consent are on."
 msgstr ""
 
-#: src/Diagnostics/Diagnostics.php:454
+#: src/Diagnostics/Diagnostics.php:456
 msgid "The banner or the blocking before consent is off."
 msgstr ""
 
-#: src/Diagnostics/Diagnostics.php:463
+#: src/Diagnostics/Diagnostics.php:465
 msgid "No other cookie consent plugin is active."
 msgstr ""
 
 #. translators: %s: plugin names.
-#: src/Diagnostics/Diagnostics.php:465
+#: src/Diagnostics/Diagnostics.php:467
 #, php-format
 msgid "Another consent plugin is active: %s. Deactivate it to avoid two banners and blocking conflicts."
 msgstr ""
 
-#: src/Diagnostics/Diagnostics.php:477
-msgid "Google AdSense found: Google requires a certified IAB TCF v2.2 CMP in the EEA, the UK and Switzerland."
+#: src/Diagnostics/Diagnostics.php:479
+msgid "Google AdSense found: Google requires a certified IAB TCF CMP in the EEA, the UK and Switzerland."
 msgstr ""
 
-#: src/Diagnostics/Diagnostics.php:478
+#: src/Diagnostics/Diagnostics.php:480
 msgid "This plugin is not a Google-certified CMP and has no IAB CMP ID. Ads are blocked until marketing consent, but Google may serve limited or no ads to visitors from these regions. Use a certified CMP for AdSense, Ad Manager or AdMob there. Google Ads and GA4 as an advertiser only need Consent Mode v2, which this plugin provides."
 msgstr ""
 
-#: src/Diagnostics/Diagnostics.php:486
+#: src/Diagnostics/Diagnostics.php:488
 msgid "WP Consent API is active and receives the decisions."
 msgstr ""
 
-#: src/Diagnostics/Diagnostics.php:486
+#: src/Diagnostics/Diagnostics.php:488
 msgid "WP Consent API is not installed. Install it if WooCommerce, Site Kit or other plugins should follow the decisions on their own."
 msgstr ""
 
 #. translators: 1: region code, 2: source.
-#: src/Diagnostics/Diagnostics.php:498
+#: src/Diagnostics/Diagnostics.php:500
 #, php-format
 msgid "Region of this request: %1$s (from %2$s)."
 msgstr ""
 
-#: src/Diagnostics/Diagnostics.php:501
+#: src/Diagnostics/Diagnostics.php:503
 msgid "No CDN country header and no local database: every visitor gets the strictest preset (opt-in). This is safe; add a header or an MMDB file for regional rules."
 msgstr ""
 
-#: src/Diagnostics/Diagnostics.php:502
+#: src/Diagnostics/Diagnostics.php:504
 msgid "A local MMDB database is configured."
 msgstr ""
 
-#. translators: %s: plugin names.
-#: src/Diagnostics/Diagnostics.php:512
-#, php-format
-msgid "Page cache detected: %s. The banner works with cached pages; exclude the plugin scripts from delay and combine options."
+#: src/Diagnostics/Diagnostics.php:514
+msgid "The visitor address is read from a trusted proxy."
 msgstr ""
 
-#: src/Diagnostics/Diagnostics.php:513
+#. translators: %s: header names.
+#: src/Diagnostics/Diagnostics.php:516
+#, php-format
+msgid "This request carries proxy headers (%s) that are not trusted."
+msgstr ""
+
+#: src/Diagnostics/Diagnostics.php:519
+msgid "If the site is behind a proxy or CDN, all visitors share one limit of decisions. Set up the trusted proxy in the Consent log tab."
+msgstr ""
+
+#. translators: %s: plugin names.
+#: src/Diagnostics/Diagnostics.php:532
+#, php-format
+msgid "Page cache detected: %s. The banner works with cached pages and its scripts are excluded from JavaScript optimisation automatically."
+msgstr ""
+
+#. translators: %s: plugin names.
+#: src/Diagnostics/Diagnostics.php:536
+#, php-format
+msgid "Cache or optimisation plugin without automatic exclusions: %s. The banner works with cached pages; exclude the plugin scripts from delay and combine options."
+msgstr ""
+
+#: src/Diagnostics/Diagnostics.php:539
 msgid "Exclude \"bwcc-head\", \"bwccConfig\", \"beziworld-cookie-consent/assets/js/\" and scripts with type=\"text/plain\" from JavaScript delay, defer and combine settings. Clear the page cache after changing the banner or the services."
 msgstr ""
 
-#: src/Diagnostics/Diagnostics.php:521
+#: src/Diagnostics/Diagnostics.php:547
 msgid "The consent cookie is sent only over HTTPS (Secure)."
 msgstr ""
 
-#: src/Diagnostics/Diagnostics.php:521
+#: src/Diagnostics/Diagnostics.php:547
 msgid "The site does not use HTTPS, so the consent cookie cannot be marked Secure."
 msgstr ""
 
@@ -2714,7 +2894,6 @@ msgstr ""
 msgid "The stylesheet has no font files."
 msgstr ""
 
-#. translators: %d: number of font files that could not be downloaded.
 #: src/Privacy/LocalFonts.php:152
 #, php-format
 msgid "%d font files could not be downloaded."
@@ -2734,11 +2913,11 @@ msgstr[1] ""
 
 #: src/Privacy/PersonalData.php:54
 #: src/Privacy/PersonalData.php:69
-#: src/Privacy/PersonalData.php:90
+#: src/Privacy/PersonalData.php:98
 msgid "Cookie consent records"
 msgstr ""
 
-#: src/Privacy/PersonalData.php:98
+#: src/Privacy/PersonalData.php:106
 msgid "Date (UTC)"
 msgstr ""
 
@@ -2755,491 +2934,535 @@ msgid "The scheduled cookie scan found %d new services or items without a catego
 msgstr ""
 
 #. translators: %s: category name.
-#: src/Services/ServiceStore.php:332
+#: src/Services/ServiceStore.php:397
 #, php-format
 msgid "Other services: %s"
 msgstr ""
 
-#: src/Services/ServiceStore.php:333
+#: src/Services/ServiceStore.php:398
 msgid "Various"
 msgstr ""
 
-#: src/Settings/Schema.php:127
+#: src/Settings/Schema.php:133
 msgid "Bar"
 msgstr ""
 
-#: src/Settings/Schema.php:128
+#: src/Settings/Schema.php:134
 msgid "Box in a corner"
 msgstr ""
 
-#: src/Settings/Schema.php:129
+#: src/Settings/Schema.php:135
 msgid "Centred dialog"
 msgstr ""
 
-#: src/Settings/Schema.php:136
+#: src/Settings/Schema.php:142
 msgid "Consent banner"
 msgstr ""
 
-#: src/Settings/Schema.php:137
+#: src/Settings/Schema.php:143
 msgid "Shows the banner and the preference centre to visitors."
 msgstr ""
 
-#: src/Settings/Schema.php:142
+#: src/Settings/Schema.php:148
 msgid "Block before consent"
 msgstr ""
 
-#: src/Settings/Schema.php:143
+#: src/Settings/Schema.php:149
 msgid "Rewrites scripts, iframes and pixels of known services in the page HTML so they wait for consent. The HTML is the same for every visitor, so page caching keeps working."
 msgstr ""
 
-#: src/Settings/Schema.php:148
+#: src/Settings/Schema.php:154
 msgid "Unknown external scripts"
 msgstr ""
 
-#: src/Settings/Schema.php:150
+#: src/Settings/Schema.php:156
 msgid "Safe: report them for review, do not block"
 msgstr ""
 
-#: src/Settings/Schema.php:151
+#: src/Settings/Schema.php:157
 msgid "Strict: block every unknown script from another domain"
 msgstr ""
 
-#: src/Settings/Schema.php:153
+#: src/Settings/Schema.php:159
 msgid "Scripts of WordPress, the theme and plugins served from this domain are never blocked unless they match a tracking signature."
 msgstr ""
 
-#: src/Settings/Schema.php:158
+#: src/Settings/Schema.php:164
 msgid "Block injected scripts"
 msgstr ""
 
-#: src/Settings/Schema.php:159
+#: src/Settings/Schema.php:165
 msgid "Also holds back scripts and iframes that other scripts add to the page later."
 msgstr ""
 
-#: src/Settings/Schema.php:164
+#: src/Settings/Schema.php:170
 msgid "Never block"
 msgstr ""
 
-#: src/Settings/Schema.php:165
+#: src/Settings/Schema.php:171
 msgid "One host or URL fragment per line, for example cdn.example.com."
 msgstr ""
 
-#: src/Settings/Schema.php:170
+#: src/Settings/Schema.php:176
 msgid "Ask again for new services"
 msgstr ""
 
-#: src/Settings/Schema.php:171
+#: src/Settings/Schema.php:177
 msgid "Shows the banner again when a service is added to a category the visitor accepted."
 msgstr ""
 
-#: src/Settings/Schema.php:176
+#: src/Settings/Schema.php:182
 msgid "Consent cookie domain"
 msgstr ""
 
-#: src/Settings/Schema.php:178
+#: src/Settings/Schema.php:184
 msgid "Leave empty for this host only. Enter the parent domain to share the consent between subdomains."
 msgstr ""
 
-#: src/Settings/Schema.php:183
+#: src/Settings/Schema.php:189
 msgid "Hide the banner from search engine crawlers"
 msgstr ""
 
-#: src/Settings/Schema.php:184
+#: src/Settings/Schema.php:190
 msgid "Only the banner is hidden; the page content stays the same for crawlers and visitors."
 msgstr ""
 
-#: src/Settings/Schema.php:189
+#: src/Settings/Schema.php:195
 msgid "Layout"
 msgstr ""
 
-#: src/Settings/Schema.php:195
+#: src/Settings/Schema.php:201
 msgid "Bar position"
 msgstr ""
 
-#: src/Settings/Schema.php:197
+#: src/Settings/Schema.php:203
 msgid "Bottom"
 msgstr ""
 
-#: src/Settings/Schema.php:198
+#: src/Settings/Schema.php:204
 msgid "Top"
 msgstr ""
 
-#: src/Settings/Schema.php:204
+#: src/Settings/Schema.php:210
 msgid "Corner"
 msgstr ""
 
-#: src/Settings/Schema.php:206
-#: src/Settings/Schema.php:265
+#: src/Settings/Schema.php:212
+#: src/Settings/Schema.php:271
 msgid "Bottom right"
 msgstr ""
 
-#: src/Settings/Schema.php:207
-#: src/Settings/Schema.php:264
+#: src/Settings/Schema.php:213
+#: src/Settings/Schema.php:270
 msgid "Bottom left"
 msgstr ""
 
-#: src/Settings/Schema.php:213
+#: src/Settings/Schema.php:219
 msgid "Colour scheme"
 msgstr ""
 
-#: src/Settings/Schema.php:215
+#: src/Settings/Schema.php:221
 msgid "Auto (follows the device)"
 msgstr ""
 
-#: src/Settings/Schema.php:223
+#: src/Settings/Schema.php:229
 msgid "Colours"
 msgstr ""
 
-#: src/Settings/Schema.php:225
+#: src/Settings/Schema.php:231
 msgid "From the theme (theme.json presets)"
 msgstr ""
 
-#: src/Settings/Schema.php:226
+#: src/Settings/Schema.php:232
 msgid "Custom"
 msgstr ""
 
-#: src/Settings/Schema.php:228
+#: src/Settings/Schema.php:234
 msgid "Theme colours are used through CSS custom properties with accessible fallbacks."
 msgstr ""
 
-#: src/Settings/Schema.php:233
+#: src/Settings/Schema.php:239
 msgid "Button colour"
 msgstr ""
 
-#: src/Settings/Schema.php:238
+#: src/Settings/Schema.php:244
 msgid "Background"
 msgstr ""
 
-#: src/Settings/Schema.php:243
+#: src/Settings/Schema.php:249
 msgid "Text"
 msgstr ""
 
-#: src/Settings/Schema.php:248
+#: src/Settings/Schema.php:254
 msgid "Corner radius"
 msgstr ""
 
-#: src/Settings/Schema.php:256
+#: src/Settings/Schema.php:262
 msgid "Floating settings button"
 msgstr ""
 
-#: src/Settings/Schema.php:257
+#: src/Settings/Schema.php:263
 msgid "A small, permanent button that reopens the preferences, so consent is as easy to withdraw as to give."
 msgstr ""
 
-#: src/Settings/Schema.php:262
+#: src/Settings/Schema.php:268
 msgid "Settings button position"
 msgstr ""
 
-#: src/Settings/Schema.php:271
+#: src/Settings/Schema.php:277
 msgid "Close button"
 msgstr ""
 
-#: src/Settings/Schema.php:272
+#: src/Settings/Schema.php:278
 msgid "Closing the banner counts as rejecting optional cookies (CNIL)."
 msgstr ""
 
-#: src/Settings/Schema.php:277
+#: src/Settings/Schema.php:283
 msgid "Lock scrolling in the dialog layout"
 msgstr ""
 
-#: src/Settings/Schema.php:278
+#: src/Settings/Schema.php:284
 msgid "Off by default: visitors can read the page before deciding."
 msgstr ""
 
-#: src/Settings/Schema.php:283
+#: src/Settings/Schema.php:289
 msgid "Title"
 msgstr ""
 
-#: src/Settings/Schema.php:288
+#: src/Settings/Schema.php:294
 msgid "Message (consent regions)"
 msgstr ""
 
-#: src/Settings/Schema.php:293
+#: src/Settings/Schema.php:299
 msgid "Message (opt-out regions, for example California)"
 msgstr ""
 
-#: src/Settings/Schema.php:298
+#: src/Settings/Schema.php:304
 msgid "Message (notice-only regions)"
 msgstr ""
 
-#: src/Settings/Schema.php:303
+#: src/Settings/Schema.php:309
 msgid "Accept button"
 msgstr ""
 
-#: src/Settings/Schema.php:308
+#: src/Settings/Schema.php:314
 msgid "Reject button"
 msgstr ""
 
-#: src/Settings/Schema.php:313
+#: src/Settings/Schema.php:319
 msgid "Settings button"
 msgstr ""
 
-#: src/Settings/Schema.php:318
+#: src/Settings/Schema.php:324
 msgid "Save button"
 msgstr ""
 
-#: src/Settings/Schema.php:323
+#: src/Settings/Schema.php:329
 msgid "Privacy policy page"
 msgstr ""
 
-#: src/Settings/Schema.php:328
+#: src/Settings/Schema.php:334
 msgid "Cookie declaration page"
 msgstr ""
 
-#: src/Settings/Schema.php:329
+#: src/Settings/Schema.php:335
 msgid "A page with the [bwcc_cookie_declaration] shortcode or the Cookie declaration block."
 msgstr ""
 
-#: src/Settings/Schema.php:336
+#: src/Settings/Schema.php:342
 msgid "In the browser (works with full page caching)"
 msgstr ""
 
-#: src/Settings/Schema.php:337
+#: src/Settings/Schema.php:343
 msgid "In the page HTML (only without page caching)"
 msgstr ""
 
-#: src/Settings/Schema.php:338
+#: src/Settings/Schema.php:344
 msgid "Off: one legal preset everywhere"
 msgstr ""
 
-#: src/Settings/Schema.php:340
+#: src/Settings/Schema.php:346
 msgid "Until the region is known, and whenever it cannot be detected, the strictest preset (opt-in) applies."
 msgstr ""
 
-#: src/Settings/Schema.php:345
+#: src/Settings/Schema.php:351
 msgid "Preset when detection is off"
 msgstr ""
 
-#: src/Settings/Schema.php:350
+#: src/Settings/Schema.php:356
 msgid "Country headers"
 msgstr ""
 
-#: src/Settings/Schema.php:351
+#: src/Settings/Schema.php:357
 msgid "Request headers set by your CDN or proxy, checked in this order. One per line."
 msgstr ""
 
-#: src/Settings/Schema.php:356
+#: src/Settings/Schema.php:362
 msgid "Region overrides"
 msgstr ""
 
-#: src/Settings/Schema.php:358
+#: src/Settings/Schema.php:364
 msgid "One per line: country or subdivision code, equals sign, preset id. An override can only make the rules stricter than the built-in mapping when \"Never weaken\" is on."
 msgstr ""
 
-#: src/Settings/Schema.php:363
+#: src/Settings/Schema.php:369
 msgid "Consent lifetime by legal preset"
 msgstr ""
 
-#: src/Settings/Schema.php:371
+#: src/Settings/Schema.php:377
 msgid "GPC rejects marketing in consent regions"
 msgstr ""
 
-#: src/Settings/Schema.php:372
+#: src/Settings/Schema.php:378
 msgid "A Global Privacy Control signal pre-selects \"no\" for marketing where consent is required. In opt-out regions GPC is always honoured as an opt-out of sale, sharing and targeted advertising."
 msgstr ""
 
-#: src/Settings/Schema.php:377
+#: src/Settings/Schema.php:383
 msgid "Never weaken"
 msgstr ""
 
-#: src/Settings/Schema.php:378
+#: src/Settings/Schema.php:384
 msgid "Uses the device time zone only to make the rules stricter (a European time zone switches to opt-in), never to relax them."
 msgstr ""
 
-#: src/Settings/Schema.php:384
+#: src/Settings/Schema.php:390
 msgid "Sends gtag consent default as the first script in the head and consent update after every decision."
 msgstr ""
 
-#: src/Settings/Schema.php:389
+#: src/Settings/Schema.php:395
 msgid "Consent Mode type"
 msgstr ""
 
-#: src/Settings/Schema.php:391
+#: src/Settings/Schema.php:397
 msgid "Basic: Google tags are blocked until consent"
 msgstr ""
 
-#: src/Settings/Schema.php:392
+#: src/Settings/Schema.php:398
 msgid "Advanced: Google tags load with consent denied and send cookieless pings"
 msgstr ""
 
-#: src/Settings/Schema.php:398
+#: src/Settings/Schema.php:404
 msgid "wait_for_update"
 msgstr ""
 
-#: src/Settings/Schema.php:406
+#: src/Settings/Schema.php:412
 msgid "ads_data_redaction"
 msgstr ""
 
-#: src/Settings/Schema.php:411
+#: src/Settings/Schema.php:417
 msgid "url_passthrough"
 msgstr ""
 
-#: src/Settings/Schema.php:416
+#: src/Settings/Schema.php:422
 msgid "Regional defaults"
 msgstr ""
 
-#: src/Settings/Schema.php:417
+#: src/Settings/Schema.php:423
 msgid "Until the region is known, adds region-specific defaults (the region parameter) so Google applies opt-out defaults only in opt-out regions."
 msgstr ""
 
-#: src/Settings/Schema.php:422
+#: src/Settings/Schema.php:428
 msgid "Google Tag Manager container"
 msgstr ""
 
-#: src/Settings/Schema.php:424
+#: src/Settings/Schema.php:430
 msgid "Optional. Leave empty when the theme or another plugin already adds GTM."
 msgstr ""
 
-#: src/Settings/Schema.php:429
+#: src/Settings/Schema.php:435
 msgid "WP Consent API"
 msgstr ""
 
-#: src/Settings/Schema.php:430
+#: src/Settings/Schema.php:436
 msgid "Shares the decision with plugins that read the WP Consent API (WooCommerce, Site Kit and others) when the WP Consent API plugin is active."
 msgstr ""
 
-#: src/Settings/Schema.php:435
+#: src/Settings/Schema.php:441
 msgid "Microsoft UET consent mode"
 msgstr ""
 
-#: src/Settings/Schema.php:440
+#: src/Settings/Schema.php:446
 msgid "Microsoft Clarity consent API"
 msgstr ""
 
-#: src/Settings/Schema.php:445
+#: src/Settings/Schema.php:451
 msgid "Meta Pixel consent"
 msgstr ""
 
-#: src/Settings/Schema.php:450
+#: src/Settings/Schema.php:456
 msgid "TikTok Pixel consent"
 msgstr ""
 
-#: src/Settings/Schema.php:455
+#: src/Settings/Schema.php:461
 msgid "Matomo requireConsent"
 msgstr ""
 
-#: src/Settings/Schema.php:460
+#: src/Settings/Schema.php:466
 msgid "Hotjar"
 msgstr ""
 
-#: src/Settings/Schema.php:470
+#: src/Settings/Schema.php:476
 msgid "Category that controls the sbjs_* cookies of WooCommerce order attribution."
 msgstr ""
 
-#: src/Settings/Schema.php:475
+#: src/Settings/Schema.php:481
 msgid "Do not load emoji from s.w.org"
 msgstr ""
 
-#: src/Settings/Schema.php:476
+#: src/Settings/Schema.php:482
 msgid "The WordPress emoji script can download images from a WordPress.org server, which receives the visitor IP address."
 msgstr ""
 
-#: src/Settings/Schema.php:481
+#: src/Settings/Schema.php:487
 msgid "Gravatar"
 msgstr ""
 
-#: src/Settings/Schema.php:483
+#: src/Settings/Schema.php:489
 msgid "Load after consent to preferences, local avatar before"
 msgstr ""
 
-#: src/Settings/Schema.php:484
+#: src/Settings/Schema.php:490
 msgid "Always use a local avatar"
 msgstr ""
 
-#: src/Settings/Schema.php:485
+#: src/Settings/Schema.php:491
 msgid "Load from Gravatar without consent"
 msgstr ""
 
-#: src/Settings/Schema.php:491
+#: src/Settings/Schema.php:497
 msgid "Serve hosted Google Fonts locally"
 msgstr ""
 
-#: src/Settings/Schema.php:492
+#: src/Settings/Schema.php:498
 msgid "Off by default. When on, your server downloads Google Fonts found on the site from fonts.googleapis.com and fonts.gstatic.com (no visitor data is sent) and links to them are replaced with the local copies. Copies can also be made by hand in the Tools tab."
 msgstr ""
 
-#: src/Settings/Schema.php:497
+#: src/Settings/Schema.php:503
 msgid "Download video thumbnails during the scan"
 msgstr ""
 
-#: src/Settings/Schema.php:498
+#: src/Settings/Schema.php:504
 msgid "Off by default. When on, your server downloads YouTube and Vimeo preview images of embedded videos during the scan (only the video ID is sent), so placeholders never load images from those services before consent."
 msgstr ""
 
-#: src/Settings/Schema.php:503
+#: src/Settings/Schema.php:509
 msgid "Pages per scan"
 msgstr ""
 
-#: src/Settings/Schema.php:510
+#: src/Settings/Schema.php:516
 msgid "Pages per batch"
 msgstr ""
 
-#: src/Settings/Schema.php:517
+#: src/Settings/Schema.php:523
 msgid "Automatic scan"
 msgstr ""
 
-#: src/Settings/Schema.php:519
+#: src/Settings/Schema.php:525
 msgid "Weekly"
 msgstr ""
 
-#: src/Settings/Schema.php:520
+#: src/Settings/Schema.php:526
 msgid "Monthly"
 msgstr ""
 
-#: src/Settings/Schema.php:527
+#: src/Settings/Schema.php:533
 msgid "Browser scanner for administrators"
 msgstr ""
 
-#: src/Settings/Schema.php:528
+#: src/Settings/Schema.php:534
 msgid "While you browse the site, reports cookie and storage names and requested domains set by scripts. No personal data is sent."
 msgstr ""
 
-#: src/Settings/Schema.php:533
+#: src/Settings/Schema.php:539
 msgid "Browser scanner for visitors"
 msgstr ""
 
-#: src/Settings/Schema.php:537
+#: src/Settings/Schema.php:543
 msgid "Share of page views that report names of cookies and domains. 0 turns it off."
 msgstr ""
 
-#: src/Settings/Schema.php:542
+#: src/Settings/Schema.php:548
 msgid "Notice about new services"
 msgstr ""
 
-#: src/Settings/Schema.php:543
+#: src/Settings/Schema.php:549
 msgid "Shows an admin notice when a scan finds services or cookies that need a category."
 msgstr ""
 
-#: src/Settings/Schema.php:548
+#: src/Settings/Schema.php:554
 msgid "E-mail about new services"
 msgstr ""
 
-#: src/Settings/Schema.php:549
+#: src/Settings/Schema.php:555
 msgid "Sends a short e-mail to the site administrator after a scheduled scan finds something to classify."
 msgstr ""
 
-#: src/Settings/Schema.php:555
+#: src/Settings/Schema.php:561
 msgid "Stores each decision as proof: consent ID, time, versions, categories, region, method and keyed hashes of the IP address and browser. No IP address is stored."
 msgstr ""
 
-#: src/Settings/Schema.php:560
+#: src/Settings/Schema.php:566
 msgid "Keep records for"
 msgstr ""
 
-#: src/Settings/Schema.php:568
+#: src/Settings/Schema.php:574
 msgid "Decisions per visitor in 10 minutes"
 msgstr ""
 
-#: src/Settings/Schema.php:571
-msgid "Limits the public consent endpoint per IP address hash."
+#: src/Settings/Schema.php:577
+msgid "Limits the public consent endpoint per IP address hash. Behind a proxy or CDN set up the trusted proxy in this tab, so visitors do not share one limit."
 msgstr ""
 
-#: src/Settings/Schema.php:576
+#: src/Settings/Schema.php:582
+msgid "Proxy in front of the site"
+msgstr ""
+
+#: src/Settings/Schema.php:584
+msgid "None, use the connection address"
+msgstr ""
+
+#: src/Settings/Schema.php:585
+msgid "Cloudflare"
+msgstr ""
+
+#: src/Settings/Schema.php:586
+msgid "Other proxy or load balancer"
+msgstr ""
+
+#: src/Settings/Schema.php:588
+msgid "Cloudflare uses CF-Connecting-IP, only for connections from the Cloudflare address ranges."
+msgstr ""
+
+#: src/Settings/Schema.php:593
+msgid "Trusted proxy addresses"
+msgstr ""
+
+#: src/Settings/Schema.php:595
+msgid "For the other proxy: one IP address or CIDR range per line. \"private\" stands for local networks, \"cloudflare\" for the Cloudflare ranges. Lines that are not addresses are removed."
+msgstr ""
+
+#: src/Settings/Schema.php:600
+msgid "Header with the visitor address"
+msgstr ""
+
+#: src/Settings/Schema.php:609
+msgid "For the other proxy. Choose a header that the proxy always sets itself; otherwise visitors could send their own value."
+msgstr ""
+
+#: src/Settings/Schema.php:614
+msgid "Count decisions"
+msgstr ""
+
+#: src/Settings/Schema.php:615
+msgid "Keeps daily totals per region, method and categories on this server. No consent ID, address, browser or page is stored with them."
+msgstr ""
+
+#: src/Settings/Schema.php:620
 msgid "Delete the plugin data on uninstall"
 msgstr ""
 
-#: src/Settings/Schema.php:577
-msgid "Removes settings, services, scan results and the consent log when the plugin is deleted."
+#: src/Settings/Schema.php:621
+msgid "Removes settings, services, scan results, statistics and the consent log when the plugin is deleted."
 msgstr ""
 
 #: templates/banner.php:27

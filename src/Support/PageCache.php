@@ -54,11 +54,16 @@ class PageCache {
 		do_action( 'litespeed_purge_all' );
 		do_action( 'cache_enabler_clear_complete_cache' );
 		do_action( 'wphb_clear_page_cache' );
+		do_action( 'breeze_clear_all_cache' );
 		// phpcs:enable
-		foreach ( array( 'rocket_clean_domain', 'w3tc_flush_posts', 'wp_cache_clear_cache', 'wpfc_clear_all_cache', 'sg_cachepress_purge_cache' ) as $callback ) {
+		foreach ( array( 'rocket_clean_domain', 'w3tc_flush_posts', 'wp_cache_clear_cache', 'wpfc_clear_all_cache', 'sg_cachepress_purge_cache', 'wpo_cache_flush', 'nitropack_sdk_purge' ) as $callback ) {
 			if ( function_exists( $callback ) ) {
 				$callback();
 			}
+		}
+
+		if ( is_callable( array( 'autoptimizeCache', 'clearall' ) ) ) {
+			\autoptimizeCache::clearall();
 		}
 
 		/**

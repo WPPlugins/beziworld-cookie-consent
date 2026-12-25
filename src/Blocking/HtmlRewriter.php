@@ -115,6 +115,8 @@ class HtmlRewriter {
 		$out    = '';
 		$offset = 0;
 		$length = strlen( $html );
+		// Closing tags are found in one lower-case copy; stripos() converts the rest of the page on every call before PHP 8.2.
+		$lower = strtolower( $html );
 		while ( $offset < $length ) {
 			if ( ! preg_match( '/<(!--|script\b|iframe\b|img\b|link\b|style\b)/i', $html, $match, PREG_OFFSET_CAPTURE, $offset ) ) {
 				break;
@@ -144,7 +146,7 @@ class HtmlRewriter {
 			$tag      = substr( $html, $start, $tag_end + 1 - $start );
 
 			if ( 'script' === $name || 'iframe' === $name || 'style' === $name ) {
-				$close = stripos( $html, '</' . $name, $tag_end + 1 );
+				$close = strpos( $lower, '</' . $name, $tag_end + 1 );
 				if ( false === $close ) {
 					$offset = $start;
 					break;

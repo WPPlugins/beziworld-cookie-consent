@@ -10,12 +10,13 @@ namespace Beziworld\CookieConsent\Admin\Tabs;
 use Beziworld\CookieConsent\Admin\Actions;
 use Beziworld\CookieConsent\Admin\AdminPage;
 use Beziworld\CookieConsent\Admin\Fields;
+use Beziworld\CookieConsent\Support\TrustedProxy;
 
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Searches the consent log by consent ID, exports it as CSV and shows
- * decision statistics per region.
+ * Searches the consent log by consent ID, exports it as CSV and holds the
+ * settings of the log and of the proxy in front of the site.
  */
 class ConsentsTab extends Tab {
 
@@ -84,7 +85,7 @@ class ConsentsTab extends Tab {
 				$this->render_badge( 'GPC', 'info' );
 			}
 			echo '</td>';
-			echo '<td>' . esc_html( '' !== (string) $row['region'] ? (string) $row['region'] : '—' ) . '<div class="bwcc-muted">' . esc_html( (string) $row['preset'] ) . '</div></td>';
+			echo '<td>' . esc_html( '' !== (string) $row['region'] ? (string) $row['region'] : __( 'unknown', 'beziworld-cookie-consent' ) ) . '<div class="bwcc-muted">' . esc_html( (string) $row['preset'] ) . '</div></td>';
 			/* translators: 1: policy version, 2: banner version. */
 			echo '<td class="bwcc-muted">' . esc_html( sprintf( __( 'policy %1$s · banner %2$s', 'beziworld-cookie-consent' ), (string) $row['policy_version'], (string) $row['banner_version'] ) ) . '</td>';
 			echo '<td class="bwcc-muted">' . esc_html( (string) $row['url'] ) . '</td></tr>';
@@ -114,18 +115,6 @@ class ConsentsTab extends Tab {
 		$this->end();
 
 		echo '<div class="bwcc-grid bwcc-grid--wide">';
-		$this->card( __( 'Decisions by region (90 days)', 'beziworld-cookie-consent' ), '', __( 'Statistics', 'beziworld-cookie-consent' ) );
-		$stats = $store->stats( time() - 90 * DAY_IN_SECONDS );
-		echo '<div class="bw-table-wrap"><table class="bw-table"><thead><tr><th scope="col">' . esc_html__( 'Region', 'beziworld-cookie-consent' ) . '</th><th scope="col">' . esc_html__( 'Method', 'beziworld-cookie-consent' ) . '</th><th scope="col">' . esc_html__( 'Decisions', 'beziworld-cookie-consent' ) . '</th></tr></thead><tbody>';
-		if ( array() === $stats ) {
-			echo '<tr><td colspan="3" class="bwcc-muted">' . esc_html__( 'No decisions yet.', 'beziworld-cookie-consent' ) . '</td></tr>';
-		}
-		foreach ( array_slice( $stats, 0, 30 ) as $row ) {
-			echo '<tr><td>' . esc_html( '' !== (string) $row['region'] ? (string) $row['region'] : __( 'unknown', 'beziworld-cookie-consent' ) ) . '</td><td>' . esc_html( $methods[ (string) $row['method'] ] ?? (string) $row['method'] ) . '</td><td>' . esc_html( (string) $row['total'] ) . '</td></tr>';
-		}
-		echo '</tbody></table></div>';
-		$this->end();
-
 		$this->card( __( 'Log settings', 'beziworld-cookie-consent' ), '', __( 'Retention', 'beziworld-cookie-consent' ) );
 		$keys = Fields::section_keys( 'log' );
 		Fields::open_form( 'consents', $keys );
@@ -134,6 +123,30 @@ class ConsentsTab extends Tab {
 		Actions::open( 'purge_log', 'bwcc-actions' );
 		echo '<button type="submit" class="bw-btn bw-btn--sm bw-btn--ghost">' . esc_html__( 'Delete records older than the retention period now', 'beziworld-cookie-consent' ) . '</button></form>';
 		$this->end();
+		$this->proxy();
 		echo '</div>';
+	}
+
+	/**
+	 * Settings of the proxy in front of the site, with the addresses of the current request.
+	 */
+	protected function proxy(): void {
+		$status = TrustedProxy::status( $this->plugin->settings() );
+		$this->card( __( 'Visitors behind a proxy or CDN', 'beziworld-cookie-consent' ), __( 'Behind a proxy every visitor seems to come from the same address, so they share the limit of decisions and the region of a local database. Name the proxy here and the plugin reads the visitor address from its header. Headers from any other connection are ignored.', 'beziworld-cookie-consent' ), __( 'Network', 'beziworld-cookie-consent' ) );
+		echo '<dl class="bwcc-dl">';
+		echo '<dt>' . esc_html__( 'Connection address', 'beziworld-cookie-consent' ) . '</dt><dd><code>' . esc_html( '' !== $status['remote'] ? $status['remote'] : __( 'unknown', 'beziworld-cookie-consent' ) ) . '</code></dd>';
+		echo '<dt>' . esc_html__( 'Your address as the plugin sees it', 'beziworld-cookie-consent' ) . '</dt><dd><code>' . esc_html( '' !== $status['client'] ? $status['client'] : __( 'unknown', 'beziworld-cookie-consent' ) ) . '</code></dd>';
+		echo '<dt>' . esc_html__( 'Proxy headers in this request', 'beziworld-cookie-consent' ) . '</dt><dd>' . esc_html( array() !== $status['headers'] ? implode( ', ', $status['headers'] ) : __( 'none', 'beziworld-cookie-consent' ) ) . ' ';
+		if ( 'trusted' === $status['state'] ) {
+			$this->render_badge( __( 'Trusted proxy', 'beziworld-cookie-consent' ), 'ok' );
+		} elseif ( 'untrusted' === $status['state'] ) {
+			$this->render_badge( __( 'Not used', 'beziworld-cookie-consent' ), 'warn' );
+		}
+		echo '</dd></dl>';
+		$keys = Fields::section_keys( 'proxy' );
+		Fields::open_form( 'consents', $keys );
+		Fields::table( $keys );
+		Fields::close_form();
+		$this->end();
 	}
 }

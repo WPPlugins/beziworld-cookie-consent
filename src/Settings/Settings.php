@@ -7,6 +7,8 @@
 
 namespace Beziworld\CookieConsent\Settings;
 
+use Beziworld\CookieConsent\Support\TrustedProxy;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -217,6 +219,8 @@ class Settings {
 			case 'gtm':
 				$gtm = strtoupper( trim( is_scalar( $raw ) ? (string) $raw : '' ) );
 				return '' === $gtm || preg_match( '/^GTM-[A-Z0-9]{4,12}$/', $gtm ) ? $gtm : $fallback;
+			case 'proxies':
+				return implode( "\n", TrustedProxy::parse_list( is_scalar( $raw ) ? sanitize_textarea_field( (string) $raw ) : '' ) );
 			case 'textarea':
 				return is_scalar( $raw ) ? sanitize_textarea_field( (string) $raw ) : '';
 			case 'map':

@@ -98,18 +98,26 @@ class OutputBuffer {
 	protected $level = 0;
 
 	/**
+	 * Head markup for a page that cannot be rewritten, empty otherwise.
+	 *
+	 * @var string
+	 */
+	protected $head = '';
+
+	/**
 	 * Starts the buffer.
 	 *
 	 * The page is collected without an output callback and rewritten on
 	 * shutdown, before WordPress flushes the buffers, because templates of
-	 * placeholders cannot be rendered inside an output buffer handler.
+	 * placeholders cannot be rendered inside an output buffer handler. The
+	 * handler only inserts the head script when the rewriting is not possible.
 	 */
 	public function start(): void {
 		if ( self::$active || ! $this->should_buffer() ) {
 			return;
 		}
 		self::$active = true;
-		ob_start();
+		ob_start( array( $this, 'insert_head' ) );
 		$this->level = ob_get_level();
 		add_action( 'shutdown', array( $this, 'flush' ), 0 );
 	}
@@ -123,11 +131,32 @@ class OutputBuffer {
 		}
 		// Buffers opened after this one belong to other code; close them into this one.
 		while ( ob_get_level() > $this->level ) {
-			ob_end_flush();
+			$status = ob_get_status();
+			if ( ! ( (int) ( $status['flags'] ?? 0 ) & PHP_OUTPUT_HANDLER_REMOVABLE ) || ! ob_end_flush() ) {
+				// A buffer that cannot be closed keeps the page out of reach. PHP prints it at the end of the request; the head script then holds the tracking scripts in the browser.
+				$frontend    = $this->plugin->module( Frontend::class );
+				$this->head  = $frontend instanceof Frontend ? $frontend->head_markup() : '';
+				$this->level = 0;
+				return;
+			}
 		}
 		$html        = (string) ob_get_clean();
 		$this->level = 0;
 		echo $this->finish( $html ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- The page HTML produced by WordPress, rewritten by the plugin.
+	}
+
+	/**
+	 * Output handler: inserts the head script into a page that is not rewritten.
+	 *
+	 * @param string $html Buffered page.
+	 * @return string|false False leaves the page unchanged.
+	 */
+	public function insert_head( $html ) {
+		if ( '' === $this->head || ! is_string( $html ) || false !== strpos( $html, 'id="bwcc-head"' ) || ! self::is_html_response( $html ) ) {
+			return false;
+		}
+		$head = str_replace( array( '\\', '$' ), array( '\\\\', '\\$' ), $this->head );
+		return (string) preg_replace( '/<head(\s[^>]*)?>/i', '$0' . $head, $html, 1 );
 	}
 
 	/**

@@ -43,7 +43,7 @@ Every created service also passes through the `bwcc/service/{id}` filter.
 if ( function_exists( 'bwcc_has_consent' ) && bwcc_has_consent( 'statistics' ) ) {
 	// The visitor accepted statistics.
 }
-$consent = bwcc_get_consent(); // id, v, ts, cats, region, preset, method, gpc, sh — or null.
+$consent = bwcc_get_consent(); // id, v, ts, cats, region, preset, method, gpc, sh; or null.
 ```
 
 Only cookies signed by the site (HMAC) are trusted. On sites with full page
@@ -58,7 +58,7 @@ reliable there: use the JavaScript API instead.
 | `bwcc/loaded` | `Plugin $plugin` | Plugin ready. |
 | `bwcc/settings/updated` | `array $stored` | Settings saved. |
 | `bwcc/services/updated` | `array $data` | Services changed. |
-| `bwcc/consent/saved` | `array $consent, bool $logged` | A decision was validated (and logged). |
+| `bwcc/consent/saved` | `array $consent, bool $logged` | A decision was validated (and logged). A decision sent again after a failed attempt fires it once, as long as the log is on. |
 | `bwcc/scan/started`, `bwcc/scan/finished` | `array $state` | Scan lifecycle. |
 | `bwcc/before_template`, `bwcc/after_template` | `string $name, array $args` | Around every template. |
 
@@ -78,7 +78,11 @@ reliable there: use the JavaScript API instead.
 | `bwcc/geo/providers` | `array` | Geolocation providers (`GeoProviderInterface`). |
 | `bwcc/geo/region` | `array{code, source}, array $values` | Detected region; `$values` holds only the sanitised keys of `bwcc/geo/server_keys`. |
 | `bwcc/geo/server_keys` | `string[]` | Server variable keys passed, sanitised, to the providers (`REMOTE_ADDR`, proxy headers, configured geolocation headers). Providers never receive the raw `$_SERVER` array. |
-| `bwcc/client_ip` | `string $ip, array $values` | IP address from `REMOTE_ADDR`, validated. `$values` holds sanitised `REMOTE_ADDR` and proxy headers (`Request::PROXY_KEYS`); trust a proxy header here. The result is validated with `FILTER_VALIDATE_IP`. |
+| `bwcc/client_ip` | `string $ip, array $values` | IP address from `REMOTE_ADDR`, or from the header of a proxy trusted in the settings, validated. `$values` holds sanitised `REMOTE_ADDR` and proxy headers (`Request::PROXY_KEYS`). The result is validated with `FILTER_VALIDATE_IP`. |
+| `bwcc/trusted_proxy/ranges` | `string[] $ranges, string $name` | CIDR ranges behind the names `cloudflare` and `private` in the proxy settings. |
+| `bwcc/cache/auto_exclude` | `bool` | Whether the scripts are excluded from the JavaScript options of supported cache plugins. |
+| `bwcc/stats/report` | `array` | Totals shown in the Statistics tab, REST and WP-CLI. |
+| `bwcc/stats/retention_months` | `int` | How long daily totals are kept (default 36). |
 | `bwcc/signatures/sources`, `bwcc/signatures` | arrays | Signature sources and service definitions (see `data/services.php`). |
 | `bwcc/services/active` | `array` | Services shown and used. |
 | `bwcc/service/category` | `string, array $service` | Category of a service. |
@@ -151,6 +155,7 @@ Calls made before the banner script loads are queued. The dataLayer receives
 | `/scan` | GET (status, `step=1` advances), POST (start) | Capability. |
 | `/services`, `/services/{id}`, `/classify` | GET, POST | Capability. |
 | `/consents` | GET | Capability. |
+| `/stats` | GET (`days`) | Capability. |
 | `/diagnostics`, `/fonts` | POST | Capability. |
 
 ## WP-CLI
@@ -159,9 +164,10 @@ Calls made before the banner script loads are queued. The dataLayer receives
 wp bwcc scan [--limit=<n>] [--async] [--base-url=<url>]
 wp bwcc services list|unclassified|set <id> --category=<c>|classify <key> --category=<c>
 wp bwcc consents list|count|find <id>|stats|purge
+wp bwcc stats [--days=<n>] [--by=outcome|category|region|period] [--format=<format>]
 wp bwcc export [--file=<path>]
 wp bwcc import <file>
-wp bwcc diagnose [--url=<url>] [--base-url=<url>]
+wp bwcc diagnose [--page=<url>] [--base-url=<url>]
 wp bwcc reconsent
 ```
 

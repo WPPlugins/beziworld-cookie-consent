@@ -102,6 +102,12 @@ class Schema {
 			'log_enabled'              => true,
 			'log_retention_months'     => 24,
 			'rate_limit'               => 20,
+			// Visitors behind a proxy.
+			'proxy_mode'               => 'off',
+			'trusted_proxies'          => '',
+			'proxy_header'             => 'x-forwarded-for',
+			// Aggregate statistics.
+			'stats_enabled'            => true,
 			// Housekeeping.
 			'delete_on_uninstall'      => false,
 			'wizard_done'              => false,
@@ -568,13 +574,51 @@ class Schema {
 				'label'       => __( 'Decisions per visitor in 10 minutes', 'beziworld-cookie-consent' ),
 				'min'         => 1,
 				'max'         => 500,
-				'description' => __( 'Limits the public consent endpoint per IP address hash.', 'beziworld-cookie-consent' ),
+				'description' => __( 'Limits the public consent endpoint per IP address hash. Behind a proxy or CDN set up the trusted proxy in this tab, so visitors do not share one limit.', 'beziworld-cookie-consent' ),
+			),
+			'proxy_mode'              => array(
+				'type'        => 'select',
+				'section'     => 'proxy',
+				'label'       => __( 'Proxy in front of the site', 'beziworld-cookie-consent' ),
+				'options'     => array(
+					'off'        => __( 'None, use the connection address', 'beziworld-cookie-consent' ),
+					'cloudflare' => __( 'Cloudflare', 'beziworld-cookie-consent' ),
+					'custom'     => __( 'Other proxy or load balancer', 'beziworld-cookie-consent' ),
+				),
+				'description' => __( 'Cloudflare uses CF-Connecting-IP, only for connections from the Cloudflare address ranges.', 'beziworld-cookie-consent' ),
+			),
+			'trusted_proxies'         => array(
+				'type'        => 'proxies',
+				'section'     => 'proxy',
+				'label'       => __( 'Trusted proxy addresses', 'beziworld-cookie-consent' ),
+				'placeholder' => "203.0.113.10\n2001:db8::/32",
+				'description' => __( 'For the other proxy: one IP address or CIDR range per line. "private" stands for local networks, "cloudflare" for the Cloudflare ranges. Lines that are not addresses are removed.', 'beziworld-cookie-consent' ),
+			),
+			'proxy_header'            => array(
+				'type'        => 'select',
+				'section'     => 'proxy',
+				'label'       => __( 'Header with the visitor address', 'beziworld-cookie-consent' ),
+				'options'     => array(
+					'x-forwarded-for'     => 'X-Forwarded-For',
+					'x-real-ip'           => 'X-Real-IP',
+					'cf-connecting-ip'    => 'CF-Connecting-IP',
+					'true-client-ip'      => 'True-Client-IP',
+					'fastly-client-ip'    => 'Fastly-Client-IP',
+					'x-cluster-client-ip' => 'X-Cluster-Client-IP',
+				),
+				'description' => __( 'For the other proxy. Choose a header that the proxy always sets itself; otherwise visitors could send their own value.', 'beziworld-cookie-consent' ),
+			),
+			'stats_enabled'           => array(
+				'type'        => 'bool',
+				'section'     => 'statistics',
+				'label'       => __( 'Count decisions', 'beziworld-cookie-consent' ),
+				'description' => __( 'Keeps daily totals per region, method and categories on this server. No consent ID, address, browser or page is stored with them.', 'beziworld-cookie-consent' ),
 			),
 			'delete_on_uninstall'     => array(
 				'type'        => 'bool',
 				'section'     => 'log',
 				'label'       => __( 'Delete the plugin data on uninstall', 'beziworld-cookie-consent' ),
-				'description' => __( 'Removes settings, services, scan results and the consent log when the plugin is deleted.', 'beziworld-cookie-consent' ),
+				'description' => __( 'Removes settings, services, scan results, statistics and the consent log when the plugin is deleted.', 'beziworld-cookie-consent' ),
 			),
 		);
 

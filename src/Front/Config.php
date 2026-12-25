@@ -27,6 +27,19 @@ defined( 'ABSPATH' ) || exit;
 class Config {
 
 	/**
+	 * Cookies that built-in services set on their own domains only. A site
+	 * cannot delete them there, and a first-party cookie with such a short name
+	 * belongs to something else until the scanner says otherwise.
+	 */
+	protected const THIRD_PARTY_COOKIES = array( 'IDE', 'test_cookie', 'fr', 'li_sugr', 'bcookie', 'lidc', 'UserMatchHistory', 'AnalyticsSyncHistory', 'MUID', 'CLID', 'YSC', 'VISITOR_INFO1_LIVE', 'VISITOR_PRIVACY_METADATA', 'PREF', 'NID', 'personalization_id', 'muc_ads', 'vuid' );
+
+	/**
+	 * Built-in services whose cookies are cleared only when they are listed on
+	 * the site: visitors ask for comment cookies with a checkbox of their own.
+	 */
+	protected const NOT_ASSUMED = array( 'wordpress-comments' );
+
+	/**
 	 * Container.
 	 *
 	 * @var Container
@@ -156,30 +169,64 @@ class Config {
 	}
 
 	/**
+	 * Cookie names and storage keys by category, for the deletion after a refusal.
+	 *
+	 * Built-in services count even when the scanner has not found them, so a
+	 * refusal works from the first visit. Names of the necessary category
+	 * are listed as well, because the browser never deletes those.
+	 *
+	 * @return array{cookies: array<string, string[]>, storage: array<string, string[]>}
+	 */
+	protected function stored_names(): array {
+		$store    = $this->c->get( 'services' );
+		$services = $store->active();
+		$known    = $store->all();
+		$out      = array(
+			'cookies' => array(),
+			'storage' => array(),
+		);
+		foreach ( $this->c->get( 'signatures' )->services() as $id => $service ) {
+			if ( isset( $known[ $id ] ) || in_array( $id, self::NOT_ASSUMED, true ) ) {
+				continue;
+			}
+			$service['cookies'] = array_filter(
+				(array) ( $service['cookies'] ?? array() ),
+				static function ( $cookie ) {
+					return ! in_array( (string) ( $cookie['name'] ?? '' ), self::THIRD_PARTY_COOKIES, true );
+				}
+			);
+			$services[ $id ]    = $service;
+		}
+		foreach ( $services as $id => $service ) {
+			$category = (string) $service['category'];
+			if ( 'woocommerce-attribution' === $id ) {
+				$category = (string) $this->c->get( 'settings' )->get( 'wc_attribution_category', 'statistics' );
+			} elseif ( Categories::UNCLASSIFIED === $category ) {
+				$category = 'marketing';
+			}
+			foreach ( (array) ( $service['cookies'] ?? array() ) as $cookie ) {
+				$out['cookies'][ $category ][] = (string) $cookie['name'];
+			}
+			foreach ( (array) ( $service['storage'] ?? array() ) as $key ) {
+				$out['storage'][ $category ][] = (string) $key;
+			}
+		}
+		foreach ( $out as $kind => $list ) {
+			foreach ( $list as $category => $names ) {
+				$out[ $kind ][ $category ] = array_values( array_unique( array_filter( $names, 'strlen' ) ) );
+			}
+		}
+		return $out;
+	}
+
+	/**
 	 * Configuration of the user interface script, printed in the footer.
 	 *
 	 * @return array<string, mixed>
 	 */
 	public function ui(): array {
 		$settings = $this->c->get( 'settings' );
-		$services = $this->c->get( 'services' )->active();
-		$cookies  = array();
-		$storage  = array();
-		foreach ( $services as $service ) {
-			$category = (string) $service['category'];
-			if ( Categories::NECESSARY === $category ) {
-				continue;
-			}
-			foreach ( (array) $service['cookies'] as $cookie ) {
-				$cookies[ $category ][] = (string) $cookie['name'];
-			}
-			foreach ( (array) $service['storage'] as $key ) {
-				$storage[ $category ][] = (string) $key;
-			}
-		}
-		foreach ( $cookies as $category => $list ) {
-			$cookies[ $category ] = array_values( array_unique( $list ) );
-		}
+		$names    = $this->stored_names();
 
 		$categories = $this->c->get( 'categories' );
 		$wpca       = array();
@@ -204,8 +251,8 @@ class Config {
 			'layout' => (string) $settings->get( 'layout', 'bar' ),
 			'bots'   => $settings->get( 'hide_for_bots' ) ? 1 : 0,
 			'lock'   => $settings->get( 'scroll_lock' ) ? 1 : 0,
-			'ck'     => (object) $cookies,
-			'ls'     => (object) $storage,
+			'ck'     => (object) $names['cookies'],
+			'ls'     => (object) $names['storage'],
 			'wpca'   => function_exists( 'wp_set_consent' ) || ( $settings->get( 'wp_consent_api' ) && function_exists( 'wp_has_consent' ) ) ? 1 : 0,
 			'wpcm'   => $wpca,
 			'beacon' => $beacon,

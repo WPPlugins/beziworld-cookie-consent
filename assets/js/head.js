@@ -77,7 +77,7 @@
 		}
 		if ( C.tz && C.p[ C.tzp ] && C.p[ id ].s < C.p[ C.tzp ].s ) {
 			try {
-				if ( /^(Europe|Atlantic\/(Reykjavik|Faroe|Canary|Madeira|Azores))\//.test( Intl.DateTimeFormat().resolvedOptions().timeZone || '' ) ) {
+				if ( /^(Europe\/|Atlantic\/(Reykjavik|Faroe|Faeroe|Canary|Madeira|Azores)$)/.test( Intl.DateTimeFormat().resolvedOptions().timeZone || '' ) ) {
 					id = C.tzp;
 				}
 			} catch ( e ) {}
@@ -375,6 +375,21 @@
 	}
 
 	var held = [];
+	var ran = {};
+
+	/**
+	 * Remembers the categories of a script that is running, so that a later
+	 * withdrawal of any of them reloads the page.
+	 *
+	 * @param {string} cats Space-separated categories.
+	 */
+	function markRan( cats ) {
+		String( cats || '' ).split( ' ' ).forEach( function ( cat ) {
+			if ( cat ) {
+				ran[ cat ] = 1;
+			}
+		} );
+	}
 
 	/**
 	 * Holds back a script or iframe that is about to be inserted.
@@ -402,6 +417,8 @@
 				el.setAttribute( 'data-bwcc-category', rule.c );
 				el.setAttribute( 'data-bwcc-service', rule.s );
 				held.push( el );
+			} else if ( rule ) {
+				markRan( rule.c );
 			}
 		} else if ( 'IFRAME' === tag ) {
 			var isrc = el.getAttribute( 'src' );
@@ -532,6 +549,8 @@
 		config: C,
 		state: state,
 		held: held,
+		ran: ran,
+		markRan: markRan,
 		gtag: gtag,
 		allowed: allowed,
 		signals: signals,

@@ -24,6 +24,16 @@ defined( 'ABSPATH' ) || exit;
 class Recorder {
 
 	/**
+	 * Oldest repeated decision accepted, in seconds (13 months of 30 days).
+	 */
+	protected const MAX_AGE = 33696000;
+
+	/**
+	 * Difference allowed between the times of two attempts, in seconds.
+	 */
+	protected const TOLERANCE = 5;
+
+	/**
 	 * Plugin.
 	 *
 	 * @var Plugin
@@ -42,7 +52,12 @@ class Recorder {
 	/**
 	 * Handles one decision.
 	 *
-	 * @param array<string, mixed> $input Decoded request body: consent (payload), bv (banner version), url.
+	 * The time of a decision is set by the server. A decision sent again after a
+	 * failed attempt carries its age in seconds: it keeps its own time and policy
+	 * version, so it never covers services or policies that came later, and it is
+	 * neither logged nor counted twice when the first attempt did arrive.
+	 *
+	 * @param array<string, mixed> $input Decoded request body: consent (payload), bv (banner version), url, age (repeated decisions only).
 	 * @param int                  $user_id Current user ID, 0 for guests.
 	 * @return array{ok: bool, code: string, value?: string, consent?: array<string, mixed>, logged?: bool, expires?: int}
 	 */
@@ -63,8 +78,12 @@ class Recorder {
 		if ( empty( $payload['id'] ) ) {
 			$payload['id'] = wp_generate_uuid4();
 		}
-		$payload['ts'] = time();
-		$payload['v']  = (int) $settings->get( 'policy_version', 1 );
+		$version  = (int) $settings->get( 'policy_version', 1 );
+		$repeated = isset( $input['age'] ) && is_numeric( $input['age'] );
+		$age      = $repeated ? (int) min( self::MAX_AGE, max( 0, (float) $input['age'] ) ) : 0;
+
+		$payload['ts'] = time() - $age;
+		$payload['v']  = $repeated && isset( $payload['v'] ) && is_numeric( $payload['v'] ) ? min( $version, max( 0, (int) $payload['v'] ) ) : $version;
 		$consent       = $cookie->validate( $payload );
 		if ( null === $consent ) {
 			return array(
@@ -89,8 +108,9 @@ class Recorder {
 			);
 		}
 
-		$logged = false;
-		if ( $settings->get( 'log_enabled' ) ) {
+		$known  = $repeated && $this->is_logged( $consent );
+		$logged = $known;
+		if ( ! $known && $settings->get( 'log_enabled' ) ) {
 			$banner = isset( $input['bv'] ) && is_string( $input['bv'] ) && preg_match( '/^[a-z0-9.\-]{1,20}$/', $input['bv'] ) ? $input['bv'] : '';
 			$record = array(
 				'consent_id'     => $consent['id'],
@@ -118,6 +138,10 @@ class Recorder {
 			$logged = $this->plugin->get( 'consent_store' )->insert( $record );
 		}
 
+		if ( ! $known && $settings->get( 'stats_enabled', true ) ) {
+			$this->plugin->get( 'statistics' )->add( $consent );
+		}
+
 		$preset  = $this->plugin->get( 'presets' )->get( (string) $consent['preset'] );
 		$months  = $preset ? $preset->expiry_months() : 12;
 		$value   = $cookie->encode( $consent );
@@ -126,10 +150,14 @@ class Recorder {
 		/**
 		 * Fires after a consent decision was validated and logged.
 		 *
+		 * A repeated decision that is already in the log does not fire it again.
+		 *
 		 * @param array<string, mixed> $consent Consent.
 		 * @param bool                 $logged  Whether a log record was stored.
 		 */
-		do_action( 'bwcc/consent/saved', $consent, $logged );
+		if ( ! $known ) {
+			do_action( 'bwcc/consent/saved', $consent, $logged );
+		}
 
 		return array(
 			'ok'      => true,
@@ -137,8 +165,22 @@ class Recorder {
 			'value'   => $value,
 			'consent' => $consent,
 			'logged'  => $logged,
-			'expires' => (int) $options['expires'],
+			'expires' => (int) $options['expires'] - $age,
 		);
+	}
+
+	/**
+	 * Whether a repeated decision reached the log in its first attempt.
+	 *
+	 * @param array<string, mixed> $consent Validated consent.
+	 */
+	protected function is_logged( array $consent ): bool {
+		$rows = $this->plugin->get( 'consent_store' )->find( (string) $consent['id'] );
+		$row  = $rows[0] ?? null;
+		return is_array( $row )
+			&& implode( ',', (array) $consent['cats'] ) === (string) ( $row['categories'] ?? '' )
+			&& (string) $consent['method'] === (string) ( $row['method'] ?? '' )
+			&& (int) strtotime( (string) ( $row['created_at'] ?? '' ) . ' UTC' ) >= (int) $consent['ts'] - self::TOLERANCE;
 	}
 
 	/**

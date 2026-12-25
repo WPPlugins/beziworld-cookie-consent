@@ -192,7 +192,7 @@
 
 .bwcc-admin .bwcc-bars li {
 	display: grid;
-	grid-template-columns: minmax(150px, 1fr) 2fr 40px;
+	grid-template-columns: minmax(150px, 1fr) 2fr minmax(40px, max-content);
 	gap: var(--bw-space-2);
 	align-items: center;
 	font-size: 13px;
@@ -214,6 +214,43 @@
 
 .bwcc-admin .bwcc-bars strong {
 	text-align: right;
+}
+
+.bwcc-admin .bwcc-tiles {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+	gap: var(--bw-space-3);
+	margin-top: var(--bw-space-3);
+}
+
+.bwcc-admin .bwcc-tile {
+	display: grid;
+	gap: 2px;
+	align-content: start;
+	padding: var(--bw-space-3) var(--bw-space-4);
+	border: 1px solid var(--bw-line);
+	border-radius: var(--bw-radius-sm);
+}
+
+.bwcc-admin .bwcc-tile__label {
+	color: var(--bw-muted);
+	font-size: 13px;
+}
+
+.bwcc-admin .bwcc-tile__value {
+	font-size: 26px;
+	line-height: 1.25;
+}
+
+.bwcc-admin .bwcc-stats td {
+	font-variant-numeric: tabular-nums;
+}
+
+.bwcc-admin .bwcc-rate {
+	display: grid;
+	grid-template-columns: minmax(60px, 160px) max-content;
+	gap: var(--bw-space-2);
+	align-items: center;
 }
 
 .bwcc-admin .bwcc-progress {

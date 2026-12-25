@@ -4,7 +4,7 @@ Tags: cookie consent, gdpr, ccpa, consent mode, cookie banner
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.7
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -26,7 +26,7 @@ Beziworld - Cookie Consent runs entirely on your own server. It scans your site,
 
 * The page HTML is rewritten on the server: scripts get type="text/plain" with their category, keeping src, async, defer, module type and the original order; iframes become placeholders; tracking pixels, avatars and stylesheets of blocked services wait. The HTML is the same for every visitor, so page caches keep working.
 * Scripts and iframes injected later by other scripts are held back too (createElement, appendChild, insertBefore and a MutationObserver).
-* After consent everything is restored without reloading the page, in the original order. Withdrawing consent deletes the cookies of the category (also on parent domains) and reloads the page when needed.
+* After consent everything is restored without reloading the page, in the original order. Refusing or withdrawing consent deletes the cookies of the category (also on parent domains), even before the first scan, and reloads the page when scripts of that category already ran.
 * Safe mode (default) reports unknown external scripts; strict mode blocks every unknown script from another domain. Scripts of WordPress, the theme and plugins on your domain are never blocked unless they match a tracking signature.
 * Necessary services (payment gateways, CAPTCHA on forms, WooCommerce, library CDNs) are never blocked.
 * Placeholders for YouTube, Vimeo and maps use a generic graphic or, when you switch on thumbnail downloads, a preview image stored on your server, never an image from the video platform before consent.
@@ -65,14 +65,25 @@ This plugin helps you comply; it is not legal advice.
 = Proof of consent =
 
 * Local consent log: random consent ID (shown to the visitor), time, versions of the policy and the banner, categories, region, method (click, GPC, placeholder), keyed hashes of the IP address and the browser instead of the values.
-* Search by consent ID, CSV export, statistics per region, configurable retention, personal data export and erasure for logged-in users.
+* Search by consent ID, CSV export, configurable retention, personal data export and erasure for logged-in users.
+* A decision that could not be saved because of a network or server error is sent again, so the proof is not lost.
 * The consent cookie is signed (HMAC), so PHP can trust it: bwcc_has_consent( 'statistics' ).
+
+= Consent statistics =
+
+* How many decisions accept all, some or no categories, per category, region and day, week or month, for 7, 30, 90 or 365 days.
+* Only daily totals are stored, on your server: no consent ID, address, browser or page. They count decisions, not visitors, and can be switched off.
+
+= Works with cache plugins =
+
+* The plugin excludes its own scripts from delay, defer and combine options of WP Rocket, LiteSpeed Cache, W3 Total Cache, Autoptimize, SiteGround Optimizer, Breeze, Hummingbird and WP-Optimize. Nothing to set up.
+* The page HTML is the same for every visitor, so pages can be cached. The page cache is cleared when the banner or the services change.
 
 = Documents and tools =
 
 * Cookie declaration generated from the scan (shortcode and block) and a suggested privacy policy text.
 * Setup wizard, diagnostics and a before-consent check that loads your pages as a first-time visitor from the EU and lists every cookie, script, frame and third-party request with an OK or "to fix" status. It also runs after every scan.
-* WP-CLI: wp bwcc scan, services, consents, export, import, diagnose and reconsent. REST API with permissions. JSON export and import. Multisite with per-site or shared settings.
+* WP-CLI: wp bwcc scan, services, consents, stats, export, import, diagnose and reconsent. REST API with permissions. JSON export and import. Multisite with per-site or shared settings.
 
 == External services ==
 
@@ -120,7 +131,7 @@ The folder data/ holds an offline reference database that ships with the plugin 
 * data/open-cookie-database.php contains more than 2,200 cookie names with their purpose, retention and data controller, plus the privacy policy addresses of those controllers (stored once each), from the Open Cookie Database by Jaap Kwakman and contributors (https://github.com/jkwakman/Open-Cookie-Database), Apache License 2.0. The plugin matches the names with cookies found on your site and prints the descriptions and privacy links in the admin screens and the cookie declaration. It is loaded only in the admin, during scans and in WP-CLI.
 * data/presets.php holds the legal presets of the regions, with links to the official texts of the laws and guidelines, shown as plain links in the Regions tab.
 
-Every host name that appears in these files is listed in the FAQ under "Which third-party host names appear in the bundled data?".
+Every host name that appears in these files is listed in docs/bundled-hosts.md in the plugin folder.
 
 == Installation ==
 
@@ -141,7 +152,23 @@ No. The gate accepts text and images (filtered like post content) and the URL of
 
 = Does it work with page caching? =
 
-Yes. Every visitor gets the same HTML; the region is detected by the browser through a never-cached endpoint and the decision is made in the browser. Exclude the plugin scripts from "delay JavaScript" options (see Tools > Caching and optimisation).
+Yes. Every visitor gets the same HTML; the region is detected by the browser through a never-cached endpoint and the decision is made in the browser. In WP Rocket, LiteSpeed Cache, W3 Total Cache, Autoptimize, SiteGround Optimizer, Breeze, Hummingbird and WP-Optimize the plugin excludes its scripts from JavaScript optimisation itself. In other optimisation plugins exclude them by hand: Tools > Caching and optimisation lists the entries.
+
+= My site is behind Cloudflare, a CDN or a load balancer. Do I need to set anything? =
+
+If your server does not restore the visitor address itself, open the Consent log tab and choose Cloudflare or enter the addresses of your proxy under "Visitors behind a proxy or CDN". Otherwise all visitors seem to share one address and one limit of decisions. Proxy headers are ignored unless the connection comes from a proxy you named, because anyone can send such a header.
+
+= How do I use it with Google Tag Manager or Site Kit? =
+
+Either keep the container your theme or Site Kit adds, or enter its ID in Integrations, not both. In both cases Consent Mode v2 defaults are set before Google tags load. In GTM use the bwcc_consent_update event for tags that need consent. Site Kit reads the decision through the WP Consent API plugin.
+
+= How do I switch from another consent plugin? =
+
+Deactivate the other plugin first, because two banners block each other's scripts. Then run the wizard: it scans the site and fills in the services. Visitors are asked once more, since the cookie of another plugin cannot be taken over as proof of consent.
+
+= What is free? =
+
+Everything in the plugin. There are no page, visitor or domain limits, no account and no locked settings.
 
 = How is the region detected without a geolocation service? =
 
@@ -153,7 +180,7 @@ Necessary services, your own scripts and the scripts of WordPress, the theme and
 
 = Can I use it for AdSense? =
 
-Publishers that show Google ads (AdSense, Ad Manager, AdMob) to visitors in the EEA, the UK and Switzerland must use a consent management platform certified by Google that implements IAB TCF v2.2 and is registered with IAB Europe under its own CMP ID. This plugin is not certified and does not implement TCF, so it is not suitable for serving Google ads in those regions; the plugin warns you when it finds AdSense. Advertisers that use Google Ads conversion tracking or GA4 only need Consent Mode v2, which is fully supported.
+Publishers that show Google ads (AdSense, Ad Manager, AdMob) to visitors in the EEA, the UK and Switzerland must use a consent management platform certified by Google that implements IAB TCF and is registered with IAB Europe under its own CMP ID. This plugin is not certified and does not implement TCF, so it is not suitable for serving Google ads in those regions; the plugin warns you when it finds AdSense. Advertisers that use Google Ads conversion tracking or GA4 only need Consent Mode v2, which is fully supported.
 
 = What does the plugin store about visitors? =
 
@@ -162,6 +189,7 @@ The plugin itself does not track visitors and sends nothing to third parties.
 * Cookies: only the two necessary first-party cookies described in "Where are the cookies of the plugin?" (bwcc_consent after a decision, bwcc_region for the browser session). No identifiers are created before the visitor decides, apart from the random consent ID generated when the decision is saved.
 * Before a decision the browser only asks your own site for the region (/wp-json/bwcc/v1/geo). Third-party scripts, frames, pixels and the optional GTM container wait for consent.
 * Consent log (can be switched off in Settings): for each decision it stores the random consent ID, the time, the policy and banner versions, the chosen categories, the region and legal preset, the method (button, GPC signal, placeholder), whether GPC was sent, the path of the page (without the query string), the user ID for logged-in users, and keyed hashes (HMAC with a secret of your site) of the IP address and the browser user agent. The IP address and the user agent themselves are never stored. Records are deleted after the retention period you choose (24 months by default) and can be exported or erased with the WordPress personal data tools for logged-in users.
+* Statistics (can be switched off): daily totals per region, method and categories, without a consent ID, address, user or page. They are kept for 36 months.
 * Rate limiting of the public consent endpoint uses a short-lived keyed hash of the IP address, never the address itself.
 * The browser scanner reports only names of cookies and storage keys and requested host names, never values, to your own site. For visitors it is off by default.
 * A suggested text for your privacy policy is added to Settings > Privacy.
@@ -169,82 +197,6 @@ The plugin itself does not track visitors and sends nothing to third parties.
 = Can developers extend the plugin? =
 
 Every part can be extended: legal presets, geolocation providers, signature sources, integration adapters, categories, scanner sources, the consent log storage and a consent framework interface prepared for IAB TCF. PHP hooks (bwcc/loaded, bwcc/is_pro, bwcc/blocking/decision, bwcc/regions/preset, bwcc/consent/valid and many more), a JavaScript API (window.bwcc.getConsent(), setConsent(), open(), onChange()) and the bwcc:ready and bwcc:consent events. All front-end output comes from templates you can override in yourtheme/beziworld-cookie-consent/. See docs/developers.md in the plugin folder.
-
-= Which third-party host names appear in the bundled data? =
-
-None of these hosts is contacted by the plugin. They are offline reference data (see "Bundled reference data" under "External services").
-
-Host names of services recognised in your pages (data/services.php, used only for matching):
-
-* Stripe: js.stripe.com, m.stripe.network, m.stripe.com, hooks.stripe.com, api.stripe.com
-* PayPal: paypal.com/sdk, www.paypalobjects.com, paypal.com/tagmanager, c.paypal.com, www.paypal.com/smart
-* Przelewy24: przelewy24.pl
-* Tpay: tpay.com, secure.tpay.com
-* PayU: secure.payu.com, secure.snd.payu.com, static.payu.com
-* Google reCAPTCHA: google.com/recaptcha, www.gstatic.com/recaptcha, recaptcha.net
-* Cloudflare Turnstile: challenges.cloudflare.com
-* hCaptcha: hcaptcha.com, js.hcaptcha.com
-* Public library CDN: cdn.jsdelivr.net, cdnjs.cloudflare.com, unpkg.com, code.jquery.com, ajax.googleapis.com
-* Google Fonts: fonts.googleapis.com, fonts.gstatic.com
-* WordPress emoji (s.w.org): s.w.org/images/core/emoji
-* Gravatar: gravatar.com, secure.gravatar.com, 0.gravatar.com, 1.gravatar.com, 2.gravatar.com
-* Adobe Fonts: use.typekit.net, p.typekit.net
-* Font Awesome CDN: kit.fontawesome.com, use.fontawesome.com, ka-f.fontawesome.com
-* Bunny Fonts: fonts.bunny.net
-* Google Tag Manager: googletagmanager.com/gtm.js, googletagmanager.com/ns.html
-* Google Analytics: googletagmanager.com/gtag/js, google-analytics.com, analytics.google.com, region1.google-analytics.com, stats.g.doubleclick.net
-* Google Ads: googletagmanager.com/gtag/js?id=AW-, googleadservices.com, googleads.g.doubleclick.net, ad.doubleclick.net, www.google.com/pagead, google.com/ads/ga-audiences
-* Google AdSense: pagead2.googlesyndication.com, tpc.googlesyndication.com, googlesyndication.com, adservice.google.com, fundingchoicesmessages.google.com
-* Meta Pixel / Facebook SDK: connect.facebook.net, facebook.com/tr, www.facebook.com/plugins
-* TikTok Pixel: analytics.tiktok.com
-* LinkedIn Insight Tag: snap.licdn.com, px.ads.linkedin.com, dc.ads.linkedin.com
-* Pinterest Tag: s.pinimg.com/ct, ct.pinterest.com
-* Microsoft Advertising (UET): bat.bing.com, bat.bing.net
-* Microsoft Clarity: clarity.ms, www.clarity.ms
-* Hotjar: static.hotjar.com, script.hotjar.com, hotjar.io, hotjar.com
-* Matomo: matomo.cloud, cdn.matomo.cloud
-* Jetpack Stats: stats.wp.com, pixel.wp.com
-* Plausible Analytics: plausible.io/js
-* Cloudflare Web Analytics: static.cloudflareinsights.com, cloudflareinsights.com/cdn-cgi/rum
-* Yandex Metrica: mc.yandex.ru, mc.yandex.com
-* Smartlook: smartlook.com, rec.smartlook.com, web-sdk.smartlook.com
-* Mouseflow: cdn.mouseflow.com, mouseflow.com
-* X (Twitter) Pixel: static.ads-twitter.com, analytics.twitter.com, t.co/i/adsct, ads-api.twitter.com
-* Snap Pixel: sc-static.net, tr.snapchat.com
-* Reddit Pixel: redditstatic.com/ads, alb.reddit.com
-* Criteo: static.criteo.net, criteo.com, criteo.net
-* HubSpot: js.hs-scripts.com, js.hs-analytics.net, js.hsadspixel.net, js.hs-banner.com, track.hubspot.com
-* Mailchimp: chimpstatic.com, list-manage.com/subscribe
-* Klaviyo: static.klaviyo.com, static-tracking.klaviyo.com, a.klaviyo.com
-* GetResponse: ga.getresponse.com, app.getresponse.com/view_webform, getresponse-cdn.com
-* SALESmanago: salesmanago.com, salesmanago.pl
-* edrone: edrone.me, api.edrone.me
-* Ceneo: ssl.ceneo.pl, ceneo.pl/shops
-* YouTube: youtube.com/embed, youtube-nocookie.com, youtube.com/iframe_api, youtube.com/player_api, youtube.com/s/player, youtu.be, i.ytimg.com, ytimg.com
-* Vimeo: player.vimeo.com, vimeo.com/api, vimeocdn.com
-* Google Maps: google.com/maps, maps.google.com, maps.googleapis.com, maps.gstatic.com
-* OpenStreetMap: openstreetmap.org/export/embed, tile.openstreetmap.org
-* Spotify: open.spotify.com/embed
-* SoundCloud: w.soundcloud.com
-* Instagram: instagram.com/embed.js, www.instagram.com/p/, instagram.com/embed
-* X (Twitter) embeds: platform.twitter.com, platform.x.com, syndication.twitter.com
-* TikTok embeds: tiktok.com/embed, www.tiktok.com/embed.js
-* Disqus: disqus.com/embed.js, disquscdn.com, disqus.com
-* ShareThis: platform-api.sharethis.com, buttons-config.sharethis.com, sharethis.com
-* Trustpilot: widget.trustpilot.com, invitejs.trustpilot.com
-* Calendly: assets.calendly.com, calendly.com
-* tawk.to: embed.tawk.to, tawk.to
-* Smartsupp: smartsuppchat.com, smartsupp.com, smartsuppcdn.com
-* Intercom: widget.intercom.io, js.intercomcdn.com
-* Crisp: client.crisp.chat
-* Zendesk: static.zdassets.com, ekr.zdassets.com
-* LiveChat: cdn.livechatinc.com, livechatinc.com
-
-Hosts of the privacy policy links of these services (data/services.php, printed as plain links): automattic.com, bunny.net, calendly.com, crisp.chat, edrone.me, fontawesome.com, help.disqus.com, legal.hubspot.com, legal.trustpilot.com, matomo.org, mouseflow.com, osmfoundation.org, plausible.io, poland.payu.com, policies.google.com, policy.pinterest.com, privacy.microsoft.com, sharethis.com, soundcloud.com, stripe.com, tpay.com, values.snap.com, vimeo.com, wordpress.org, www.adobe.com, www.ceneo.pl, www.cloudflare.com, www.criteo.com, www.facebook.com, www.getresponse.com, www.hcaptcha.com, www.hotjar.com, www.intercom.com, www.intuit.com, www.jsdelivr.com, www.klaviyo.com, www.linkedin.com, www.livechat.com, www.paypal.com, www.przelewy24.pl, www.reddit.com, www.salesmanago.com, www.smartlook.com, www.smartsupp.com, www.spotify.com, www.tawk.to, www.tiktok.com, www.zendesk.com, x.com, yandex.com.
-
-Hosts of the privacy policy links of cookie controllers (data/open-cookie-database.php, printed as plain links): 33across.com, ablyft.com, about.ads.microsoft.com, account.microsoft.com, adcalls.com, adhese.com, adkernel.com, admixer.net, adsrvr.org, amazon.com, amplitude.com, automattic.com, aws.amazon.com, bidence.com, bitly.com, blog.codepen.io, bombora.com, borlabs.io, business.safety.google, cakephp.org, casalemedia.com, channel.me, chartbeat.com, cheq.ai, claritas.com, cleantalk.org, codeigniter.com, community.marfeel.com, complianz.io, contentsquare.com, cookie-script.com, cookiefirst.com, craftcms.com, crisp.chat, customer.io, datadome.co, developer.mediarithmics.io, dfactory.co, digitalaudience.io, docs.djangoproject.com, docs.github.com, docs.inspectlet.com, docs.parse.ly, dotmetrics.net, e-volution.ai, equativ.com, exponea.com, foundation.wikimedia.org, getblue.io, getflowbox.com, github.com, gumgum.com, help.disqus.com, help.twitter.com, hu-manity.co, id5.io, issuu.com, justpremium.com, kompare.io, legal.epsilon.com, legal.hubspot.com, legal.mailmunch.com, legal.rdstation.com, legal.yahoo.com, livehelperchat.com, liveramp.com, mailchimp.com, matomo.org, maxlead.com, mixpanel.com, mopinion.com, nextjs.org, nexx360.io, optinmonster.com, osano.trusthub.com, partnerize.com, permutive.com, piano.io, piwik.pro, platform-cdn.sharethrough.com, platform161.com, plausible.io, policy.pinterest.com, polylang.pro, postviewscounter.com, prebidprd.wpengine.com, privacy.baidu.com, privacy.console.didomi.io, privacy.google.com, privacypillar.com, pubmatic.com, pulsepoints-new-website.webflow.io, richaudience.com, rtbhouse.com, rubiconproject.com, sharethis.com, sharpspring.com, shopping.groovinads.com, site.adform.com, siteimprove.com, sleeknote.com, snapengage.com, snapwidget.com, snowplowanalytics.com, sonobi.com, squeezely.tech, stape.io, stonly.com, stripe.com, support.wix.com, swym.it, termly.io, tripadvisor.mediaroom.com, triplelift.com, twitter.com, typo3.org, umami.is, underdogmedia.com, usefathom.com, vercel.com, verve.com, viafoura.com, vimeo.com, vwo.com, weborama.com, wisepops.com, wistia.com, wordpress.org, wp-glogin.com, www.abovomedia.nl, www.abtasty.com, www.activecampaign.com, www.adalyser.com, www.addwebsolution.com, www.adition.com, www.admatic.com.tr, www.adobe.com, www.adyen.com, www.akamai.com, www.algolia.com, www.amazon.com, www.aniview.com, www.awin.com, www.axept.io, www.bazaarvoice.com, www.beeswax.com, www.belco.nl, www.beslist.nl, www.blueconic.com, www.braze.com, www.citrix.com, www.civicuk.com, www.cloudflare.com, www.cognitoforms.com, www.commandersact.com, www.comscore.com, www.consentmanager.net, www.constantcontact.com, www.convert.com, www.cookiebot.com, www.cookieconsent.io, www.cookielawinfo.com, www.cookieyes.com, www.crazyegg.com, www.datatrics.com, www.drift.com, www.drupal.org, www.duda.co, www.dynamicyield.com, www.dynatrace.com, www.easysize.me, www.emetriq.com, www.enzuzo.com, www.ezoic.com, www.facebook.com, www.feedbackcompany.com, www.freewheel.com, www.funda.nl, www.gemius.pl, www.getbeamer.com, www.heap.io, www.home.neustar, www.hotjar.com, www.id5.io, www.imperva.com, www.improvedigital.com, www.indeed.com, www.infonline.de, www.intercom.com, www.internetbrands.com, www.intershop.com, www.iubenda.com, www.jimdo.com, www.kelkoogroup.com, www.kiyoh.nl, www.klaviyo.com, www.laravel.com, www.leadfeeder.com, www.leadinfo.com, www.lightboxcdn.com, www.lightspeedhq.com, www.linkedin.com, www.livechat.com, www.lotame.com, www.luckyorange.com, www.magnite.com, www.media.net, www.mediamath.com, www.mediavine.com, www.mercadolibre.com.ar, www.mooveagency.com, www.nativo.com, www.nielsen.com, www.nopcommerce.com, www.onaudience.com, www.onetrust.com, www.openx.com, www.optimizely.com, www.oracle.com, www.ortecadscience.com, www.outbrain.com, www.ozoneproject.com, www.pangleglobal.com, www.paypal.com, www.perfectaudience.com, www.perl.org, www.personyze.com, www.php.net, www.plesk.com, www.powerlinks.com, www.proprofs.com, www.qualtrics.com, www.quantcast.com, www.radware.com, www.reddit.com, www.redditinc.com, www.roku.com, www.rudderstack.com, www.sailthru.com, www.salesforce.com, www.sap.com, www.seedtag.com, www.semasio.net, www.shopify.com, www.sitespect.com, www.smaato.com, www.snap.com, www.solarwinds.com, www.sooqr.com, www.sovrn.com, www.spotify.com, www.spotx.tv, www.surveymonkey.com, www.taboola.com, www.tapad.com, www.tappx.com, www.tawk.to, www.teads.com, www.tiktok.com, www.totvs.com, www.towerdata.com, www.twiago.com, www.twitch.tv, www.typeform.com, www.undertone.com, www.vidoomy.com, www.vuble.tv, www.webtoffee.com, www.wepublish.com, www.whatsapp.com, www.wunderkind.co, www.zendesk.com, www.zoho.com, xenforo.com, xperience.io, yahoo.com, yandex.com, yieldmo.com, yithemes.com, zeotap.com.
-
-Hosts of the links to laws and guidelines (data/presets.php, printed as plain links in the Regions tab): coag.gov, cppa.ca.gov, eur-lex.europa.eu, iapp.org, ico.org.uk, inforegulator.org.za, leginfo.legislature.ca.gov, portal.ct.gov, www.cai.gouv.qc.ca, www.cnil.fr, www.edoeb.admin.ch, www.edpb.europa.eu, www.fedlex.admin.ch, www.gov.br, www.gov.il, www.kvkk.gov.tr, www.legifrance.gouv.fr, www.legislation.gov.au, www.legislation.gov.uk, www.legislation.govt.nz, www.legisquebec.gouv.qc.ca, www.meity.gov.in, www.npc.gov.cn, www.oaic.gov.au, www.pdpc.gov.sg, www.pipc.go.kr, www.planalto.gov.br, www.ppc.go.jp, www.priv.gc.ca, www.soumu.go.jp.
 
 = Where are the cookies of the plugin? =
 
@@ -264,6 +216,22 @@ bwcc_consent holds the decision and the consent ID (signed, first-party, SameSit
 10. Cookie declaration generated from the scan.
 
 == Changelog ==
+
+= 1.1.0 =
+* New: consent statistics with outcomes, categories, regions and time, built from daily totals without personal data. Decisions already in the log are counted once after the update. Also in REST and WP-CLI (wp bwcc stats).
+* New: automatic exclusions from JavaScript optimisation in WP Rocket, LiteSpeed Cache, W3 Total Cache, Autoptimize, SiteGround Optimizer, Breeze, Hummingbird and WP-Optimize. The page cache of Breeze, WP-Optimize and NitroPack is now cleared too.
+* New: trusted proxy setting for sites behind Cloudflare, a CDN or a load balancer, so visitors do not share one limit of decisions. It is off by default.
+* Fixed: withdrawing consent deletes the cookies of known services even before the first scan.
+* Fixed: "Reject all" as a first decision deletes statistics and marketing cookies left from before.
+* Fixed: a decision that could not be saved because of a network or server error is sent again and keeps its own time.
+* Fixed: withdrawing consent stops the GTM container added by the plugin: the page reloads without it.
+* Fixed: visitors in Iceland, the Faroe Islands, the Canary Islands, Madeira and the Azores get the European rules when only the time zone is known.
+* Fixed: load and error handlers of delayed scripts run with the original element.
+* Fixed: pages no longer hang when another plugin opens an output buffer that cannot be closed.
+* Fixed: the focus returns to the settings button after the banner closes.
+* Faster blocking of scripts on large pages with PHP 7.4 to 8.1.
+* Fixed: the WP-CLI command wp bwcc diagnose takes the page as --page, because --url is reserved by WP-CLI.
+* CSV export protects cells that start with a tab or a carriage return; the personal data export works in pages; old log records are deleted in small batches.
 
 = 1.0.7 =
 * Fixed the banner coming back after a decision on sites with a page cache: pages cached before and after a change of the service list no longer invalidate each other's consent.
@@ -307,6 +275,9 @@ bwcc_consent holds the decision and the consent ID (signed, first-party, SameSit
 * First release.
 
 == Upgrade Notice ==
+
+= 1.1.0 =
+Withdrawal and rejection now delete cookies even before the first scan, failed saves are repeated. Adds statistics, cache plugin exclusions and trusted proxies.
 
 = 1.0.7 =
 Fixes the banner that kept coming back on sites with a page cache.

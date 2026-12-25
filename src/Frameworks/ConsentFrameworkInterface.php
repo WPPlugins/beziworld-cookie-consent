@@ -10,7 +10,7 @@ namespace Beziworld\CookieConsent\Frameworks;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * A consent signalling framework such as IAB TCF v2.2.
+ * A consent signalling framework such as IAB TCF.
  *
  * The plugin ships no implementation. Serving AdSense, Ad Manager or AdMob
  * in the EEA, the UK and Switzerland requires a CMP certified by Google and

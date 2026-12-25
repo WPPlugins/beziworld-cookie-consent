@@ -39,7 +39,7 @@ class ScannerTab extends Tab {
 		echo '<dt>' . esc_html__( 'To classify', 'beziworld-cookie-consent' ) . '</dt><dd>' . esc_html( (string) ( $summary['unclassified'] ?? 0 ) ) . '</dd>';
 		echo '</dl>';
 		if ( ! empty( $summary['adsense'] ) ) {
-			echo '<div class="bw-notice bw-notice--warn"><div class="bw-notice__body">' . esc_html__( 'Google AdSense was found. Google requires a certified IAB TCF v2.2 CMP for ads in the EEA, the UK and Switzerland; this plugin is not certified. See Tools > Diagnostics.', 'beziworld-cookie-consent' ) . '</div></div>';
+			echo '<div class="bw-notice bw-notice--warn"><div class="bw-notice__body">' . esc_html__( 'Google AdSense was found. Google requires a certified IAB TCF CMP for ads in the EEA, the UK and Switzerland; this plugin is not certified. See Tools > Diagnostics.', 'beziworld-cookie-consent' ) . '</div></div>';
 		}
 		$this->end();
 

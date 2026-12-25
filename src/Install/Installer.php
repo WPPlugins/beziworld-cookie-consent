@@ -10,6 +10,7 @@ namespace Beziworld\CookieConsent\Install;
 use Beziworld\CookieConsent\Consent\ConsentCookie;
 use Beziworld\CookieConsent\Consent\DbConsentStore;
 use Beziworld\CookieConsent\Consent\Maintenance;
+use Beziworld\CookieConsent\Consent\Statistics;
 use Beziworld\CookieConsent\Privacy\LocalFonts;
 use Beziworld\CookieConsent\Scanner\Scanner;
 use Beziworld\CookieConsent\Services\ServiceStore;
@@ -18,7 +19,7 @@ use Beziworld\CookieConsent\Support\PageCache;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Creates the consent log table, the site secret and the starting list of
+ * Creates the consent log and statistics tables, the site secret and the starting list of
  * services; schedules the daily maintenance.
  */
 class Installer {
@@ -52,6 +53,7 @@ class Installer {
 	 */
 	public static function install_site(): void {
 		DbConsentStore::install();
+		Statistics::install();
 		ConsentCookie::secret();
 		if ( false === get_option( 'bwcc_settings', false ) ) {
 			add_option( 'bwcc_settings', array(), '', true );

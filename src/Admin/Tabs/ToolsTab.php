@@ -9,6 +9,7 @@ namespace Beziworld\CookieConsent\Admin\Tabs;
 
 use Beziworld\CookieConsent\Admin\Actions;
 use Beziworld\CookieConsent\Admin\AdminPage;
+use Beziworld\CookieConsent\Diagnostics\Diagnostics;
 use Beziworld\CookieConsent\Privacy\LocalFonts;
 use Beziworld\CookieConsent\Settings\Settings;
 
@@ -140,12 +141,33 @@ class ToolsTab extends Tab {
 	 * Cache instructions.
 	 */
 	protected function section_cache(): void {
-		$this->card( __( 'Caching and optimisation plugins', 'beziworld-cookie-consent' ), __( 'Pages contain the same HTML for every visitor, so full page caching (WP Rocket, LiteSpeed Cache, W3 Total Cache, WP Super Cache, Cloudflare APO) works without exceptions. Only JavaScript optimisation needs a few exclusions.', 'beziworld-cookie-consent' ), __( 'Performance', 'beziworld-cookie-consent' ) );
+		$this->card( __( 'Caching and optimisation plugins', 'beziworld-cookie-consent' ), __( 'Pages contain the same HTML for every visitor, so full page caching (WP Rocket, LiteSpeed Cache, W3 Total Cache, WP Super Cache, Cloudflare APO) works without exceptions. Only JavaScript optimisation needs exclusions, and the plugin adds them itself where the cache plugin allows it.', 'beziworld-cookie-consent' ), __( 'Performance', 'beziworld-cookie-consent' ) );
+		$automatic = Diagnostics::cache_plugins( true );
+		$manual    = array_diff( Diagnostics::cache_plugins(), $automatic, array( 'WP Super Cache' ) );
+		echo '<dl class="bwcc-dl"><dt>' . esc_html__( 'Excluded automatically', 'beziworld-cookie-consent' ) . '</dt><dd>';
+		if ( array() !== $automatic ) {
+			foreach ( $automatic as $name ) {
+				$this->render_badge( $name, 'ok' );
+				echo ' ';
+			}
+		} else {
+			echo esc_html__( 'No supported cache plugin is active.', 'beziworld-cookie-consent' );
+		}
+		echo '<p class="bwcc-muted">' . esc_html__( 'Supported: WP Rocket, LiteSpeed Cache, W3 Total Cache, Autoptimize, SiteGround Optimizer, Breeze, Hummingbird and WP-Optimize.', 'beziworld-cookie-consent' ) . '</p></dd>';
+		if ( array() !== $manual ) {
+			echo '<dt>' . esc_html__( 'Needs manual exclusions', 'beziworld-cookie-consent' ) . '</dt><dd>';
+			foreach ( $manual as $name ) {
+				$this->render_badge( $name, 'warn' );
+				echo ' ';
+			}
+			echo '</dd>';
+		}
+		echo '</dl>';
 		echo '<ul class="bwcc-list">';
-		echo '<li>' . esc_html__( 'Delay JavaScript, defer and combine: exclude "bwcc-head", "bwccConfig" and "beziworld-cookie-consent/assets/js/". The head script already carries data-no-optimize, data-no-defer, data-cfasync="false" and nowprocket.', 'beziworld-cookie-consent' ) . '</li>';
+		echo '<li>' . esc_html__( 'In other optimisation plugins exclude "bwcc-head", "bwccConfig" and "beziworld-cookie-consent/assets/js/". The head script already carries data-no-optimize, data-no-defer, data-cfasync="false" and nowprocket.', 'beziworld-cookie-consent' ) . '</li>';
 		echo '<li>' . esc_html__( 'Held-back scripts have type="text/plain" and data-bwcc-category; do not let optimisers change their type or move them.', 'beziworld-cookie-consent' ) . '</li>';
 		echo '<li>' . esc_html__( 'Do not cache the REST routes /wp-json/bwcc/v1/geo and /wp-json/bwcc/v1/consent (they send no-cache headers; some CDNs need an extra rule).', 'beziworld-cookie-consent' ) . '</li>';
-		echo '<li>' . esc_html__( 'Clear the page cache after changing the banner, the services or the policy version.', 'beziworld-cookie-consent' ) . '</li>';
+		echo '<li>' . esc_html__( 'The plugin clears the page cache of the supported plugins when its settings change. Clear other caches and the CDN yourself after changing the banner, the services or the policy version.', 'beziworld-cookie-consent' ) . '</li>';
 		echo '<li>' . esc_html__( 'Region detection with a CDN header: let the CDN pass CF-IPCountry (Cloudflare) or CloudFront-Viewer-Country to WordPress; the geo endpoint reads it, the cached page does not need to vary.', 'beziworld-cookie-consent' ) . '</li>';
 		echo '</ul>';
 		$this->end();

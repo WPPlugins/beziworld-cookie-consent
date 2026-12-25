@@ -175,7 +175,16 @@ class DbConsentStore implements ConsentStoreInterface {
 	 */
 	public function purge_before( int $timestamp ): int {
 		global $wpdb;
-		return (int) $wpdb->query( $wpdb->prepare( 'DELETE FROM %i WHERE created_at < %s', self::table(), gmdate( 'Y-m-d H:i:s', $timestamp ) ) );
+		$deleted = 0;
+		// Short statements keep the table available for new decisions.
+		for ( $i = 0; $i < 500; $i++ ) {
+			$count    = (int) $wpdb->query( $wpdb->prepare( 'DELETE FROM %i WHERE created_at < %s LIMIT 5000', self::table(), gmdate( 'Y-m-d H:i:s', $timestamp ) ) );
+			$deleted += $count;
+			if ( $count < 5000 ) {
+				break;
+			}
+		}
+		return $deleted;
 	}
 
 	/**
@@ -184,6 +193,20 @@ class DbConsentStore implements ConsentStoreInterface {
 	public function for_user( int $user_id ): array {
 		global $wpdb;
 		$rows = $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM %i WHERE user_id = %d ORDER BY id DESC LIMIT 1000', self::table(), $user_id ), ARRAY_A );
+		return is_array( $rows ) ? $rows : array();
+	}
+
+	/**
+	 * One page of the records of a user, oldest first.
+	 *
+	 * @param int $user_id  User ID.
+	 * @param int $page     Page, from 1.
+	 * @param int $per_page Records per page.
+	 * @return array<int, array<string, mixed>>
+	 */
+	public function for_user_page( int $user_id, int $page, int $per_page ): array {
+		global $wpdb;
+		$rows = $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM %i WHERE user_id = %d ORDER BY id LIMIT %d OFFSET %d', self::table(), $user_id, $per_page, ( max( 1, $page ) - 1 ) * $per_page ), ARRAY_A );
 		return is_array( $rows ) ? $rows : array();
 	}
 

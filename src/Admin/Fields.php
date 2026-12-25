@@ -161,6 +161,7 @@ class Fields {
 					'' !== $aria ? ' aria-describedby="' . esc_attr( $aria ) . '"' : ''
 				);
 				break;
+			case 'proxies':
 			case 'textarea':
 				echo '<textarea class="bw-textarea" id="' . esc_attr( $input ) . '" name="' . esc_attr( $name ) . '" rows="4" data-bwcc-field="' . esc_attr( $id ) . '" placeholder="' . esc_attr( (string) ( $field['placeholder'] ?? '' ) ) . '"' . ( '' !== $aria ? ' aria-describedby="' . esc_attr( $aria ) . '"' : '' ) . '>' . esc_textarea( (string) $value ) . '</textarea>';
 				break;

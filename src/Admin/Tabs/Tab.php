@@ -210,6 +210,6 @@ abstract class Tab {
 	 * @param int $time Unix time.
 	 */
 	protected function date( int $time ): string {
-		return $time > 0 ? (string) wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $time ) : '—';
+		return $time > 0 ? (string) wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $time ) : __( 'never', 'beziworld-cookie-consent' );
 	}
 }

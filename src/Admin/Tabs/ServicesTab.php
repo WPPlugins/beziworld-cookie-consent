@@ -30,7 +30,7 @@ class ServicesTab extends Tab {
 		}
 		echo '<ul class="bwcc-summary">';
 		foreach ( $labels as $id => $label ) {
-			echo '<li><span class="bw-badge bw-badge--' . esc_attr( $this->category_kind( $id ) ) . '">' . esc_html( $label ) . '</span> ' . esc_html( implode( ', ', $groups[ $id ] ?? array( '—' ) ) ) . '</li>';
+			echo '<li><span class="bw-badge bw-badge--' . esc_attr( $this->category_kind( $id ) ) . '">' . esc_html( $label ) . '</span> ' . esc_html( implode( ', ', $groups[ $id ] ?? array( __( 'none', 'beziworld-cookie-consent' ) ) ) ) . '</li>';
 		}
 		$count = count( $this->plugin->get( 'services' )->unclassified() );
 		if ( $count > 0 ) {
@@ -175,7 +175,7 @@ class ServicesTab extends Tab {
 			);
 			$names = array_merge( $names, array_map( 'strval', (array) $service['storage'] ) );
 			if ( array() === $names ) {
-				echo '<span class="bwcc-muted">—</span>';
+				echo '<span class="bwcc-muted">' . esc_html__( 'none', 'beziworld-cookie-consent' ) . '</span>';
 			} else {
 				echo '<details><summary>' . esc_html( (string) count( $names ) ) . '</summary><ul class="bwcc-cookie-list">';
 				foreach ( (array) $service['cookies'] as $cookie ) {

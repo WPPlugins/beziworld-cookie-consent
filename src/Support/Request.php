@@ -21,8 +21,8 @@ class Request {
 	/**
 	 * Proxy headers offered to the bwcc/client_ip filter, as server variable keys.
 	 *
-	 * They are not trusted by the plugin itself, because any client can send
-	 * them; a site behind a known proxy decides in the filter which one to use.
+	 * Any client can send them, so the plugin reads one only on a connection
+	 * from a proxy trusted in the settings (see TrustedProxy).
 	 */
 	public const PROXY_KEYS = array(
 		'HTTP_X_FORWARDED_FOR',
@@ -62,10 +62,27 @@ class Request {
 				$value = isset( $source[ $key ] ) && is_scalar( $source[ $key ] ) ? sanitize_text_field( wp_unslash( (string) $source[ $key ] ) ) : null;
 			}
 			if ( null !== $value && '' !== $value ) {
-				$values[ $key ] = substr( $value, 0, self::MAX_LENGTH );
+				$values[ $key ] = in_array( $key, array( 'HTTP_X_FORWARDED_FOR', 'HTTP_FORWARDED' ), true ) ? self::list_tail( $value ) : substr( $value, 0, self::MAX_LENGTH );
 			}
 		}
 		return $values;
+	}
+
+	/**
+	 * Shortens a forwarding list from the left.
+	 *
+	 * Proxies append addresses on the right and only those can be trusted, so
+	 * the part sent by the client is cut off, never the part of the proxies.
+	 *
+	 * @param string $value Comma-separated list.
+	 */
+	protected static function list_tail( string $value ): string {
+		if ( strlen( $value ) <= self::MAX_LENGTH ) {
+			return $value;
+		}
+		$tail  = substr( $value, -self::MAX_LENGTH );
+		$comma = strpos( $tail, ',' );
+		return false === $comma ? '' : ltrim( substr( $tail, $comma + 1 ) );
 	}
 
 	/**
@@ -88,17 +105,16 @@ class Request {
 	}
 
 	/**
-	 * Visitor IP address from REMOTE_ADDR.
+	 * Visitor IP address: REMOTE_ADDR, or the address reported by a trusted proxy.
 	 *
-	 * Proxy headers are not trusted by default because anyone can send them;
-	 * sites behind a known proxy filter bwcc/client_ip, which receives the
-	 * sanitised proxy headers listed in PROXY_KEYS.
+	 * Proxy headers are ignored unless the administrator named the proxy in
+	 * the settings and the connection comes from it.
 	 *
 	 * @param array<string, mixed>|null $server Server variables; null uses the current request.
 	 */
 	public static function client_ip( ?array $server = null ): string {
 		$values = self::server_values( array_merge( array( 'REMOTE_ADDR' ), self::PROXY_KEYS ), $server );
-		$ip     = self::valid_ip( $values['REMOTE_ADDR'] ?? '' );
+		$ip     = TrustedProxy::resolve( self::valid_ip( $values['REMOTE_ADDR'] ?? '' ), $values, bwcc()->settings() );
 
 		/**
 		 * Filters the visitor IP address used for geolocation and rate limits.
@@ -106,7 +122,7 @@ class Request {
 		 * The returned value is validated as an IP address; anything else
 		 * counts as an unknown address.
 		 *
-		 * @param string                $ip     IP address from REMOTE_ADDR, validated.
+		 * @param string                $ip     IP address from REMOTE_ADDR or a trusted proxy, validated.
 		 * @param array<string, string> $values Sanitised REMOTE_ADDR and proxy headers (see Request::PROXY_KEYS).
 		 */
 		$ip = apply_filters( 'bwcc/client_ip', $ip, $values );
