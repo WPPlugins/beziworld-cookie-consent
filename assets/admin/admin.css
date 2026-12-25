@@ -8,9 +8,9 @@
 .bwcc-admin .bwcc-grid {
 	display: grid;
 	grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-	gap: var(--bw-space-4);
+	gap: var(--bw-card-gap);
 	align-items: start;
-	margin-bottom: var(--bw-space-4);
+	margin-bottom: var(--bw-card-gap);
 }
 
 .bwcc-admin .bwcc-grid--wide {
@@ -559,4 +559,28 @@
 	font-size: 13px;
 	white-space: nowrap;
 	text-overflow: ellipsis;
+}
+
+/* Address field with its button: label on top, both controls in one row. */
+.bwcc-admin .bwcc-font-form {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--bw-space-2);
+}
+
+.bwcc-admin .bwcc-font-form .bw-field__label {
+	flex: 1 0 100%;
+}
+
+.bwcc-admin .bwcc-font-form .bw-input {
+	flex: 1 1 280px;
+	width: auto;
+	max-width: 560px;
+}
+
+/* Lines inside a code block carry no background of their own. */
+.bwcc-admin pre code {
+	padding: 0;
+	background: none;
 }

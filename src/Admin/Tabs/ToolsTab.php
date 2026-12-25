@@ -99,7 +99,7 @@ class ToolsTab extends Tab {
 			}
 			echo '</ul>';
 		}
-		echo '<p><label class="bw-field__label" for="bwcc-font-url">' . esc_html__( 'Stylesheet URL', 'beziworld-cookie-consent' ) . '</label> <input type="url" class="bw-input" id="bwcc-font-url" placeholder="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&amp;display=swap"> <button type="button" class="bw-btn" data-bwcc-font-manual>' . esc_html__( 'Host locally', 'beziworld-cookie-consent' ) . '</button></p>';
+		echo '<p class="bwcc-font-form"><label class="bw-field__label" for="bwcc-font-url">' . esc_html__( 'Stylesheet URL', 'beziworld-cookie-consent' ) . '</label> <input type="url" class="bw-input" id="bwcc-font-url" placeholder="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&amp;display=swap"> <button type="button" class="bw-btn" data-bwcc-font-manual>' . esc_html__( 'Host locally', 'beziworld-cookie-consent' ) . '</button></p>';
 		echo '<p class="bwcc-muted" data-bwcc-font-status aria-live="polite"></p>';
 		if ( array() !== $local ) {
 			Actions::open( 'clear_fonts', 'bwcc-actions' );

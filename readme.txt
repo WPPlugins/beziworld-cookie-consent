@@ -4,7 +4,7 @@ Tags: cookie consent, gdpr, ccpa, consent mode, cookie banner
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -217,6 +217,10 @@ bwcc_consent holds the decision and the consent ID (signed, first-party, SameSit
 
 == Changelog ==
 
+= 1.1.1 =
+* Improved: even spacing between cards, sections, fields and buttons on every screen of the plugin, also on phones.
+* Improved: on narrow screens tables scroll inside their card and the tab of the open screen scrolls into view.
+
 = 1.1.0 =
 * New: consent statistics with outcomes, categories, regions and time, built from daily totals without personal data. Decisions already in the log are counted once after the update. Also in REST and WP-CLI (wp bwcc stats).
 * New: automatic exclusions from JavaScript optimisation in WP Rocket, LiteSpeed Cache, W3 Total Cache, Autoptimize, SiteGround Optimizer, Breeze, Hummingbird and WP-Optimize. The page cache of Breeze, WP-Optimize and NitroPack is now cleared too.
@@ -275,6 +279,9 @@ bwcc_consent holds the decision and the consent ID (signed, first-party, SameSit
 * First release.
 
 == Upgrade Notice ==
+
+= 1.1.1 =
+Even spacing on every screen of the plugin and better layouts on phones. Settings and data stay as they are.
 
 = 1.1.0 =
 Withdrawal and rejection now delete cookies even before the first scan, failed saves are repeated. Adds statistics, cache plugin exclusions and trusted proxies.
